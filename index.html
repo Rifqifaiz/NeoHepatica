@@ -55,7 +55,7 @@
     .v, .ag, input[type="number"], .angka, .rj-val, .sum-row .vals {
       font-variant-numeric: tabular-nums;
     }
-    .mono, pre.coa, kbd, .lbl-sim, .lencana, .pita .tag, .tnum, .pil, .st {
+    .mono, pre.coa, kbd, .lbl-sim, .lencana, .tnum, .pil, .st {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
@@ -151,11 +151,11 @@
     }
 
     .gate-hero {
-      margin: 20px 0 16px;
+      margin: 34px 0 24px;
     }
     .gate-hero h1 {
       margin: 0;
-      font-size: clamp(30px, 3.2vw, 42px);
+      font-size: clamp(32px, 3.4vw, 44px);
       line-height: 1.12;
       font-weight: 700;
       letter-spacing: -0.025em;
@@ -169,17 +169,17 @@
       color: transparent;
     }
     .gate-hero p {
-      margin: 10px 0 0;
-      font-size: 14px;
-      color: rgba(251, 239, 228, 0.76);
-      max-width: 42ch;
-      line-height: 1.5;
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      color: rgba(251, 239, 228, 0.78);
+      max-width: 38ch;
+      line-height: 1.45;
     }
 
     .gate-features {
       display: grid;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
     .gf-item {
       display: flex;
@@ -201,42 +201,6 @@
       color: var(--peach);
     }
     .gf-ico svg { width: 16px; height: 16px; }
-
-    /* Ilustrasi Penggaris di Halaman Pembuka */
-    .gate-ruler-card {
-      border-radius: 16px;
-      padding: 12px 14px 10px;
-      margin-bottom: 16px;
-      background: rgba(19, 6, 23, 0.56);
-      border: 1px solid rgba(246, 200, 159, 0.20);
-      box-shadow: inset 0 1px 0 rgba(246, 200, 159, 0.14);
-    }
-    .gate-ruler-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-      font-size: 11.5px;
-      color: rgba(246, 200, 159, 0.88);
-      font-weight: 600;
-    }
-    .gate-ruler-head .sim-mini {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: rgba(246, 200, 159, 0.16);
-      color: var(--peach);
-      border: 1px solid rgba(246, 200, 159, 0.28);
-    }
-    @keyframes glideDemo {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(6px); }
-    }
-    .gate-marker-float { animation: glideDemo 4.2s ease-in-out infinite; }
 
     .gate-ripple-wrap {
       display: flex;
@@ -442,29 +406,6 @@
     @keyframes appReveal {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    .pita {
-      background: var(--peach);
-      color: var(--ungu);
-      font-weight: 700;
-      font-size: 12.5px;
-      letter-spacing: 0.02em;
-      padding: 5px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-    .pita .tag {
-      background: var(--ungu);
-      color: var(--peach);
-      border-radius: 5px;
-      padding: 1px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.10em;
     }
 
     .topbar {
@@ -1037,36 +978,156 @@
     .organ-visual-btn {
       position: relative;
       width: 100%;
-      min-height: 310px;
+      min-height: 325px;
       border-radius: 20px;
       border: 1px solid rgba(246, 200, 159, 0.16);
       background:
-        radial-gradient(320px 220px at 50% 50%, rgba(246, 200, 159, 0.11), transparent 72%),
-        rgba(20, 7, 25, 0.42);
+        radial-gradient(330px 230px at 50% 48%, rgba(246, 200, 159, 0.12), transparent 72%),
+        radial-gradient(240px 120px at 50% 82%, rgba(179, 92, 110, 0.16), transparent 72%),
+        rgba(20, 7, 25, 0.44);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 20px 14px;
+      padding: 14px 20px 14px;
       cursor: zoom-in;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.28s var(--ease-smooth);
+      overflow: hidden;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.28s var(--ease-smooth);
     }
     .organ-visual-btn:hover {
       border-color: var(--garis-terang);
       background:
-        radial-gradient(340px 240px at 50% 50%, rgba(246, 200, 159, 0.17), transparent 72%),
-        rgba(25, 9, 30, 0.56);
+        radial-gradient(350px 250px at 50% 48%, rgba(246, 200, 159, 0.18), transparent 72%),
+        radial-gradient(260px 130px at 50% 82%, rgba(179, 92, 110, 0.22), transparent 72%),
+        rgba(25, 9, 30, 0.58);
     }
-    .organ-visual-btn svg.liver-svg {
+
+    /* Genshin-Artifact Style 3D Turntable Showcase */
+    .artifact-stage {
+      position: relative;
       width: 100%;
-      max-width: 310px;
-      height: auto;
-      filter: drop-shadow(0 18px 34px rgba(10, 2, 14, 0.55));
-      transition: transform 0.38s var(--ease-smooth);
+      max-width: 340px;
+      height: 245px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 780px;
+      transform-style: preserve-3d;
+      transition: transform 0.4s var(--ease-smooth);
     }
-    .organ-visual-btn:hover svg.liver-svg { transform: scale(1.04); }
+    .organ-visual-btn:hover .artifact-stage {
+      transform: scale(1.045);
+    }
+    .artifact-pedestal {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 244px;
+      height: 244px;
+      margin-left: -122px;
+      pointer-events: none;
+      transform: rotateX(75deg);
+      transform-style: preserve-3d;
+    }
+    .pedestal-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(246, 200, 159, 0.26);
+      animation: pedestalSpin 32s linear infinite;
+    }
+    .pedestal-ring::before, .pedestal-ring::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: rgba(246, 200, 159, 0.65);
+      transform: rotate(45deg);
+      top: -3px;
+      left: 50%;
+      margin-left: -3px;
+    }
+    .pedestal-ring::after {
+      top: auto;
+      bottom: -3px;
+      opacity: 0.45;
+    }
+    .pedestal-inner {
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 200, 159, 0.34);
+      box-shadow:
+        0 0 26px rgba(246, 200, 159, 0.14),
+        inset 0 0 22px rgba(179, 92, 110, 0.18);
+      animation: pedestalSpinRev 44s linear infinite;
+    }
+    .artifact-shadow {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      width: 170px;
+      height: 24px;
+      margin-left: -85px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(8, 2, 12, 0.66), transparent);
+      pointer-events: none;
+      animation: shadowBreathe 11s ease-in-out infinite;
+    }
+    .artifact-body {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: artifactFloatTurn 10s ease-in-out infinite;
+    }
+    @keyframes artifactFloatTurn {
+      0%, 100% {
+        transform: translateY(2px) rotateY(-24deg) rotateX(6deg) rotateZ(-0.6deg);
+      }
+      25% {
+        transform: translateY(-7px) rotateY(0deg) rotateX(1.5deg) rotateZ(0.2deg);
+      }
+      50% {
+        transform: translateY(1px) rotateY(24deg) rotateX(-5deg) rotateZ(0.6deg);
+      }
+      75% {
+        transform: translateY(-8px) rotateY(0deg) rotateX(4deg) rotateZ(-0.2deg);
+      }
+    }
+    @keyframes pedestalSpin {
+      from { transform: rotateZ(0deg); }
+      to { transform: rotateZ(360deg); }
+    }
+    @keyframes pedestalSpinRev {
+      from { transform: rotateZ(360deg); }
+      to { transform: rotateZ(0deg); }
+    }
+    @keyframes shadowBreathe {
+      0%, 50%, 100% { transform: scale(1); opacity: 0.72; }
+      25%, 75% { transform: scale(0.84); opacity: 0.42; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .artifact-body, .pedestal-ring, .pedestal-inner, .artifact-shadow {
+        animation: none !important;
+      }
+    }
+
+    svg.liver-svg {
+      width: 100%;
+      max-width: 318px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 34px rgba(10, 2, 14, 0.58));
+    }
     .organ-tap-hint {
-      margin-top: 8px;
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1226,13 +1287,20 @@
       overflow: hidden;
       cursor: zoom-out;
     }
-    .zoom-viewport svg.liver-svg {
+    .zoom-enter-scale {
       width: 100%;
-      max-width: 315px;
-      height: auto;
+      display: flex;
+      justify-content: center;
       transform: scale(1.26);
-      filter: drop-shadow(0 24px 44px rgba(8, 2, 12, 0.68));
       animation: organZoom 0.44s var(--ease-smooth) both;
+    }
+    .zoom-viewport .artifact-stage {
+      max-width: 340px;
+      height: 245px;
+    }
+    .zoom-viewport svg.liver-svg {
+      max-width: 325px;
+      filter: drop-shadow(0 24px 44px rgba(8, 2, 12, 0.72));
     }
     @keyframes organZoom {
       from { transform: scale(0.92); opacity: 0.5; }
@@ -1245,21 +1313,21 @@
     }
     .zpin {
       position: absolute;
-      max-width: 180px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(25, 9, 30, 0.86);
+      max-width: 152px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(25, 9, 30, 0.88);
       border: 1px solid rgba(246, 200, 159, 0.34);
       backdrop-filter: blur(8px);
-      font-size: 11.5px;
-      line-height: 1.3;
+      font-size: 11px;
+      line-height: 1.25;
       color: var(--krem);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
-    .zpin b { display: block; color: var(--peach); font-size: 11px; }
-    .zpin.p1 { top: 6px; left: 6px; }
-    .zpin.p2 { top: 6px; right: 6px; text-align: right; }
-    .zpin.p3 { bottom: 42px; left: 6px; }
+    .zpin b { display: block; color: var(--peach); font-size: 10.5px; }
+    .zpin.p1 { top: 4px; left: 4px; }
+    .zpin.p2 { top: 4px; right: 4px; text-align: right; }
+    .zpin.p3 { bottom: 38px; left: 4px; }
     .zoom-out-hint {
       position: absolute;
       bottom: 12px;
@@ -1270,31 +1338,91 @@
       background: rgba(60, 30, 66, 0.62);
       border: 1px solid rgba(246, 200, 159, 0.18);
     }
+    .organ-copy p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(251, 239, 228, 0.86);
+      max-width: 40ch;
+    }
+    .enz-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+    }
+    .echip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(246, 200, 159, 0.09);
+      border: 1px solid rgba(246, 200, 159, 0.22);
+      color: var(--krem);
+    }
+    .echip b { color: var(--peach); }
     .zoom-detail h3 {
       margin: 8px 0 4px;
-      font-size: 25px;
+      font-size: 24px;
       text-transform: none;
       letter-spacing: -0.02em;
       color: var(--krem);
     }
     .zoom-enz {
       display: grid;
-      gap: 6px;
+      gap: 7px;
       margin: 12px 0 14px;
     }
     .zenz-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 78px 118px 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 10px;
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(246, 200, 159, 0.12);
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .zenz-row .ez { font-weight: 700; color: var(--peach); }
-    .zenz-row .ket { color: var(--krem); text-align: right; }
+    .zenz-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(246, 200, 159, 0.14);
+      overflow: hidden;
+    }
+    .zenz-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-terang);
+    }
+    .zenz-row .ket { color: var(--krem); text-align: right; font-size: 12px; }
+    .ref-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .ref-pill {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(246, 200, 159, 0.16);
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(251, 239, 228, 0.88);
+    }
+    .ref-pill b {
+      display: block;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: 3px;
+    }
 
     footer {
       max-width: 1440px;
@@ -1315,7 +1443,7 @@
     }
     @media (max-width: 1180px) {
       .topbar-inner { flex-wrap: wrap; }
-      .grid-l1, .grid-2, .skenario-bar, .organ-slide, .zoom-grid { grid-template-columns: 1fr; }
+      .grid-l1, .grid-2, .skenario-bar, .organ-slide, .zoom-grid, .ref-pills { grid-template-columns: 1fr; }
       .organ-slide { padding: 8px 34px; }
       .bib ol { columns: 1; }
     }
@@ -1325,7 +1453,6 @@
       .gate-right { padding: 28px; }
     }
     @media (max-height: 840px) and (min-width: 1181px) {
-      .pita { padding: 3px 14px; font-size: 12px; }
       .topbar-inner { padding: 7px 24px; }
       .brand img { height: 34px; }
       .brand h1 { font-size: 21px; }
@@ -1333,11 +1460,13 @@
       .beranda-head { margin-bottom: 10px; }
       .beranda-head h2 { font-size: 21px; }
       .carousel-shell { padding: 14px 20px 12px; }
-      .organ-visual-btn { min-height: 268px; padding: 12px 16px; }
-      .organ-visual-btn svg.liver-svg { max-width: 260px; }
+      .organ-visual-btn { min-height: 282px; padding: 10px 16px; }
+      .artifact-stage { max-width: 300px; height: 215px; }
+      svg.liver-svg { max-width: 282px; }
       .zoom-shell { padding: 14px 18px; }
-      .zoom-viewport { min-height: 340px; }
-      .zoom-viewport svg.liver-svg { max-width: 265px; }
+      .zoom-viewport { min-height: 345px; }
+      .zoom-enter-scale { transform: scale(1.18); }
+      .zoom-viewport svg.liver-svg { max-width: 295px; }
       .skenario-bar { margin-bottom: 9px; gap: 10px; }
       .kartu-sk { padding: 7px 86px 7px 42px; }
       .kartu-sk .ket { display: none; }
@@ -1399,7 +1528,7 @@
               Ukur kematangannya,
               <span class="hl">bukan sekadar klaim.</span>
             </h1>
-            <p>Platform verifikasi organoid hati neonatal terkalibrasi usia berbasis model <i>well-stirred</i> dan faktor skala fisiologis.</p>
+            <p>Verifikasi organoid hati neonatal berbasis model <i>well-stirred</i>.</p>
           </div>
 
           <div class="gate-features">
@@ -1407,82 +1536,20 @@
               <span class="gf-ico">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
-              <span>Uji pola serentak 5 enzim dari sumber iPSC yang sama</span>
+              <span>Uji pola serentak 5 enzim isogenik</span>
             </div>
             <div class="gf-item">
               <span class="gf-ico">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
               </span>
-              <span>Tambatkan posisi bets pada penggaris usia metabolik manusia</span>
+              <span>Kalibrasi penggaris usia metabolik (0,12–1,80)</span>
             </div>
             <div class="gf-item">
               <span class="gf-ico">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke-linejoin="round"/></svg>
               </span>
-              <span>Gerbang rilis mandiri, Sertifikat CoA, dan jembatan farmakokinetik</span>
+              <span>Gerbang rilis, CoA &amp; jembatan farmakokinetik</span>
             </div>
-          </div>
-
-          <!-- Ilustrasi Penggaris Usia Metabolik -->
-          <div class="gate-ruler-card" aria-label="Ilustrasi penggaris usia metabolik">
-            <div class="gate-ruler-head">
-              <span>Ilustrasi Penggaris Usia Metabolik (G:S)</span>
-              <span class="sim-mini">JENDELA 0,28–0,45</span>
-            </div>
-            <svg viewBox="0 0 460 88" width="100%" role="img" aria-label="Ilustrasi skala penggaris usia metabolik 0,12 sampai 1,80">
-              <defs>
-                <linearGradient id="gGateRuler" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#F6C89F" stop-opacity="0.85"/>
-                  <stop offset="50%" stop-color="#B35C6E" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#3C1E42" stop-opacity="0.95"/>
-                </linearGradient>
-                <pattern id="gGateHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect width="6" height="6" fill="rgba(246,200,159,0.16)"/>
-                  <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(246,200,159,0.52)" stroke-width="2"/>
-                </pattern>
-              </defs>
-              <!-- Badan penggaris bergaris skala -->
-              <rect x="14" y="34" width="432" height="18" rx="6" fill="rgba(60,30,66,0.55)" stroke="rgba(246,200,159,0.28)" stroke-width="1"/>
-              <rect x="16" y="40" width="428" height="6" rx="3" fill="url(#gGateRuler)"/>
-              <!-- Jendela rilis terarsir 0,28-0,45 -->
-              <rect x="74" y="31" width="37" height="24" rx="4" fill="url(#gGateHatch)" stroke="#F6C89F" stroke-width="1.3"/>
-              <!-- Skala goresan penggaris -->
-              <g stroke="rgba(246,200,159,0.45)" stroke-width="1">
-                <line x1="16" y1="34" x2="16" y2="41"/><line x1="38" y1="34" x2="38" y2="39"/>
-                <line x1="59" y1="34" x2="59" y2="41"/><line x1="81" y1="34" x2="81" y2="39"/>
-                <line x1="102" y1="34" x2="102" y2="41"/><line x1="124" y1="34" x2="124" y2="39"/>
-                <line x1="145" y1="34" x2="145" y2="41"/><line x1="167" y1="34" x2="167" y2="39"/>
-                <line x1="188" y1="34" x2="188" y2="41"/><line x1="210" y1="34" x2="210" y2="39"/>
-                <line x1="231" y1="34" x2="231" y2="41"/><line x1="253" y1="34" x2="253" y2="39"/>
-                <line x1="274" y1="34" x2="274" y2="41"/><line x1="296" y1="34" x2="296" y2="39"/>
-                <line x1="317" y1="34" x2="317" y2="41"/><line x1="339" y1="34" x2="339" y2="39"/>
-                <line x1="360" y1="34" x2="360" y2="41"/><line x1="382" y1="34" x2="382" y2="39"/>
-                <line x1="403" y1="34" x2="403" y2="41"/><line x1="425" y1="34" x2="425" y2="39"/>
-                <line x1="444" y1="34" x2="444" y2="41"/>
-              </g>
-              <!-- Penanda bergerak 0,34 neonatus -->
-              <g class="gate-marker-float">
-                <rect x="57" y="4" width="66" height="19" rx="9.5" fill="#F6C89F"/>
-                <text x="90" y="17" font-family="Outfit,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#3C1E42">bets 0,34</text>
-                <path d="M90 31 L84 23 L96 23 Z" fill="#F6C89F"/>
-              </g>
-              <!-- Titik rujukan manusia -->
-              <circle cx="42" cy="43" r="3.2" fill="#19091E" stroke="#FBEFE4" stroke-width="1.6"/>
-              <text x="42" y="67" font-size="9.5" fill="#F6C89F" text-anchor="middle">0,12</text>
-              <text x="42" y="78" font-size="8.5" fill="rgba(251,239,228,0.72)" text-anchor="middle">prematur</text>
-
-              <circle cx="90" cy="43" r="3.5" fill="#F6C89F" stroke="#19091E" stroke-width="1.5"/>
-              <text x="93" y="67" font-size="9.5" font-weight="700" fill="#FBEFE4" text-anchor="start">0,34</text>
-              <text x="93" y="78" font-size="8.5" fill="#F6C89F" text-anchor="start">neonatus</text>
-
-              <circle cx="177" cy="43" r="3.2" fill="#19091E" stroke="#FBEFE4" stroke-width="1.6"/>
-              <text x="177" y="67" font-size="9.5" fill="#F6C89F" text-anchor="middle">0,75</text>
-              <text x="177" y="78" font-size="8.5" fill="rgba(251,239,228,0.72)" text-anchor="middle">anak 3–9 th</text>
-
-              <circle cx="401" cy="43" r="3.2" fill="#19091E" stroke="#FBEFE4" stroke-width="1.6"/>
-              <text x="401" y="67" font-size="9.5" fill="#F6C89F" text-anchor="middle">1,80</text>
-              <text x="401" y="78" font-size="8.5" fill="rgba(251,239,228,0.72)" text-anchor="middle">dewasa</text>
-            </svg>
           </div>
         </div>
 
@@ -1533,21 +1600,16 @@
 
         <div class="gate-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg>
-          <span><b>Simulasi lokal:</b> akses masuk ini berjalan sepenuhnya di peramban. Tidak ada pendaftaran pengguna, basis data, maupun pengiriman data ke server.</span>
+          <span><b>Mode lokal:</b> berjalan langsung di peramban tanpa mengirim data keluar.</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================================================================
-       APLIKASI UTAMA (4 LAYER)
+       APLIKASI UTAMA (5 LAYER)
        ================================================================ -->
   <div id="app-shell" class="gate-hidden">
-    <div class="pita" role="status">
-      <span class="tag">SIMULASI</span>
-      <span>Data contoh untuk demonstrasi alur verifikasi &middot; bukan hasil pengukuran platform</span>
-    </div>
-
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
@@ -1581,19 +1643,19 @@
         <button class="kartu-sk" data-c="0" aria-pressed="true">
           <span class="kb">1</span>
           <span class="nm">Batch terkalibrasi</span>
-          <span class="ket">Lima arah pola terpenuhi serentak; rasio dalam jendela rilis.</span>
+          <span class="ket">5 pola lolos &middot; G:S dalam jendela.</span>
           <span class="pil">LOLOS</span>
         </button>
         <button class="kartu-sk" data-c="1" aria-pressed="false">
           <span class="kb">2</span>
           <span class="nm">Organoid gagal matang</span>
-          <span class="ket">Kedua rasio lolos, tetapi CYP3A7 tidak naik &amp; SULT tidak terjaga.</span>
+          <span class="ket">Rasio lolos, pola CYP3A7/SULT gagal.</span>
           <span class="pil">DITAHAN</span>
         </button>
         <button class="kartu-sk" data-c="2" aria-pressed="false">
           <span class="kb">3</span>
           <span class="nm">Konfigurasi dewasa</span>
-          <span class="ket">Penanda melompat ke jangkar 1,80 pada penggaris usia.</span>
+          <span class="ket">Penanda melompat ke jangkar 1,80.</span>
           <span class="pil">DITOLAK</span>
         </button>
       </nav>
@@ -1602,8 +1664,8 @@
       <section class="layer-view active" id="layer-beranda" role="tabpanel" aria-labelledby="tab-beranda">
         <div class="beranda-head">
           <div>
-            <h2>Eksplorasi Ontogeni Hati Manusia</h2>
-            <div class="sub2">Geser ke kanan atau kiri untuk membandingkan fase hati, lalu tekan organ hati untuk memperbesar detail metaboliknya.</div>
+            <h2>Ontogeni Hati Manusia</h2>
+            <div class="sub2">Geser antar fase &middot; Ketuk organ untuk inspeksi detail</div>
           </div>
           <div class="beranda-actions">
             <div class="stage-pills" role="group" aria-label="Pilih fase hati">
@@ -1629,7 +1691,7 @@
           </div>
 
           <div class="car-footer">
-            <span id="car-pos">Fase 2 dari 3 &middot; Geser kartu atau gunakan tombol panah</span>
+            <span id="car-pos">Fase 2 dari 3 &middot; Geser atau klik panah</span>
             <div class="car-dots" id="car-dots" aria-label="Indikator fase"></div>
           </div>
         </div>
@@ -1647,7 +1709,7 @@
               <span class="no">A/B</span>
               <div>
                 <h2>Penanda Metabolik</h2>
-                <div class="sub2">Set A pediatrik vs Set B dewasa (pmol/mnt/10<sup>6</sup> sel)</div>
+                <div class="sub2">Set A vs B (pmol/mnt/10<sup>6</sup> sel)</div>
               </div>
             </div>
             <div class="sum-list" id="sum-list"></div>
@@ -1667,10 +1729,10 @@
                 <span class="no">1</span>
                 <div>
                   <h2>Panel pola</h2>
-                  <div class="sub2">Lipat-perubahan pediatrik &divide; dewasa pada sumbu logaritmik</div>
+                  <div class="sub2">Lipat-perubahan pediatrik &divide; dewasa (skala log)</div>
                 </div>
               </div>
-              <div class="tagline">Bukan skor tunggal, melainkan pola arah berlawanan.</div>
+              <div class="tagline">Pola arah berlawanan 5 enzim, bukan skor tunggal.</div>
               <div id="svg-pola"></div>
               <div class="rasio">
                 <div class="kotak-r">
@@ -1692,11 +1754,11 @@
                 <span class="no">2</span>
                 <div>
                   <h2>Penggaris usia metabolik</h2>
-                  <div class="sub2">Rasio glukuronida : sulfat terhadap lima titik rujukan manusia</div>
+                  <div class="sub2">Posisi rasio G:S terhadap 5 rujukan manusia</div>
                 </div>
               </div>
               <div id="svg-gg"></div>
-              <div class="kecil">Jendela rilis <b style="color:var(--krem)" id="jw"></b> <span class="lencana l-tim">USULAN TIM</span> diturunkan dari dua titik rujukan terdekat; penetapannya luaran fase F1.</div>
+              <div class="kecil">Jendela rilis <b style="color:var(--krem)" id="jw"></b> <span class="lencana l-tim">USULAN TIM</span> &middot; Luaran fase F1</div>
             </article>
           </div>
 
@@ -1706,7 +1768,7 @@
               <span class="no">3</span>
               <div>
                 <h2>Gerbang rilis</h2>
-                <div class="sub2">Putusan mandiri &amp; alasan per kriteria</div>
+                <div class="sub2">Putusan &amp; rincian kriteria</div>
               </div>
             </div>
             <div id="putusan"></div>
@@ -1729,7 +1791,7 @@
               <span class="no">IN</span>
               <div>
                 <h2>Masukan hasil pengukuran</h2>
-                <div class="sub2">Satuan pmol/menit/10<sup>6</sup> sel &middot; Set A pediatrik vs Set B dewasa (sumber iPSC sama)</div>
+                <div class="sub2">Set A vs Set B dari sumber iPSC sama (pmol/mnt/10<sup>6</sup> sel)</div>
               </div>
             </div>
             <table class="masukan">
@@ -1740,7 +1802,7 @@
             </table>
 
             <h3>Informasi bets</h3>
-            <div class="kecil" style="margin:-2px 0 8px">Tidak mengubah putusan gerbang rilis; ikut tercetak di Sertifikat Analisis.</div>
+            <div class="kecil" style="margin:-2px 0 8px">Tercetak di CoA; tidak mengubah putusan rilis.</div>
             <div class="info">
               <div><label for="i-id">ID bets</label><input type="text" id="i-id" value="NH-SIM-001"></div>
               <div><label for="i-g">Genotipe CYP3A5 donor</label><select id="i-g"><option>*3/*3</option><option>*1/*3</option><option>*1/*1</option><option>belum diketahui</option></select></div>
@@ -1748,7 +1810,7 @@
               <div><label for="i-c">Kontrol chip tanpa sel</label><select id="i-c"><option>ada</option><option>tidak</option></select></div>
             </div>
             <div style="margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-              <span class="kecil">Setiap perubahan nilai langsung memperbarui seluruh modul.</span>
+              <span class="kecil">Pembaruan otomatis di seluruh modul.</span>
               <button class="aksi2" data-goto="ringkasan">&larr; Lihat Ringkasan Visual</button>
             </div>
           </article>
@@ -1759,7 +1821,7 @@
               <span class="no">3</span>
               <div>
                 <h2>Sertifikat Analisis (CoA)</h2>
-                <div class="sub2">Dokumen terstruktur untuk catatan bets dan verifikasi ulang oleh pengguna</div>
+                <div class="sub2">Ringkasan bets terstruktur siap salin</div>
               </div>
             </div>
             <div class="coa-bar">
@@ -1784,7 +1846,7 @@
               <span class="no">4</span>
               <div>
                 <h2>Jembatan farmakokinetik</h2>
-                <div class="sub2">Model <i>well-stirred</i> dengan faktor skala fisiologis yang dapat diubah pengguna</div>
+                <div class="sub2">Model <i>well-stirred</i> &amp; faktor skala fisiologis</div>
               </div>
             </div>
             <div class="kecil" style="margin-bottom:10px">
@@ -1818,16 +1880,16 @@
                 <span class="no">5</span>
                 <div>
                   <h2>Cakupan prediksi</h2>
-                  <div class="sub2">Porsi klirens total yang benar-benar tercakup oleh hati</div>
+                  <div class="sub2">Porsi klirens total yang tercakup hati</div>
                 </div>
               </div>
-              <label class="kecil" for="s-cmp" style="display:block;margin-bottom:4px">Pilih senyawa uji</label>
+              <label class="kecil" for="s-cmp" style="display:block;margin-bottom:4px">Senyawa uji</label>
               <select id="s-cmp" style="max-width:320px;margin-bottom:8px">
                 <option value="p">Parasetamol (neonatus)</option>
                 <option value="k">Kafein (neonatus prematur)</option>
               </select>
               <div id="cak"></div>
-              <p class="kecil" style="margin:10px 0 0">Peran kafein: anggota panel pola dan kontrol spesifisitas. Konfigurasi dewasa wajib menghasilkan paraxanthine terukur; konfigurasi neonatal tidak.</p>
+              <p class="kecil" style="margin:10px 0 0">Kafein: kontrol spesifisitas — dewasa hasilkan paraxanthine; neonatus tidak.</p>
             </article>
 
             <article class="panel">
@@ -1836,12 +1898,12 @@
                 <span class="no">7</span>
                 <div>
                   <h2>Uji kepekaan hepatoselularitas</h2>
-                  <div class="sub2">Rentang terpublikasi 99 sampai 139 juta sel per gram hati</div>
+                  <div class="sub2">Rentang 99–139 juta sel per gram hati</div>
                 </div>
               </div>
               <div id="svg-sens"></div>
               <div class="kalimat" id="sens-kal"></div>
-              <p class="kecil" style="margin:6px 0 0">Ontogeni hepatoselularitas manusia tidak ditemukan dalam penelusuran literatur, sehingga kepekaannya ditampilkan secara terbuka.</p>
+              <p class="kecil" style="margin:6px 0 0">Ontogeni hepatoselularitas belum tersedia di literatur; rentang ditampilkan terbuka.</p>
             </article>
           </div>
         </div>
@@ -1856,7 +1918,7 @@
               <span class="no">6</span>
               <div>
                 <h2>Tabel nilai rujukan &amp; ambang kerja</h2>
-                <div class="sub2">Transparansi antara nilai terpublikasi, usulan tim yang dapat diubah, dan asumsi ilustratif</div>
+                <div class="sub2">Sumber terpublikasi, usulan tim, dan asumsi ilustratif</div>
               </div>
             </div>
             <div style="display:flex;gap:10px;align-items:center;margin:8px 0 10px;flex-wrap:wrap" class="kecil">
@@ -1879,9 +1941,11 @@
                 <div class="sub2">Subtema: <i>Developing Pediatric Physiology-Based Testing Platforms to Support Safety Evaluation of Children's Therapeutics</i></div>
               </div>
             </div>
-            <p style="margin:6px 0 10px;font-size:14px">
-              Alat laboratorium riset <i>in vitro</i>, bukan alat diagnostik atau klinis. Perhitungan di halaman ini menggunakan model farmakokinetik <i>well-stirred</i>, faktor skala fisiologis, dan analisis kepekaan baku. Ekstrapolasi ke <i>in vivo</i> dan nilai rujukan usia lain masih menjadi tantangan. Pembelajaran mesin baru bermakna setelah fase F1 (minimal 3 bets, beberapa lini iPSC, dua konfigurasi); saat ini hanya interpolasi terhadap lima titik rujukan.
-            </p>
+            <div class="ref-pills">
+              <div class="ref-pill"><b>Riset In Vitro</b>Alat laboratorium riset; bukan perangkat diagnostik atau klinis.</div>
+              <div class="ref-pill"><b>Model Fisiologis</b>Farmakokinetik <i>well-stirred</i>, faktor skala, dan uji kepekaan baku.</div>
+              <div class="ref-pill"><b>Tahap Validasi</b>Saat ini interpolasi 5 titik; pembelajaran mesin baru bermakna pasca-F1 (&ge;3 bets).</div>
+            </div>
             <h3>Daftar Pustaka Utama</h3>
             <ol>
               <li>Subash, S., &amp; Prasad, B. (2024). <i>Drug Metabolism and Disposition</i>. Komposisi CYP hati bergantung usia; kelimpahan SULT; rasio dewasa 1,80.</li>
@@ -2416,9 +2480,9 @@
         $("jw").textContent = f(S.t.jLo, 2) + "–" + f(S.t.jHi, 2);
 
         var ketPutusan = {
-          LOLOS: "Pola arah berlawanan dan kedua rasio memenuhi kriteria neonatus.",
-          DITAHAN: "Bets ditahan: ada kriteria pola atau rasio yang tidak terpenuhi.",
-          DITOLAK: "Bets ditolak: rasio G:S melompat melewati jendela rilis ke arah dewasa."
+          LOLOS: "Pola arah & kedua rasio memenuhi target neonatus.",
+          DITAHAN: "Kriteria pola atau rasio belum terpenuhi.",
+          DITOLAK: "Rasio G:S melompat melewati jendela ke arah dewasa."
         };
         $("putusan").innerHTML =
           '<div class="putusan p-' + res.putusan + '">' + IKBESAR[res.putusan] +
@@ -2434,14 +2498,14 @@
 
         var tetapHtml = "";
         if (res.putusan === "LOLOS") {
-          tetapHtml = '<div class="tetap">Seluruh 5 penanda pola dan posisi penggaris usia terverifikasi untuk konfigurasi neonatus cukup bulan.</div>';
+          tetapHtml = '<div class="tetap">5 penanda pola &amp; penggaris usia terverifikasi untuk neonatus cukup bulan.</div>';
         } else if (res.putusan === "DITAHAN" && R.r2Pos === "dalam" && R.r1Ok) {
-          tetapHtml = '<div class="tetap">Kedua rasio ringkasan tetap lolos, tetapi uji pola gagal. Ini membuktikan gerbang rilis menahan organoid lemah/gagal matang yang akan lolos jika hanya dinilai dengan rasio skalar.</div>';
+          tetapHtml = '<div class="tetap">Rasio skalar lolos, namun pola gagal — gerbang rilis menahan organoid gagal matang.</div>';
         } else if (res.putusan === "DITOLAK") {
           var gagalCount = res.pola.daftar.filter(function (x) { return !x.ok; }).length;
-          tetapHtml = '<div class="tetap">Penanda melompat ke jangkar dewasa (' + f(R.r2, 2) + '); ' + gagalCount + ' dari 5 penanda pola gagal sementara SULT tetap terjaga seperti pada hati dewasa.</div>';
+          tetapHtml = '<div class="tetap">G:S melompat ke dewasa (' + f(R.r2, 2) + '); ' + gagalCount + '/5 penanda pola gagal sementara SULT tetap terjaga.</div>';
         } else {
-          tetapHtml = '<div class="tetap">Periksa kriteria bertanda silang di atas sebelum merilis bets untuk pengujian toksisitas atau farmakokinetik.</div>';
+          tetapHtml = '<div class="tetap">Periksa kriteria bertanda ✕ sebelum merilis bets.</div>';
         }
         $("tetap").innerHTML = tetapHtml;
 
@@ -2526,9 +2590,8 @@
         s += '<text x="' + (X(a.hpgl) + 6) + '" y="' + (Y(a.clh) - 8) + '" font-family="var(--font-display)" font-size="13" font-weight="700" fill="' + C.krem + '">' + f(a.clh, 2) + "</text>";
         s += '<text x="' + (X(b.hpgl) - 6) + '" y="' + (Y(b.clh) + 18) + '" font-family="var(--font-display)" font-size="13" font-weight="700" fill="' + C.krem + '" text-anchor="end">' + f(b.clh, 2) + "</text>";
         $("svg-sens").innerHTML = s + "</svg>";
-        $("sens-kal").textContent = "Dari 99 ke 139 juta sel/g, prediksi CLh neonatus bergeser " +
-          (K.persen >= 0 ? "+" : "") + f(K.persen, 1) + "% (CLint skala naik " +
-          f((139 / 99 - 1) * 100, 1) + "%; teredam oleh batas aliran darah hati Q).";
+        $("sens-kal").textContent = "99 → 139 jt sel/g: CLh neonatus bergeser " +
+          (K.persen >= 0 ? "+" : "") + f(K.persen, 1) + "% (teredam aliran darah Q).";
       }
 
       function renderPK() {
@@ -2537,14 +2600,14 @@
         $("pk-a").textContent = f(J.dws.clh, 2);
         $("pk-r").textContent = f(J.rasio, 2);
         $("pk-det").innerHTML =
-          "CL<sub>int,skala</sub>: neonatus " + f(J.neo.clintSkala, 1) + " · dewasa " + f(J.dws.clintSkala, 1) +
-          " mL/menit/kg. Berat hati/kg: neonatus " + f(S.pk.neo.bh / S.pk.neo.bb, 1) +
-          " · dewasa " + f(S.pk.dws.bh / S.pk.dws.bb, 1) + " g/kg.";
+          "CL<sub>int,skala</sub>: <b>" + f(J.neo.clintSkala, 1) + "</b> vs <b>" + f(J.dws.clintSkala, 1) +
+          "</b> mL/mnt/kg &middot; Berat hati: <b>" + f(S.pk.neo.bh / S.pk.neo.bb, 1) +
+          "</b> vs <b>" + f(S.pk.dws.bh / S.pk.dws.bb, 1) + "</b> g/kg.";
         var p = J.paparan;
         $("pk-kal").textContent = Math.abs(p - 1) < 0.05
-          ? "Pada dosis per kg yang sama, paparan (AUC) hepatik neonatus diperkirakan setara dengan dewasa."
-          : "Pada dosis per kg yang sama, paparan (AUC) neonatus diperkirakan " + f(p, 1) + " kali paparan dewasa" +
-            (p > 1 ? ", dengan asumsi klirens hepatik sebagai jalur eliminasi utama." : "; klirens hepatik per kg neonatus lebih tinggi pada set asumsi ini.");
+          ? "Dosis/kg sama: AUC hepatik neonatus setara dewasa."
+          : "Dosis/kg sama: AUC neonatus ≈ " + f(p, 1) + "× dewasa" +
+            (p > 1 ? " (asumsi eliminasi hepatik dominan)." : " (klirens/kg neonatus lebih tinggi pada set ini).");
         renderSens();
       }
 
@@ -2560,15 +2623,15 @@
         if (c === "p") {
           $("cak").innerHTML =
             bar(66.5, "sulfasi 65–68% klirens", true) +
-            '<div class="kecil">Kontribusi sulfasi pada neonatus 65–68% <span class="lencana l-pub">TERPUBLIKASI</span> (<i>Life</i>, 2025, 15(7):1099); glukuronidasi dan oksidasi juga terjadi di hati.</div>' +
+            '<div class="kecil">Sulfasi neonatus 65–68% <span class="lencana l-pub">TERPUBLIKASI</span> (<i>Life</i>, 2025, 15(7):1099).</div>' +
             '<div class="kartu-info">' + st(true, "Prediksi diizinkan") +
-            " Porsi klirens total yang tercakup oleh hati: <b>tinggi</b>. Klirens hepatik pada Modul 4 dapat dibaca sebagai pendekatan klirens total.</div>";
+            " Cakupan hati tinggi — CL<sub>h</sub> Modul 4 memadai mendekati klirens total.</div>";
         } else {
           $("cak").innerHTML =
             bar(14, "hati ±14% · ginjal ±86%", false) +
-            '<div class="kecil">Pada neonatus prematur sekitar 86% kafein diekskresikan utuh lewat ginjal <span class="lencana l-pub">TERPUBLIKASI</span> (Aranda dkk., 1979).</div>' +
+            '<div class="kecil">±86% ekskresi ginjal <span class="lencana l-pub">TERPUBLIKASI</span> (Aranda dkk., 1979).</div>' +
             '<div class="tolak">' + st(false, "Prediksi klirens total ditolak") +
-            '<div style="margin-top:6px;font-size:13.5px">Hati hanya mencakup sekitar 14% klirens total kafein pada neonatus prematur. Chip hati tidak memodelkan ekskresi ginjal, sehingga klirens total tidak diprediksi.</div>' +
+            '<div style="margin-top:6px;font-size:13.5px">Hati hanya mencakup ±14% klirens kafein prematur (ekskresi ginjal tidak dimodelkan).</div>' +
             '<div class="kalimat" style="font-size:14px;margin-top:8px">Alat yang menolak memprediksi apa yang tidak bisa diprediksinya lebih dipercaya.</div></div>';
         }
       }
@@ -2642,116 +2705,243 @@
           id: "fetal",
           nama: "Hati Fetal",
           tag: "FASE FETAL · < 32 MINGGU",
-          ringkas: "Dominasi penuh CYP3A7 sebelum saklar metabolik pascanatal berlangsung; aktivitas CYP1A2 dan glukuronidasi masih sangat minimal.",
+          ringkas: "Lobus kiri berkembang besar; dominan CYP3A7 & sulfasi.",
+          chips: [["CYP3A7", "↑↑ Dominan"], ["CYP1A2", "Negatif"], ["UGT", "Imatur"]],
           gs: "0,12",
           gsKet: "Mian dkk., 2014 (<32 mg)",
-          berat: "Relatif tinggi terhadap massa tubuh fetal",
-          jendela: "Di bawah jendela rilis (0,28–0,45)",
+          berat: "Rasio bobot tinggi",
+          jendela: "Di bawah jendela (0,28–0,45)",
           skalaOrgan: 0.85,
-          gradA: "#DF9C95",
-          gradB: "#8E435A",
+          gradA: "#E7A89E",
+          gradB: "#9A4861",
           gradC: "#3C1E42",
           pins: [
-            { t: "Fase I · CYP3A7", v: "Sangat dominan sebelum lahir" },
-            { t: "Fase I · CYP1A2", v: "Praktis tidak terdeteksi" },
-            { t: "Fase II · UGT & SULT", v: "UGT imatur · sulfasi dominan" }
+            { t: "CYP3A7", v: "Dominan fetal" },
+            { t: "CYP1A2", v: "Tidak terdeteksi" },
+            { t: "SULT · UGT", v: "Sulfasi terjaga" }
           ],
           enzim: [
-            ["CYP3A7", "Dominan tinggi (isoenzim utama fetal)"],
-            ["CYP3A4", "Sangat rendah (saklar pascanatal belum aktif)"],
-            ["CYP1A2", "Praktis tidak terdeteksi"],
-            ["UGT (glukuronidasi)", "Imatur"],
-            ["SULT (sulfasi)", "Relatif terjaga dibanding fase I"]
+            ["CYP3A7", "Dominan tinggi", 92],
+            ["CYP3A4", "Sangat rendah", 10],
+            ["CYP1A2", "Negatif", 4],
+            ["UGT", "Imatur (0,12)", 14],
+            ["SULT", "Terjaga", 45]
           ],
-          catatan: "Organoid iPSC cenderung berhenti pada fenotip menyerupai hepatosit fetal; pada NeoHepatica sifat ini dititrasi tepat ke sasaran neonatus cukup bulan.",
+          catatan: "Organoid iPSC alami sering terhenti di fase ini; perlu titrasi menuju neonatus.",
           preset: 1
         },
         {
           id: "neonatus",
           nama: "Hati Neonatus Cukup Bulan",
           tag: "TARGET KALIBRASI · 0–28 HARI",
-          ringkas: "Sasaran utama NeoHepatica: CYP3A7 tetap tinggi sementara CYP3A4, CYP1A2, dan UGT masih rendah, dengan jalur sulfasi tetap terjaga.",
+          ringkas: "Target utama NeoHepatica: CYP3A7 tinggi, SULT terjaga, UGT masih rendah.",
+          chips: [["CYP3A7", "~75% CYP"], ["SULT1A1", "24% · Aktif"], ["G:S", "0,34"]],
           gs: "0,34",
-          gsKet: "Miller dkk., 1976 (dalam jendela 0,28–0,45)",
-          berat: "±115 g pada 3,4 kg (33,8 g/kg)",
-          jendela: "Terkalibrasi di dalam jendela rilis",
+          gsKet: "Miller dkk., 1976",
+          berat: "±115 g (33,8 g/kg · 3,4 kg)",
+          jendela: "Masuk jendela rilis",
           skalaOrgan: 0.96,
           gradA: "#F6C89F",
           gradB: "#B35C6E",
           gradC: "#3C1E42",
           pins: [
-            { t: "Fase I · CYP3A7", v: "~75% total CYP (0–12 hari)" },
-            { t: "Fase I · CYP1A2", v: "Praktis tidak terdeteksi" },
-            { t: "Fase II · SULT & UGT", v: "SULT1A1 24% · sulfasi 65–68%" }
+            { t: "CYP3A7", v: "~75% total CYP" },
+            { t: "CYP1A2", v: "Tidak terdeteksi" },
+            { t: "SULT1A1", v: "24% · 65–68% PCT" }
           ],
           enzim: [
-            ["CYP3A7", "Sekitar 75% total CYP pada 0–12 hari"],
-            ["CYP3A4", "Rendah (mencapai 50% kadar dewasa pada 6–12 bulan)"],
-            ["CYP1A2", "Praktis tidak terdeteksi"],
-            ["UGT (glukuronidasi)", "Imatur (rasio G:S 0,34)"],
-            ["SULT (sulfasi)", "Terjaga: SULT1A1 24%, SULT2A1 38% (65–68% klirens PCT)"]
+            ["CYP3A7", "~75% total CYP (0–12 hr)", 80],
+            ["CYP3A4", "Rendah (50% @ 6–12 bln)", 22],
+            ["CYP1A2", "Tidak terdeteksi", 5],
+            ["UGT", "Imatur (G:S 0,34)", 26],
+            ["SULT", "SULT1A1 24% · 65–68% klirens", 68]
           ],
-          catatan: "Laju alir perfusi dititrasi, bukan dimaksimalkan, agar organoid mempertahankan pola arah berlawanan yang terverifikasi di penggaris usia 0,28–0,45.",
+          catatan: "Perfusi dititrasi—bukan dimaksimalkan—agar tetap di jendela 0,28–0,45.",
           preset: 0
         },
         {
           id: "dewasa",
           nama: "Hati Dewasa",
           tag: "PEMBANDING SET B · ACUAN 100%",
-          ringkas: "Konfigurasi pembanding dari sumber iPSC yang sama: CYP3A7 menghilang, digantikan dominasi CYP3A4, CYP1A2, dan glukuronidasi penuh.",
+          ringkas: "Lobus kanan masif; saklar penuh ke CYP3A4, CYP1A2, & glukuronidasi.",
+          chips: [["CYP3A4", "100% Acuan"], ["CYP1A2", "Paraxanthine +"], ["G:S", "1,80"]],
           gs: "1,80",
-          gsKet: "Subash & Prasad, 2024 (dewasa)",
-          berat: "25,7 g/kg berat badan (±1.799 g / 70 kg)",
-          jendela: "Ditolak sebagai model neonatus (jangkar dewasa)",
+          gsKet: "Subash & Prasad, 2024",
+          berat: "25,7 g/kg (±1.799 g / 70 kg)",
+          jendela: "Jangkar dewasa (ditolak)",
           skalaOrgan: 1.07,
-          gradA: "#D48B8E",
+          gradA: "#DA9393",
           gradB: "#94425B",
           gradC: "#2C1133",
           pins: [
-            { t: "Fase I · CYP3A4", v: "Acuan 100% · CYP3A7 hilang" },
-            { t: "Fase I · CYP1A2", v: "100% · paraxanthine terukur" },
-            { t: "Fase II · UGT & SULT", v: "Glukuronidasi dominan (G:S 1,80)" }
+            { t: "CYP3A4", v: "Acuan 100%" },
+            { t: "CYP1A2", v: "Paraxanthine +" },
+            { t: "UGT · SULT", v: "G:S dewasa 1,80" }
           ],
           enzim: [
-            ["CYP3A7", "Tidak terdeteksi (saklar ke CYP3A4 selesai)"],
-            ["CYP3A4", "Acuan 100%"],
-            ["CYP1A2", "Acuan 100% (menghasilkan paraxanthine terukur)"],
-            ["UGT (glukuronidasi)", "Acuan 100% (rasio G:S 1,80)"],
-            ["SULT (sulfasi)", "Acuan 100%"]
+            ["CYP3A7", "Hilang (saklar selesai)", 3],
+            ["CYP3A4", "Acuan 100%", 100],
+            ["CYP1A2", "100% · Paraxanthine +", 100],
+            ["UGT", "100% (G:S 1,80)", 100],
+            ["SULT", "Acuan 100%", 100]
           ],
-          catatan: "Digunakan sebagai Set B (pembanding isogenik) agar perbedaan metabolik benar-benar diatribusikan ke usia, bukan perbedaan donor atau lini sel.",
+          catatan: "Set B dari iPSC sama untuk mengisolasi perbedaan usia murni.",
           preset: 2
         }
       ];
 
       function svgHati(f, idx, uid) {
         var gid = "lh-" + uid + "-" + idx;
-        var sc = f.skalaOrgan;
-        return '<svg class="liver-svg" viewBox="0 0 340 230" role="img" aria-label="Ilustrasi anatomi ' + esc(f.nama) + '">' +
+        /* Geometri anatomi khas tiap fase: fetal (lobus kiri besar), neonatus (transisi), dewasa (lobus kanan dominan & vaskular padat) */
+        var geo = {
+          fetal: {
+            rLobe: "M180 54 C156 42 116 43 82 68 C54 90 48 128 60 158 C72 184 102 190 132 176 C150 168 164 156 176 142 C179 112 180 82 180 54 Z",
+            lLobe: "M179 55 C208 54 244 52 278 66 C306 78 312 96 298 112 C282 128 244 136 206 140 C190 142 183 144 175 142 C178 112 179 82 179 55 Z",
+            falc: "M183 52 Q186 92 178 142 Q173 147 170 143 Q177 95 178 53 Z",
+            falcEdge: "M181 53 Q183 96 175 143",
+            teres: "M175 143 Q170 162 162 174",
+            ivcTop: "M172 30 C172 30 174 53 175 56 L188 55 C189 48 190 36 190 30 Z",
+            ivcLumen: { cx: 181, cy: 30, rx: 9, ry: 3.4 },
+            ivcBot: "M180 138 L181 154 C183 157 188 157 190 154 L190 136 Z",
+            gb: "M138 166 C133 174 125 186 130 194 C135 201 146 198 151 188 C154 180 154 170 154 162 Z",
+            duct: "M151 164 Q163 152 171 142 M169 144 L167 176",
+            porta: "M173 138 C148 128 118 126 88 134 M144 129 C132 108 118 92 98 84 M130 130 C116 148 100 162 84 168 M180 126 C210 112 242 104 274 96 M216 112 C232 94 250 82 268 78",
+            hepV: "M180 55 C160 76 138 94 114 106 M183 56 C198 76 218 92 242 102 M176 58 C170 86 164 108 156 124",
+            rim: "M74 96 C92 66 134 52 170 57",
+            rimL: "M196 60 C230 58 264 62 288 74"
+          },
+          neonatus: {
+            rLobe: "M188 48 C162 34 114 32 74 60 C42 84 34 128 48 164 C60 194 96 202 130 186 C148 178 166 164 182 146 C186 114 188 80 188 48 Z",
+            lLobe: "M186 49 C214 54 248 48 286 58 C314 66 324 80 314 94 C302 109 266 118 224 126 C204 130 192 138 181 146 C184 114 186 80 186 49 Z",
+            falc: "M190 46 Q193 90 184 146 Q178 151 175 147 Q182 95 184 47 Z",
+            falcEdge: "M188 47 Q190 95 180 147",
+            teres: "M180 147 Q175 166 168 179",
+            ivcTop: "M177 24 C177 24 179 47 180 50 L195 49 C196 42 197 30 197 24 Z",
+            ivcLumen: { cx: 187, cy: 24, rx: 10, ry: 3.6 },
+            ivcBot: "M186 138 L187 158 C189 161 195 161 197 158 L197 136 Z",
+            gb: "M138 172 C131 182 122 196 128 205 C134 213 147 209 152 197 C155 188 154 176 155 166 Z",
+            duct: "M152 168 Q165 155 174 143 M172 145 L170 182",
+            porta: "M178 139 C150 128 118 123 82 132 M146 128 C132 104 114 86 90 74 M124 128 C108 148 92 164 72 174 M110 100 C92 94 74 96 60 104 M186 124 C216 108 248 96 286 82 M224 105 C240 86 258 72 280 65 M236 101 C254 106 270 102 288 94",
+            hepV: "M185 49 C164 74 138 94 108 108 M189 50 C206 72 228 86 254 92 M182 52 C174 84 166 110 156 128 M152 72 C130 70 108 74 92 84",
+            rim: "M64 96 C86 60 132 44 174 49",
+            rimL: "M202 55 C238 55 274 58 302 68"
+          },
+          dewasa: {
+            rLobe: "M192 42 C162 24 106 24 64 56 C28 84 20 132 36 172 C50 206 94 214 132 194 C154 182 172 166 186 144 C190 110 192 76 192 42 Z",
+            lLobe: "M190 43 C218 50 254 44 294 52 C324 58 336 72 324 84 C310 98 268 106 224 118 C204 124 194 134 185 144 C188 110 190 76 190 43 Z",
+            falc: "M194 40 Q197 86 188 144 Q182 149 179 145 Q186 92 188 41 Z",
+            falcEdge: "M192 41 Q194 92 184 145",
+            teres: "M184 145 Q179 166 172 181",
+            ivcTop: "M180 18 C180 18 182 41 183 44 L200 43 C201 36 202 24 202 18 Z",
+            ivcLumen: { cx: 191, cy: 18, rx: 11, ry: 3.8 },
+            ivcBot: "M189 136 L190 159 C192 162 198 162 200 159 L200 134 Z",
+            gb: "M138 178 C130 189 121 204 127 214 C134 222 148 218 153 205 C156 195 155 182 156 170 Z",
+            duct: "M153 172 Q167 157 177 143 M175 145 L173 186",
+            porta: "M182 138 C152 126 116 120 74 130 M148 126 C132 98 110 78 82 64 M120 126 C100 148 82 168 58 180 M104 94 C84 86 64 90 48 100 M138 142 C128 164 114 182 96 192 M190 120 C222 104 256 90 298 76 M230 100 C248 80 268 66 292 60 M244 96 C264 100 282 94 302 86",
+            hepV: "M189 43 C166 70 138 92 102 108 M193 44 C212 68 236 80 264 86 M186 46 C176 80 168 108 156 128 M152 68 C128 64 104 68 84 80 M142 96 C122 102 102 114 86 126",
+            rim: "M54 96 C78 54 128 36 176 42",
+            rimL: "M206 50 C244 48 282 52 310 62"
+          }
+        }[f.id];
+
+        return '<div class="artifact-stage">' +
+          '<div class="artifact-pedestal" aria-hidden="true">' +
+          '<div class="pedestal-ring"></div>' +
+          '<div class="pedestal-inner"></div>' +
+          '</div>' +
+          '<div class="artifact-shadow" aria-hidden="true"></div>' +
+          '<div class="artifact-body">' +
+          '<svg class="liver-svg" viewBox="0 0 360 240" role="img" aria-label="Ilustrasi anatomi ' + esc(f.nama) + '">' +
           '<defs>' +
-          '<linearGradient id="' + gid + '" x1="8%" y1="10%" x2="92%" y2="88%">' +
-          '<stop offset="0%" stop-color="' + f.gradA + '" stop-opacity="0.92"/>' +
-          '<stop offset="52%" stop-color="' + f.gradB + '" stop-opacity="0.90"/>' +
-          '<stop offset="100%" stop-color="' + f.gradC + '" stop-opacity="0.96"/>' +
+          /* Gradasi parenkim utama sesuai fase & warna situs */
+          '<linearGradient id="' + gid + '-main" x1="8%" y1="8%" x2="90%" y2="92%">' +
+          '<stop offset="0%" stop-color="' + f.gradA + '"/>' +
+          '<stop offset="48%" stop-color="' + f.gradB + '"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '"/>' +
           '</linearGradient>' +
-          '<linearGradient id="' + gid + '-edge" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          /* Lobus kiri sedikit lebih hangat-terang agar batas anatomi menonjol */
+          '<linearGradient id="' + gid + '-left" x1="0%" y1="10%" x2="100%" y2="88%">' +
+          '<stop offset="0%" stop-color="' + f.gradA + '" stop-opacity="0.96"/>' +
+          '<stop offset="56%" stop-color="' + f.gradB + '" stop-opacity="0.92"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '"/>' +
+          '</linearGradient>' +
+          /* Highlight kubah 3D */
+          '<radialGradient id="' + gid + '-dome" cx="34%" cy="32%" r="52%">' +
+          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.46"/>' +
+          '<stop offset="45%" stop-color="#F6C89F" stop-opacity="0.16"/>' +
+          '<stop offset="100%" stop-color="#3C1E42" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          /* Bayangan tepi inferior (kedalaman visceral) */
+          '<linearGradient id="' + gid + '-visc" x1="50%" y1="52%" x2="50%" y2="100%">' +
+          '<stop offset="0%" stop-color="#19091E" stop-opacity="0"/>' +
+          '<stop offset="100%" stop-color="#19091E" stop-opacity="0.54"/>' +
+          '</linearGradient>' +
+          /* Kantung empedu selaras palet peach-rose-plum */
+          '<linearGradient id="' + gid + '-gb" x1="20%" y1="0%" x2="80%" y2="100%">' +
+          '<stop offset="0%" stop-color="#E2BA95"/>' +
+          '<stop offset="52%" stop-color="#8B635E"/>' +
+          '<stop offset="100%" stop-color="#43243B"/>' +
+          '</linearGradient>' +
+          /* Vena kava inferior */
+          '<linearGradient id="' + gid + '-ivc" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#5B2E5E"/>' +
+          '<stop offset="45%" stop-color="#C97D8A"/>' +
+          '<stop offset="100%" stop-color="#3C1E42"/>' +
+          '</linearGradient>' +
+          /* Kilap dinamis mengikuti putaran pelan artefak */
+          '<linearGradient id="' + gid + '-sheen" x1="0%" y1="0%" x2="100%" y2="30%">' +
+          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0"/>' +
+          '<stop offset="48%" stop-color="#FBEFE4" stop-opacity="0.18"/>' +
+          '<stop offset="56%" stop-color="#F6C89F" stop-opacity="0.08"/>' +
+          '<stop offset="100%" stop-color="#FBEFE4" stop-opacity="0"/>' +
+          '<animateTransform attributeName="gradientTransform" type="translate" values="-0.7 0; 0.7 0; -0.7 0" dur="11s" repeatCount="indefinite"/>' +
+          '</linearGradient>' +
+          /* Ligamen falsiformis */
+          '<linearGradient id="' + gid + '-lig" x1="0%" y1="0%" x2="0%" y2="100%">' +
           '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.72"/>' +
-          '<stop offset="100%" stop-color="#F6C89F" stop-opacity="0.22"/>' +
+          '<stop offset="100%" stop-color="#F6C89F" stop-opacity="0.28"/>' +
           '</linearGradient>' +
+          '<clipPath id="' + gid + '-clip"><path d="' + geo.rLobe + '"/><path d="' + geo.lLobe + '"/></clipPath>' +
           '</defs>' +
-          '<g transform="translate(170 115) scale(' + sc + ') translate(-170 -115)">' +
-          /* Siluet lobus kanan & kiri anatomi hati */
-          '<path d="M54 142 C46 108 62 66 108 50 C145 37 176 42 198 51 C212 57 224 52 246 49 C277 45 300 62 292 84 C283 107 242 117 204 128 C184 134 171 149 156 167 C140 185 106 196 79 184 C61 176 58 158 54 142 Z" ' +
-          'fill="url(#' + gid + ')" stroke="url(#' + gid + '-edge)" stroke-width="2" stroke-linejoin="round"/>' +
-          /* Ligamen falsiformis pemisah lobus */
-          '<path d="M189 49 C185 78 180 105 174 133" fill="none" stroke="#FBEFE4" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>' +
-          /* Jalur vena porta & percabangan intrahepatik halus */
-          '<path d="M174 133 C152 126 124 121 96 129 M146 124 C136 106 122 92 104 83 M132 125 C120 142 106 155 88 162" fill="none" stroke="#F6C89F" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<path d="M180 120 C206 105 234 94 264 82 M214 103 C228 86 244 74 260 66" fill="none" stroke="#F6C89F" stroke-opacity="0.36" stroke-width="1.5" stroke-linecap="round"/>' +
-          /* Highlight permukaan lobus */
-          '<path d="M74 96 C94 68 134 55 170 57" fill="none" stroke="#FBEFE4" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<circle cx="174" cy="133" r="4" fill="#FBEFE4" fill-opacity="0.65"/>' +
-          '</g></svg>';
+
+          /* 1. Struktur posterior (di belakang tepi hati) */
+          '<g>' +
+          '<path d="' + geo.ivcBot + '" fill="url(#' + gid + '-ivc)" opacity="0.88"/>' +
+          '<path d="' + geo.ivcTop + '" fill="url(#' + gid + '-ivc)" stroke="rgba(246,200,159,0.34)" stroke-width="1"/>' +
+          '<ellipse cx="' + geo.ivcLumen.cx + '" cy="' + geo.ivcLumen.cy + '" rx="' + geo.ivcLumen.rx + '" ry="' + geo.ivcLumen.ry + '" fill="#240D2B" stroke="rgba(246,200,159,0.52)" stroke-width="1.2"/>' +
+          '<path d="' + geo.duct + '" fill="none" stroke="#C9A082" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>' +
+          '<path d="' + geo.gb + '" fill="url(#' + gid + '-gb)" stroke="rgba(246,200,159,0.45)" stroke-width="1.2"/>' +
+          '<path d="' + geo.gb + '" fill="url(#' + gid + '-dome)" opacity="0.5"/>' +
+          '</g>' +
+
+          /* 2. Parenkim Lobus Kiri & Kanan dengan kedalaman 3D */
+          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-left)" stroke="rgba(251,239,228,0.46)" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-main)" stroke="rgba(251,239,228,0.54)" stroke-width="1.6" stroke-linejoin="round"/>' +
+
+          /* 3. Vaskularisasi intrahepatik + bayangan & kilap di dalam klip parenkim */
+          '<g clip-path="url(#' + gid + '-clip)">' +
+          '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-dome)"/>' +
+          '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-visc)"/>' +
+          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-visc)" opacity="0.65"/>' +
+          /* Cabang vena porta (aliran masuk dari porta hepatis) */
+          '<path d="' + geo.porta + '" fill="none" stroke="#F6C89F" stroke-opacity="0.40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="' + geo.porta + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/>' +
+          /* Cabang vena hepatika menuju VCI */
+          '<path d="' + geo.hepV + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/>' +
+          /* Sapuan cahaya kapsul Glisson yang berputar halus */
+          '<rect x="0" y="0" width="360" height="240" fill="url(#' + gid + '-sheen)"/>' +
+          '</g>' +
+
+          /* 4. Alur fisura, ligamen falsiformis, ligamen teres & tepi kilap kapsul */
+          '<path d="' + geo.falc + '" fill="url(#' + gid + '-lig)"/>' +
+          '<path d="' + geo.falcEdge + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.78" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<path d="' + geo.teres + '" fill="none" stroke="#F6C89F" stroke-opacity="0.72" stroke-width="2.1" stroke-linecap="round"/>' +
+          '<path d="' + geo.rim + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.44" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="' + geo.rimL + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.30" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<circle cx="' + (geo.ivcLumen.cx - 8) + '" cy="142" r="3.4" fill="#FBEFE4" fill-opacity="0.65"/>' +
+          '</svg>' +
+          '</div>' +
+          '</div>';
       }
 
       function renderBeranda() {
@@ -2763,19 +2953,22 @@
             svgHati(f, i, "car") +
             '<span class="organ-tap-hint">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>' +
-            'Tekan organ untuk zoom in detail</span>' +
+            'Ketuk organ untuk inspeksi detail</span>' +
             '</button>' +
             '<div class="organ-copy">' +
             '<span class="stage-tag">' + esc(f.tag) + '</span>' +
             '<h3>' + esc(f.nama) + '</h3>' +
             '<p>' + esc(f.ringkas) + '</p>' +
+            '<div class="enz-chips">' +
+            f.chips.map(function (c) { return '<span class="echip"><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</span>'; }).join("") +
+            '</div>' +
             '<div class="organ-stats">' +
             '<div class="ostat"><div class="k">Rasio G:S Rujukan</div><div class="val">' + esc(f.gs) + '</div></div>' +
-            '<div class="ostat"><div class="k">Status di Penggaris Usia</div><div class="val" style="font-size:14.5px;line-height:1.3;margin-top:4px">' + esc(f.jendela) + '</div></div>' +
+            '<div class="ostat"><div class="k">Penggaris Usia</div><div class="val" style="font-size:14.5px;line-height:1.3;margin-top:4px">' + esc(f.jendela) + '</div></div>' +
             '</div>' +
             '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-            '<button type="button" class="aksi" data-zoom="' + i + '">Periksa Detail (Zoom In)</button>' +
-            '<button type="button" class="aksi2" data-load-preset="' + f.preset + '">Uji di Verifikasi Bets &rarr;</button>' +
+            '<button type="button" class="aksi" data-zoom="' + i + '">Inspeksi Detail (Zoom)</button>' +
+            '<button type="button" class="aksi2" data-load-preset="' + f.preset + '">Uji Verifikasi &rarr;</button>' +
             '</div></div></div>';
         }).join("");
 
@@ -2800,7 +2993,7 @@
         });
         $("car-prev").disabled = S.stage <= 0;
         $("car-next").disabled = S.stage >= HATI_FASE.length - 1;
-        $("car-pos").textContent = "Fase " + (S.stage + 1) + " dari " + HATI_FASE.length + " (" + HATI_FASE[S.stage].nama + ") · Geser kanan/kiri atau tekan organ";
+        $("car-pos").textContent = "Fase " + (S.stage + 1) + "/" + HATI_FASE.length + " · " + HATI_FASE[S.stage].nama;
       }
 
       function setStage(idx) {
@@ -2815,33 +3008,35 @@
         z.innerHTML =
           '<div class="zoom-grid">' +
           '<div class="zoom-viewport" id="zoom-out-area" role="button" tabindex="0" aria-label="Perkecil dan kembali ke karusel">' +
-          svgHati(f, S.stage, "zoom") +
+          '<div class="zoom-enter-scale">' + svgHati(f, S.stage, "zoom") + '</div>' +
           '<div class="zoom-pins">' +
           '<div class="zpin p1"><b>' + esc(f.pins[0].t) + '</b>' + esc(f.pins[0].v) + '</div>' +
           '<div class="zpin p2"><b>' + esc(f.pins[1].t) + '</b>' + esc(f.pins[1].v) + '</div>' +
           '<div class="zpin p3"><b>' + esc(f.pins[2].t) + '</b>' + esc(f.pins[2].v) + '</div>' +
           '</div>' +
-          '<span class="zoom-out-hint">Ketuk organ atau tekan Esc untuk perkecil</span>' +
+          '<span class="zoom-out-hint">Ketuk organ atau Esc untuk kembali</span>' +
           '</div>' +
           '<div class="zoom-detail">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
           '<span class="stage-tag" style="margin:0">' + esc(f.tag) + '</span>' +
-          '<button type="button" class="aksi2" id="btn-zoom-close">&larr; Perkecil (Kembali ke Geser)</button>' +
+          '<button type="button" class="aksi2" id="btn-zoom-close">&larr; Kembali ke Geser</button>' +
           '</div>' +
           '<h3>' + esc(f.nama) + '</h3>' +
           '<div class="kecil">' + esc(f.catatan) + '</div>' +
-          '<div class="organ-stats" style="margin:12px 0">' +
-          '<div class="ostat"><div class="k">Rasio G:S Rujukan</div><div class="val" style="font-size:20px">' + esc(f.gs) + '</div><div class="kecil" style="font-size:11.5px">' + esc(f.gsKet) + '</div></div>' +
-          '<div class="ostat"><div class="k">Berat Hati Acuan</div><div class="val" style="font-size:16px;margin-top:4px">' + esc(f.berat) + '</div></div>' +
+          '<div class="organ-stats" style="margin:10px 0">' +
+          '<div class="ostat"><div class="k">Rasio G:S</div><div class="val" style="font-size:20px">' + esc(f.gs) + '</div><div class="kecil" style="font-size:11.5px">' + esc(f.gsKet) + '</div></div>' +
+          '<div class="ostat"><div class="k">Berat Hati Acuan</div><div class="val" style="font-size:15.5px;margin-top:4px">' + esc(f.berat) + '</div></div>' +
           '</div>' +
           '<div class="zoom-enz">' +
           f.enzim.map(function (ez) {
-            return '<div class="zenz-row"><span class="ez">' + esc(ez[0]) + '</span><span class="ket">' + esc(ez[1]) + '</span></div>';
+            return '<div class="zenz-row"><span class="ez">' + esc(ez[0]) + '</span>' +
+              '<span class="zenz-bar" aria-hidden="true"><i style="width:' + ez[2] + '%"></i></span>' +
+              '<span class="ket">' + esc(ez[1]) + '</span></div>';
           }).join("") +
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-          '<button type="button" class="aksi" data-load-preset="' + f.preset + '">Muat Contoh Terkait di Verifikasi &rarr;</button>' +
-          '<button type="button" class="aksi2" data-goto="pk">Lihat Jembatan PK &rarr;</button>' +
+          '<button type="button" class="aksi" data-load-preset="' + f.preset + '">Muat Contoh di Verifikasi &rarr;</button>' +
+          '<button type="button" class="aksi2" data-goto="pk">Jembatan PK &rarr;</button>' +
           '</div>' +
           '</div></div>';
       }
