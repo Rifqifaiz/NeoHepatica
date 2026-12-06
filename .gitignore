@@ -1,0 +1,9 @@
+# macOS system files
+.DS_Store
+
+# Research documents, pitch deck, and raw image assets (kept local)
+*.pdf
+*.docx
+*.jpg
+*.jpeg
+*.png
