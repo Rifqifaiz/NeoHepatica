@@ -2,29 +2,29 @@
 **Project ID:** 4332035775579371373
 
 ## 1. Visual Theme & Atmosphere
-An editorial, high-precision dark plum scientific instrument inspired by modern multi-layer clinical telemetry dashboards. The mood is calm, confident, and ultra-legible: deep plum obsidian surfaces (`#1E0D23`, `#2B1432`, `#3C1E42`) anchored by warm luminous peach (`#F6C89F`), dusty rose (`#B35C6E`), and soft cream ink (`#FBEFE4`). Atmospheric radial glows and subtle glassmorphic layering separate primary verification signals from secondary analytical benches without visual clutter.
+An editorial, smooth dark plum scientific instrument modeled after clean clinical telemetry dashboards. The mood is calm, fluid, and refined: deep plum obsidian surfaces (`#19091E`, `#240F2A`, `#3C1E42`) anchored by warm luminous peach (`#F6C89F`), dusty rose (`#B35C6E`), and soft cream ink (`#FBEFE4`). Ambient concentric wave lines and frosted glass layering keep focus on primary verification signals.
 
 ## 2. Color Palette & Roles
-- **Deep Plum Canvas (`#1E0D23`)** — Primary viewport background with subtle warm radial gradients.
+- **Deep Plum Canvas (`#19091E`)** — Primary viewport background with subtle warm radial gradients.
 - **Royal Plum Base (`#3C1E42`)** — Brand anchor, active elevated borders, and gradient endpoint.
-- **Glass Plum Surface (`rgba(60, 30, 66, 0.42)`)** — Frosted translucent module containers with 1px hairline border (`rgba(246, 200, 159, 0.20)`).
+- **Glass Plum Surface (`rgba(60, 30, 66, 0.34)`)** — Frosted translucent module containers (`backdrop-filter: blur(12px)`) with hairline border (`rgba(246, 200, 159, 0.17)`).
 - **Warm Peach (`#F6C89F`)** — Primary highlight, passing criteria badges, active navigation indicator, and gradient start.
-- **Dusty Rose (`#B35C6E`)** — Secondary structural accent, gradient midpoint, hold/warning emphasis, and dashed falsification boundary.
+- **Dusty Rose (`#B35C6E`)** — Secondary structural accent, gradient midpoint, hold emphasis, and dashed falsification boundary.
 - **Brand Signature Gradient (`linear-gradient(135deg, #F6C89F 0%, #B35C6E 50%, #3C1E42 100%)`)** — Top accent rules, primary CTA pills, and brand wordmark.
-- **Soft Cream (`#FBEFE4`)** — High-contrast primary body text and tabular numerical readouts.
+- **Soft Cream (`#FBEFE4`)** — High-contrast primary body text and numerical readouts.
 
 ## 3. Typography Rules
-- **Display & Headings (`Space Grotesk`)** — Geometric scientific authority with tight tracking (`-0.025em`) and weight-driven hierarchy (`600–700`).
-- **Body & UI Controls (`Plus Jakarta Sans`)** — Crisp, balanced legibility for Indonesian laboratory copy, criteria lists, and navigation tabs (`400–700`).
-- **Data & Coordinates (`JetBrains Mono`)** — Strictly `tabular-nums` for fold-change ratios, clearance rates (`mL/menit/kg`), age-ruler ticks, and the Certificate of Analysis (`CoA`).
+- **Display & Headings (`Outfit`)** — Smooth, contemporary geometric-humanist curves (`600–700`) with tight, fluid tracking (`-0.02em`), also used for large KPI numbers with `tabular-nums` so numbers never look boxy or stiff.
+- **Body & UI Controls (`Plus Jakarta Sans`)** — Soft, balanced readability for Indonesian laboratory copy, criteria lists, and navigation tabs (`400–700`).
+- **Certificate & Code (`IBM Plex Mono`)** — Clean monospace strictly for the Certificate of Analysis (`CoA`) block, keyboard hints, and tiny status tags.
 
 ## 4. Component Stylings
-- **Top Sticky Navigation Bar:** Frosted translucent plum header (`backdrop-filter: blur(16px)`) with the NeoHepatica emblem, 4 layered page-view tabs (*Ringkasan & Verifikasi*, *Input & Sertifikat CoA*, *Jembatan PK & Kepekaan*, *Rujukan & Metodologi*), and a permanent `SIMULASI` indicator pill.
-- **Scenario Switcher Pills:** Tactile 3-card selector strip (`1 Batch Terkalibrasi`, `2 Organoid Gagal Matang`, `3 Konfigurasi Dewasa`) with keyboard shortcut badges (`1`, `2`, `3`) and crisp state transitions (`transform`, `border-color`, `box-shadow`).
-- **Cards & Panels:** Generously rounded corners (`18px` outer, `12px` inner metric tiles), soft hairline top highlight, and diffused plum shadow.
-- **Verdict Gate Banner:** Distinct semantic shapes & fills — Warm Peach solid (`LOLOS`), Dusty Rose (`DITAHAN`), and Dark Plum with bold dashed rose border (`DITOLAK`) — ensuring color-blind accessibility alongside check/pause/cross icons.
+- **Opening Access Gate (`Halaman Pembuka`):** Split frosted card with editorial showcase on the left and local demo access gate on the right (`Coba akun demo` one-click button + manual `demo` / `neo2026` credentials + explicit local-browser simulation notice).
+- **Top Sticky Navigation Bar:** Frosted translucent plum header (`backdrop-filter: blur(18px)`) with the NeoHepatica emblem, 4 layered page-view tabs (*Ringkasan & Verifikasi*, *Input & Sertifikat CoA*, *Jembatan PK & Kepekaan*, *Rujukan & Metodologi*), active user/batch status pill, and a button to return to the opening screen.
+- **Scenario Switcher Pills:** Tactile 3-card selector strip (`1 Batch terkalibrasi`, `2 Organoid gagal matang`, `3 Konfigurasi dewasa`) with smooth state transitions.
+- **Verdict Gate Banner:** Distinct semantic shapes & fills — Warm Peach solid (`LOLOS`), Dusty Rose (`DITAHAN`), and Dark Plum with bold dashed rose border (`DITOLAK`).
 
-## 5. Layout & Layering Principles
-- Multi-layer tabbed architecture prevents vertical fatigue and keeps every page clean, spacious, and scannable at both `1366×768` and `1920×1080`.
-- Smooth view transitions (`opacity` + `translateY` 10px over `280ms cubic-bezier(0.2, 0.8, 0.2, 1)`) when switching layers or loading scenarios.
+## 5. Layout & Motion Principles
+- Smooth opening-gate dissolve (`350ms`) into the 4-layer workbench (`280ms cubic-bezier(0.2, 0.8, 0.2, 1)`).
+- Full above-the-fold fit on Layer 01 at both `1366×768` and `1920×1080`.
 - Zero external AI/LLM wording; strictly scientific pharmacokinetics terminology (*well-stirred model*, physiological scaling, sensitivity analysis).
