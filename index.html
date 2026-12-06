@@ -525,13 +525,13 @@
     }
     .nav-tab {
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: rgba(251, 239, 228, 0.78);
       background: transparent;
       border: 0;
       border-radius: 10px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -935,6 +935,367 @@
     .bib ol { columns: 2; column-gap: 36px; padding-left: 20px; margin: 8px 0 0; }
     .bib li { margin-bottom: 6px; break-inside: avoid; font-size: 13.5px; color: rgba(251, 239, 228, 0.9); }
 
+    /* ================================================================
+       LAYER 00: BERANDA — KARUSEL HATI INTERAKTIF & ZOOM-IN DETAIL
+       ================================================================ */
+    .beranda-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .beranda-head h2 { font-size: 24px; letter-spacing: -0.02em; }
+    .beranda-head .sub2 { font-size: 13.5px; margin-top: 3px; }
+    .beranda-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-pills {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(60, 30, 66, 0.42);
+      border: 1px solid var(--garis);
+    }
+    .stage-pill {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(251, 239, 228, 0.78);
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .stage-pill:hover { color: var(--krem); background: rgba(246, 200, 159, 0.08); }
+    .stage-pill[aria-pressed="true"] {
+      background: var(--peach);
+      color: var(--ungu);
+      font-weight: 700;
+    }
+
+    /* Carousel Container */
+    .carousel-shell {
+      position: relative;
+      border-radius: 22px;
+      background: var(--kaca);
+      border: 1px solid var(--garis);
+      box-shadow: var(--bayang);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+      padding: 20px 24px 18px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .carousel-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 200, 159, 0.45), transparent);
+      pointer-events: none;
+    }
+    .carousel-viewport {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      padding: 6px 0;
+    }
+    .carousel-viewport:active { cursor: grabbing; }
+    .carousel-track {
+      display: flex;
+      align-items: stretch;
+      transition: transform 0.42s var(--ease-smooth);
+      will-change: transform;
+    }
+    .carousel-track.dragging { transition: none; }
+
+    .organ-slide {
+      flex: 0 0 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      padding: 8px 46px;
+      opacity: 0.45;
+      transform: scale(0.95);
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-smooth);
+    }
+    .organ-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .organ-visual-btn {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      border-radius: 20px;
+      border: 1px solid rgba(246, 200, 159, 0.16);
+      background:
+        radial-gradient(320px 220px at 50% 50%, rgba(246, 200, 159, 0.11), transparent 72%),
+        rgba(20, 7, 25, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px 14px;
+      cursor: zoom-in;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.28s var(--ease-smooth);
+    }
+    .organ-visual-btn:hover {
+      border-color: var(--garis-terang);
+      background:
+        radial-gradient(340px 240px at 50% 50%, rgba(246, 200, 159, 0.17), transparent 72%),
+        rgba(25, 9, 30, 0.56);
+    }
+    .organ-visual-btn svg.liver-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      filter: drop-shadow(0 18px 34px rgba(10, 2, 14, 0.55));
+      transition: transform 0.38s var(--ease-smooth);
+    }
+    .organ-visual-btn:hover svg.liver-svg { transform: scale(1.04); }
+    .organ-tap-hint {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(246, 200, 159, 0.85);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(60, 30, 66, 0.55);
+      border: 1px solid rgba(246, 200, 159, 0.20);
+    }
+    .organ-tap-hint svg { width: 13px; height: 13px; }
+
+    .organ-copy .stage-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--garis-terang);
+      color: var(--peach);
+      background: rgba(246, 200, 159, 0.09);
+      margin-bottom: 10px;
+    }
+    .organ-copy h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: var(--krem);
+    }
+    .organ-copy p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(251, 239, 228, 0.84);
+      max-width: 44ch;
+    }
+    .organ-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ostat {
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--garis);
+    }
+    .ostat .k { font-size: 11.5px; color: rgba(246, 200, 159, 0.82); }
+    .ostat .val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--krem);
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .car-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--garis-terang);
+      background: rgba(25, 9, 30, 0.78);
+      color: var(--peach);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .car-arrow:hover {
+      background: var(--peach);
+      color: var(--ungu);
+      border-color: var(--peach);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .car-arrow:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+    .car-arrow.prev { left: 14px; }
+    .car-arrow.next { right: 14px; }
+    .car-arrow svg { width: 18px; height: 18px; }
+
+    .car-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(246, 200, 159, 0.12);
+      font-size: 12px;
+      color: rgba(246, 200, 159, 0.78);
+    }
+    .car-dots { display: flex; gap: 7px; align-items: center; }
+    .car-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(246, 200, 159, 0.28);
+      cursor: pointer;
+      transition: width 0.24s var(--ease-smooth), background 0.24s ease;
+    }
+    .car-dot[aria-current="true"] {
+      width: 26px;
+      background: var(--peach);
+    }
+
+    /* Zoom-In Detail View */
+    .zoom-shell {
+      display: none;
+      border-radius: 22px;
+      background: var(--kaca);
+      border: 1px solid var(--garis-terang);
+      box-shadow: var(--bayang);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 18px 22px;
+      animation: zoomInPanel 0.34s var(--ease-smooth) both;
+    }
+    .zoom-shell.active { display: block; }
+    .carousel-shell.hidden { display: none; }
+    @keyframes zoomInPanel {
+      from { opacity: 0; transform: scale(0.975); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .zoom-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .zoom-viewport {
+      position: relative;
+      min-height: 390px;
+      border-radius: 18px;
+      border: 1px solid rgba(246, 200, 159, 0.22);
+      background:
+        radial-gradient(380px 280px at 50% 48%, rgba(246, 200, 159, 0.18), transparent 72%),
+        rgba(18, 5, 22, 0.62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 18px 18px;
+      overflow: hidden;
+      cursor: zoom-out;
+    }
+    .zoom-viewport svg.liver-svg {
+      width: 100%;
+      max-width: 315px;
+      height: auto;
+      transform: scale(1.26);
+      filter: drop-shadow(0 24px 44px rgba(8, 2, 12, 0.68));
+      animation: organZoom 0.44s var(--ease-smooth) both;
+    }
+    @keyframes organZoom {
+      from { transform: scale(0.92); opacity: 0.5; }
+      to { transform: scale(1.26); opacity: 1; }
+    }
+    .zoom-pins {
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+    }
+    .zpin {
+      position: absolute;
+      max-width: 180px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(25, 9, 30, 0.86);
+      border: 1px solid rgba(246, 200, 159, 0.34);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--krem);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .zpin b { display: block; color: var(--peach); font-size: 11px; }
+    .zpin.p1 { top: 6px; left: 6px; }
+    .zpin.p2 { top: 6px; right: 6px; text-align: right; }
+    .zpin.p3 { bottom: 42px; left: 6px; }
+    .zoom-out-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 11.5px;
+      color: rgba(246, 200, 159, 0.8);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(60, 30, 66, 0.62);
+      border: 1px solid rgba(246, 200, 159, 0.18);
+    }
+    .zoom-detail h3 {
+      margin: 8px 0 4px;
+      font-size: 25px;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      color: var(--krem);
+    }
+    .zoom-enz {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .zenz-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(246, 200, 159, 0.12);
+      font-size: 13px;
+    }
+    .zenz-row .ez { font-weight: 700; color: var(--peach); }
+    .zenz-row .ket { color: var(--krem); text-align: right; }
+
     footer {
       max-width: 1440px;
       margin: 8px auto 0;
@@ -954,7 +1315,8 @@
     }
     @media (max-width: 1180px) {
       .topbar-inner { flex-wrap: wrap; }
-      .grid-l1, .grid-2, .skenario-bar { grid-template-columns: 1fr; }
+      .grid-l1, .grid-2, .skenario-bar, .organ-slide, .zoom-grid { grid-template-columns: 1fr; }
+      .organ-slide { padding: 8px 34px; }
       .bib ol { columns: 1; }
     }
     @media (max-width: 880px) {
@@ -968,6 +1330,14 @@
       .brand img { height: 34px; }
       .brand h1 { font-size: 21px; }
       .wrap { padding: 9px 24px 12px; }
+      .beranda-head { margin-bottom: 10px; }
+      .beranda-head h2 { font-size: 21px; }
+      .carousel-shell { padding: 14px 20px 12px; }
+      .organ-visual-btn { min-height: 268px; padding: 12px 16px; }
+      .organ-visual-btn svg.liver-svg { max-width: 260px; }
+      .zoom-shell { padding: 14px 18px; }
+      .zoom-viewport { min-height: 340px; }
+      .zoom-viewport svg.liver-svg { max-width: 265px; }
       .skenario-bar { margin-bottom: 9px; gap: 10px; }
       .kartu-sk { padding: 7px 86px 7px 42px; }
       .kartu-sk .ket { display: none; }
@@ -1189,7 +1559,8 @@
         </div>
 
         <nav class="nav-layers" role="tablist" aria-label="Lapisan halaman">
-          <button class="nav-tab" role="tab" id="tab-ringkasan" data-layer="ringkasan" aria-selected="true"><span class="tnum">01</span> Ringkasan &amp; Verifikasi</button>
+          <button class="nav-tab" role="tab" id="tab-beranda" data-layer="beranda" aria-selected="true"><span class="tnum">00</span> Beranda</button>
+          <button class="nav-tab" role="tab" id="tab-ringkasan" data-layer="ringkasan" aria-selected="false"><span class="tnum">01</span> Ringkasan &amp; Verifikasi</button>
           <button class="nav-tab" role="tab" id="tab-input" data-layer="input" aria-selected="false"><span class="tnum">02</span> Input &amp; Sertifikat CoA</button>
           <button class="nav-tab" role="tab" id="tab-pk" data-layer="pk" aria-selected="false"><span class="tnum">03</span> Jembatan PK &amp; Kepekaan</button>
           <button class="nav-tab" role="tab" id="tab-rujukan" data-layer="rujukan" aria-selected="false"><span class="tnum">04</span> Rujukan &amp; Metodologi</button>
@@ -1206,7 +1577,7 @@
     </header>
 
     <div class="wrap">
-      <nav class="skenario-bar contoh" aria-label="Muat contoh skenario">
+      <nav class="skenario-bar contoh" id="skenario-bar" style="display:none" aria-label="Muat contoh skenario">
         <button class="kartu-sk" data-c="0" aria-pressed="true">
           <span class="kb">1</span>
           <span class="nm">Batch terkalibrasi</span>
@@ -1227,8 +1598,48 @@
         </button>
       </nav>
 
+      <!-- LAYER 00: BERANDA (EXPLORE FETAL · NEONATUS · DEWASA) -->
+      <section class="layer-view active" id="layer-beranda" role="tabpanel" aria-labelledby="tab-beranda">
+        <div class="beranda-head">
+          <div>
+            <h2>Eksplorasi Ontogeni Hati Manusia</h2>
+            <div class="sub2">Geser ke kanan atau kiri untuk membandingkan fase hati, lalu tekan organ hati untuk memperbesar detail metaboliknya.</div>
+          </div>
+          <div class="beranda-actions">
+            <div class="stage-pills" role="group" aria-label="Pilih fase hati">
+              <button type="button" class="stage-pill" data-stage="0" aria-pressed="false">Fetal</button>
+              <button type="button" class="stage-pill" data-stage="1" aria-pressed="true">Neonatus</button>
+              <button type="button" class="stage-pill" data-stage="2" aria-pressed="false">Dewasa</button>
+            </div>
+            <button type="button" class="aksi" data-goto="ringkasan">Buka Verifikasi Bets &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Mode Karusel Geser -->
+        <div class="carousel-shell" id="car-shell">
+          <button type="button" class="car-arrow prev" id="car-prev" aria-label="Fase sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="car-arrow next" id="car-next" aria-label="Fase berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="carousel-viewport" id="car-vp">
+            <div class="carousel-track" id="car-track"></div>
+          </div>
+
+          <div class="car-footer">
+            <span id="car-pos">Fase 2 dari 3 &middot; Geser kartu atau gunakan tombol panah</span>
+            <div class="car-dots" id="car-dots" aria-label="Indikator fase"></div>
+          </div>
+        </div>
+
+        <!-- Mode Zoom-In Detail Organ -->
+        <div class="zoom-shell" id="zoom-shell" aria-live="polite"></div>
+      </section>
+
       <!-- LAYER 1 -->
-      <section class="layer-view active" id="layer-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
+      <section class="layer-view" id="layer-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
         <div class="grid-l1">
           <aside class="panel">
             <span class="lbl-sim">SIMULASI</span>
@@ -1672,7 +2083,9 @@
         t: NH.salin(NH.AMBANG_AWAL),
         pk: { neo: NH.salin(NH.PK_AWAL.neo), dws: NH.salin(NH.PK_AWAL.dws) },
         contoh: 0,
-        layer: "ringkasan",
+        layer: "beranda",
+        stage: 1,
+        zoomed: false,
         unlocked: false
       };
 
@@ -1734,10 +2147,13 @@
       $("btn-exit").addEventListener("click", keluarKePembuka);
 
       /* ---------- Multi-Layer Navigation ---------- */
-      var LAYERS = ["ringkasan", "input", "pk", "rujukan"];
+      var LAYERS = ["beranda", "ringkasan", "input", "pk", "rujukan"];
       function setLayer(nama, pushHash) {
-        if (LAYERS.indexOf(nama) === -1) nama = "ringkasan";
+        if (LAYERS.indexOf(nama) === -1) nama = "beranda";
         S.layer = nama;
+        if (nama !== "beranda" && S.zoomed) closeZoom();
+        var sb = $("skenario-bar");
+        if (sb) sb.style.display = (nama === "beranda" || nama === "rujukan") ? "none" : "grid";
         document.querySelectorAll(".nav-tab").forEach(function (t) {
           t.setAttribute("aria-selected", String(t.dataset.layer === nama));
         });
@@ -1818,6 +2234,11 @@
         if (!S.unlocked) return;
         var tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "select" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "Escape" && S.layer === "beranda" && S.zoomed) { closeZoom(); return; }
+        if (S.layer === "beranda" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+          setStage(S.stage + (e.key === "ArrowRight" ? 1 : -1));
+          return;
+        }
         if (e.key === "1" || e.key === "2" || e.key === "3") muatContoh(+e.key - 1);
       });
 
@@ -2215,14 +2636,298 @@
         renderPK();
       });
 
+      /* ---------- Layer 00: Beranda Karusel Hati & Zoom-In ---------- */
+      var HATI_FASE = [
+        {
+          id: "fetal",
+          nama: "Hati Fetal",
+          tag: "FASE FETAL · < 32 MINGGU",
+          ringkas: "Dominasi penuh CYP3A7 sebelum saklar metabolik pascanatal berlangsung; aktivitas CYP1A2 dan glukuronidasi masih sangat minimal.",
+          gs: "0,12",
+          gsKet: "Mian dkk., 2014 (<32 mg)",
+          berat: "Relatif tinggi terhadap massa tubuh fetal",
+          jendela: "Di bawah jendela rilis (0,28–0,45)",
+          skalaOrgan: 0.85,
+          gradA: "#DF9C95",
+          gradB: "#8E435A",
+          gradC: "#3C1E42",
+          pins: [
+            { t: "Fase I · CYP3A7", v: "Sangat dominan sebelum lahir" },
+            { t: "Fase I · CYP1A2", v: "Praktis tidak terdeteksi" },
+            { t: "Fase II · UGT & SULT", v: "UGT imatur · sulfasi dominan" }
+          ],
+          enzim: [
+            ["CYP3A7", "Dominan tinggi (isoenzim utama fetal)"],
+            ["CYP3A4", "Sangat rendah (saklar pascanatal belum aktif)"],
+            ["CYP1A2", "Praktis tidak terdeteksi"],
+            ["UGT (glukuronidasi)", "Imatur"],
+            ["SULT (sulfasi)", "Relatif terjaga dibanding fase I"]
+          ],
+          catatan: "Organoid iPSC cenderung berhenti pada fenotip menyerupai hepatosit fetal; pada NeoHepatica sifat ini dititrasi tepat ke sasaran neonatus cukup bulan.",
+          preset: 1
+        },
+        {
+          id: "neonatus",
+          nama: "Hati Neonatus Cukup Bulan",
+          tag: "TARGET KALIBRASI · 0–28 HARI",
+          ringkas: "Sasaran utama NeoHepatica: CYP3A7 tetap tinggi sementara CYP3A4, CYP1A2, dan UGT masih rendah, dengan jalur sulfasi tetap terjaga.",
+          gs: "0,34",
+          gsKet: "Miller dkk., 1976 (dalam jendela 0,28–0,45)",
+          berat: "±115 g pada 3,4 kg (33,8 g/kg)",
+          jendela: "Terkalibrasi di dalam jendela rilis",
+          skalaOrgan: 0.96,
+          gradA: "#F6C89F",
+          gradB: "#B35C6E",
+          gradC: "#3C1E42",
+          pins: [
+            { t: "Fase I · CYP3A7", v: "~75% total CYP (0–12 hari)" },
+            { t: "Fase I · CYP1A2", v: "Praktis tidak terdeteksi" },
+            { t: "Fase II · SULT & UGT", v: "SULT1A1 24% · sulfasi 65–68%" }
+          ],
+          enzim: [
+            ["CYP3A7", "Sekitar 75% total CYP pada 0–12 hari"],
+            ["CYP3A4", "Rendah (mencapai 50% kadar dewasa pada 6–12 bulan)"],
+            ["CYP1A2", "Praktis tidak terdeteksi"],
+            ["UGT (glukuronidasi)", "Imatur (rasio G:S 0,34)"],
+            ["SULT (sulfasi)", "Terjaga: SULT1A1 24%, SULT2A1 38% (65–68% klirens PCT)"]
+          ],
+          catatan: "Laju alir perfusi dititrasi, bukan dimaksimalkan, agar organoid mempertahankan pola arah berlawanan yang terverifikasi di penggaris usia 0,28–0,45.",
+          preset: 0
+        },
+        {
+          id: "dewasa",
+          nama: "Hati Dewasa",
+          tag: "PEMBANDING SET B · ACUAN 100%",
+          ringkas: "Konfigurasi pembanding dari sumber iPSC yang sama: CYP3A7 menghilang, digantikan dominasi CYP3A4, CYP1A2, dan glukuronidasi penuh.",
+          gs: "1,80",
+          gsKet: "Subash & Prasad, 2024 (dewasa)",
+          berat: "25,7 g/kg berat badan (±1.799 g / 70 kg)",
+          jendela: "Ditolak sebagai model neonatus (jangkar dewasa)",
+          skalaOrgan: 1.07,
+          gradA: "#D48B8E",
+          gradB: "#94425B",
+          gradC: "#2C1133",
+          pins: [
+            { t: "Fase I · CYP3A4", v: "Acuan 100% · CYP3A7 hilang" },
+            { t: "Fase I · CYP1A2", v: "100% · paraxanthine terukur" },
+            { t: "Fase II · UGT & SULT", v: "Glukuronidasi dominan (G:S 1,80)" }
+          ],
+          enzim: [
+            ["CYP3A7", "Tidak terdeteksi (saklar ke CYP3A4 selesai)"],
+            ["CYP3A4", "Acuan 100%"],
+            ["CYP1A2", "Acuan 100% (menghasilkan paraxanthine terukur)"],
+            ["UGT (glukuronidasi)", "Acuan 100% (rasio G:S 1,80)"],
+            ["SULT (sulfasi)", "Acuan 100%"]
+          ],
+          catatan: "Digunakan sebagai Set B (pembanding isogenik) agar perbedaan metabolik benar-benar diatribusikan ke usia, bukan perbedaan donor atau lini sel.",
+          preset: 2
+        }
+      ];
+
+      function svgHati(f, idx, uid) {
+        var gid = "lh-" + uid + "-" + idx;
+        var sc = f.skalaOrgan;
+        return '<svg class="liver-svg" viewBox="0 0 340 230" role="img" aria-label="Ilustrasi anatomi ' + esc(f.nama) + '">' +
+          '<defs>' +
+          '<linearGradient id="' + gid + '" x1="8%" y1="10%" x2="92%" y2="88%">' +
+          '<stop offset="0%" stop-color="' + f.gradA + '" stop-opacity="0.92"/>' +
+          '<stop offset="52%" stop-color="' + f.gradB + '" stop-opacity="0.90"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '" stop-opacity="0.96"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + gid + '-edge" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.72"/>' +
+          '<stop offset="100%" stop-color="#F6C89F" stop-opacity="0.22"/>' +
+          '</linearGradient>' +
+          '</defs>' +
+          '<g transform="translate(170 115) scale(' + sc + ') translate(-170 -115)">' +
+          /* Siluet lobus kanan & kiri anatomi hati */
+          '<path d="M54 142 C46 108 62 66 108 50 C145 37 176 42 198 51 C212 57 224 52 246 49 C277 45 300 62 292 84 C283 107 242 117 204 128 C184 134 171 149 156 167 C140 185 106 196 79 184 C61 176 58 158 54 142 Z" ' +
+          'fill="url(#' + gid + ')" stroke="url(#' + gid + '-edge)" stroke-width="2" stroke-linejoin="round"/>' +
+          /* Ligamen falsiformis pemisah lobus */
+          '<path d="M189 49 C185 78 180 105 174 133" fill="none" stroke="#FBEFE4" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>' +
+          /* Jalur vena porta & percabangan intrahepatik halus */
+          '<path d="M174 133 C152 126 124 121 96 129 M146 124 C136 106 122 92 104 83 M132 125 C120 142 106 155 88 162" fill="none" stroke="#F6C89F" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M180 120 C206 105 234 94 264 82 M214 103 C228 86 244 74 260 66" fill="none" stroke="#F6C89F" stroke-opacity="0.36" stroke-width="1.5" stroke-linecap="round"/>' +
+          /* Highlight permukaan lobus */
+          '<path d="M74 96 C94 68 134 55 170 57" fill="none" stroke="#FBEFE4" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="174" cy="133" r="4" fill="#FBEFE4" fill-opacity="0.65"/>' +
+          '</g></svg>';
+      }
+
+      function renderBeranda() {
+        var track = $("car-track");
+        var dots = $("car-dots");
+        track.innerHTML = HATI_FASE.map(function (f, i) {
+          return '<div class="organ-slide' + (i === S.stage ? " is-active" : "") + '" data-idx="' + i + '">' +
+            '<button type="button" class="organ-visual-btn" data-zoom="' + i + '" aria-label="Perbesar detail ' + esc(f.nama) + '">' +
+            svgHati(f, i, "car") +
+            '<span class="organ-tap-hint">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>' +
+            'Tekan organ untuk zoom in detail</span>' +
+            '</button>' +
+            '<div class="organ-copy">' +
+            '<span class="stage-tag">' + esc(f.tag) + '</span>' +
+            '<h3>' + esc(f.nama) + '</h3>' +
+            '<p>' + esc(f.ringkas) + '</p>' +
+            '<div class="organ-stats">' +
+            '<div class="ostat"><div class="k">Rasio G:S Rujukan</div><div class="val">' + esc(f.gs) + '</div></div>' +
+            '<div class="ostat"><div class="k">Status di Penggaris Usia</div><div class="val" style="font-size:14.5px;line-height:1.3;margin-top:4px">' + esc(f.jendela) + '</div></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button type="button" class="aksi" data-zoom="' + i + '">Periksa Detail (Zoom In)</button>' +
+            '<button type="button" class="aksi2" data-load-preset="' + f.preset + '">Uji di Verifikasi Bets &rarr;</button>' +
+            '</div></div></div>';
+        }).join("");
+
+        dots.innerHTML = HATI_FASE.map(function (f, i) {
+          return '<button type="button" class="car-dot" data-stage="' + i + '" aria-current="' + (i === S.stage) + '" aria-label="Pilih ' + esc(f.nama) + '"></button>';
+        }).join("");
+
+        updateCarouselPos();
+      }
+
+      function updateCarouselPos() {
+        var track = $("car-track");
+        track.style.transform = "translateX(" + (-S.stage * 100) + "%)";
+        document.querySelectorAll(".organ-slide").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === S.stage);
+        });
+        document.querySelectorAll(".stage-pill").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(+b.dataset.stage === S.stage));
+        });
+        document.querySelectorAll(".car-dot").forEach(function (d) {
+          d.setAttribute("aria-current", String(+d.dataset.stage === S.stage));
+        });
+        $("car-prev").disabled = S.stage <= 0;
+        $("car-next").disabled = S.stage >= HATI_FASE.length - 1;
+        $("car-pos").textContent = "Fase " + (S.stage + 1) + " dari " + HATI_FASE.length + " (" + HATI_FASE[S.stage].nama + ") · Geser kanan/kiri atau tekan organ";
+      }
+
+      function setStage(idx) {
+        S.stage = Math.max(0, Math.min(HATI_FASE.length - 1, idx));
+        updateCarouselPos();
+        if (S.zoomed) renderZoomDetail();
+      }
+
+      function renderZoomDetail() {
+        var f = HATI_FASE[S.stage];
+        var z = $("zoom-shell");
+        z.innerHTML =
+          '<div class="zoom-grid">' +
+          '<div class="zoom-viewport" id="zoom-out-area" role="button" tabindex="0" aria-label="Perkecil dan kembali ke karusel">' +
+          svgHati(f, S.stage, "zoom") +
+          '<div class="zoom-pins">' +
+          '<div class="zpin p1"><b>' + esc(f.pins[0].t) + '</b>' + esc(f.pins[0].v) + '</div>' +
+          '<div class="zpin p2"><b>' + esc(f.pins[1].t) + '</b>' + esc(f.pins[1].v) + '</div>' +
+          '<div class="zpin p3"><b>' + esc(f.pins[2].t) + '</b>' + esc(f.pins[2].v) + '</div>' +
+          '</div>' +
+          '<span class="zoom-out-hint">Ketuk organ atau tekan Esc untuk perkecil</span>' +
+          '</div>' +
+          '<div class="zoom-detail">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+          '<span class="stage-tag" style="margin:0">' + esc(f.tag) + '</span>' +
+          '<button type="button" class="aksi2" id="btn-zoom-close">&larr; Perkecil (Kembali ke Geser)</button>' +
+          '</div>' +
+          '<h3>' + esc(f.nama) + '</h3>' +
+          '<div class="kecil">' + esc(f.catatan) + '</div>' +
+          '<div class="organ-stats" style="margin:12px 0">' +
+          '<div class="ostat"><div class="k">Rasio G:S Rujukan</div><div class="val" style="font-size:20px">' + esc(f.gs) + '</div><div class="kecil" style="font-size:11.5px">' + esc(f.gsKet) + '</div></div>' +
+          '<div class="ostat"><div class="k">Berat Hati Acuan</div><div class="val" style="font-size:16px;margin-top:4px">' + esc(f.berat) + '</div></div>' +
+          '</div>' +
+          '<div class="zoom-enz">' +
+          f.enzim.map(function (ez) {
+            return '<div class="zenz-row"><span class="ez">' + esc(ez[0]) + '</span><span class="ket">' + esc(ez[1]) + '</span></div>';
+          }).join("") +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button type="button" class="aksi" data-load-preset="' + f.preset + '">Muat Contoh Terkait di Verifikasi &rarr;</button>' +
+          '<button type="button" class="aksi2" data-goto="pk">Lihat Jembatan PK &rarr;</button>' +
+          '</div>' +
+          '</div></div>';
+      }
+
+      function openZoom(idx) {
+        if (typeof idx === "number") S.stage = idx;
+        updateCarouselPos();
+        S.zoomed = true;
+        renderZoomDetail();
+        $("car-shell").classList.add("hidden");
+        $("zoom-shell").classList.add("active");
+      }
+
+      function closeZoom() {
+        S.zoomed = false;
+        $("zoom-shell").classList.remove("active");
+        $("car-shell").classList.remove("hidden");
+      }
+
+      /* Swipe & Drag pointer handler pada karusel */
+      var dragStartX = null, dragDelta = 0, wasDragged = false;
+      var vp = $("car-vp");
+      var track = $("car-track");
+
+      vp.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        dragStartX = e.clientX;
+        dragDelta = 0;
+        wasDragged = false;
+        track.classList.add("dragging");
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (dragStartX === null) return;
+        dragDelta = e.clientX - dragStartX;
+        if (Math.abs(dragDelta) > 8) wasDragged = true;
+        var pct = (dragDelta / Math.max(vp.clientWidth, 1)) * 100;
+        track.style.transform = "translateX(" + (-S.stage * 100 + pct) + "%)";
+      });
+      function finishDrag() {
+        if (dragStartX === null) return;
+        track.classList.remove("dragging");
+        if (dragDelta < -50 && S.stage < HATI_FASE.length - 1) S.stage++;
+        else if (dragDelta > 50 && S.stage > 0) S.stage--;
+        dragStartX = null;
+        dragDelta = 0;
+        updateCarouselPos();
+      }
+      window.addEventListener("pointerup", finishDrag);
+      window.addEventListener("pointercancel", finishDrag);
+
+      $("car-prev").addEventListener("click", function () { setStage(S.stage - 1); });
+      $("car-next").addEventListener("click", function () { setStage(S.stage + 1); });
+
+      document.addEventListener("click", function (e) {
+        var stg = e.target.closest("[data-stage]");
+        if (stg) { setStage(+stg.dataset.stage); return; }
+        var zm = e.target.closest("[data-zoom]");
+        if (zm) {
+          if (wasDragged) { wasDragged = false; return; }
+          openZoom(+zm.dataset.zoom);
+          return;
+        }
+        if (e.target.closest("#btn-zoom-close") || e.target.closest("#zoom-out-area")) {
+          closeZoom();
+          return;
+        }
+        var lp = e.target.closest("[data-load-preset]");
+        if (lp) {
+          muatContoh(+lp.dataset.loadPreset);
+          setLayer("ringkasan");
+        }
+      });
+
       /* ---------- Inisialisasi ---------- */
+      renderBeranda();
       bangunPK();
       bangunRujukan();
       muatContoh(0);
       renderPK();
       renderCakupan();
       var hashLayer = (location.hash || "").replace("#", "");
-      if (LAYERS.indexOf(hashLayer) !== -1) {
+      if (hashLayer === "beranda-zoom") {
+        setLayer("beranda", false);
+        openZoom(1);
+        masukApp("demo", true);
+      } else if (LAYERS.indexOf(hashLayer) !== -1) {
         setLayer(hashLayer, false);
         masukApp("demo", true);
       }
