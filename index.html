@@ -935,7 +935,14 @@
       touch-action: pan-y;
       user-select: none;
     }
-    .cf-pit { position: absolute; inset: 0; }
+    .cf-pit {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
     .cf-kartu {
       position: absolute;
       left: 50%;
@@ -944,17 +951,19 @@
       margin-left: -218px;
       height: 296px;
       border-radius: 28px;
-      border: 1px solid var(--garis);
-      background: rgba(32, 14, 38, 0.44);
+      border: 1px solid transparent;
+      background: transparent;
+      filter: blur(0.9px) saturate(0.78);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
       padding: 0;
-      transition: transform 340ms var(--ease-smooth), opacity 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+      transition: transform 340ms var(--ease-smooth), opacity 320ms ease, filter 320ms ease, box-shadow 320ms ease, border-color 320ms ease, background 320ms ease;
       will-change: transform, opacity;
     }
+    .cf-kartu.jauh { filter: blur(2px) saturate(0.6); }
     .cf-kartu .cf-sinar {
       position: absolute;
       inset: 0;
@@ -968,6 +977,8 @@
     .cf-kartu.pusat {
       cursor: zoom-in;
       border-color: var(--garis-terang);
+      background: rgba(32, 14, 38, 0.44);
+      filter: none;
       box-shadow: 0 26px 60px -28px rgba(10, 3, 14, 0.78);
     }
     .cf-kartu.pusat .cf-sinar { opacity: 1; }
@@ -977,14 +988,15 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 14px;
+      bottom: 12px;
       text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(251, 239, 228, 0.9);
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: rgba(251, 239, 228, 0.72);
       opacity: 0;
       transition: opacity 300ms ease;
     }
+    .cf-nama b { display: block; font-size: 13px; font-weight: 600; color: rgba(251, 239, 228, 0.94); }
     .cf-kartu:not(.pusat) .cf-nama { opacity: 1; }
     .cf-kartu.jauh .cf-nama { opacity: 0; }
     .cf-lup {
@@ -1218,129 +1230,237 @@
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
       gap: 24px;
-      align-items: center;
+      align-items: stretch;
     }
-    .zoom-viewport {
+    /* ---- Mikroskop: organ → lobulus → sinusoid → hepatosit → enzim ---- */
+    .mk-kop {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 20px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .mk-kop h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--krem);
+      margin-top: 2px;
+    }
+    .mk-kop-k { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .mk-fase-grup {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--garis);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .mk-fase {
+      font: inherit;
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--teks-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+    .mk-fase:hover { color: var(--krem); background: rgba(246, 200, 159, 0.10); }
+    .mk-fase.kini { background: var(--grad-terang); color: var(--ungu); font-weight: 600; }
+
+    .mk-rail { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mk-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--garis);
+      background: rgba(32, 14, 38, 0.38);
+      border-radius: 999px;
+      padding: 7px 15px 7px 8px;
+      cursor: pointer;
+      color: var(--teks-2);
+      font: inherit;
+      transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+    }
+    .mk-step:hover { border-color: var(--garis-terang); background: rgba(60, 30, 66, 0.52); color: var(--krem); }
+    .mk-step .mk-n {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--peach);
+      border: 1px solid rgba(246, 200, 159, 0.4);
+      flex: none;
+    }
+    .mk-step .mk-t { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .mk-step .mk-nm { font-size: 13.5px; font-weight: 600; }
+    .mk-step .mk-uk { font-size: 11px; color: var(--teks-3); }
+    .mk-step.lewat { opacity: 0.6; }
+    .mk-step.kini { border-color: var(--peach); background: rgba(246, 200, 159, 0.13); color: var(--krem); opacity: 1; }
+    .mk-step.kini .mk-n { background: var(--grad-terang); color: var(--ungu); border-color: transparent; }
+    .mk-garis { width: 13px; height: 1px; background: rgba(246, 200, 159, 0.26); flex: none; }
+
+    .mikro-vp {
       position: relative;
-      min-height: 390px;
+      min-height: 428px;
       border-radius: 18px;
       border: 1px solid rgba(246, 200, 159, 0.22);
       background:
-        radial-gradient(380px 280px at 50% 48%, rgba(246, 200, 159, 0.18), transparent 72%),
+        radial-gradient(400px 300px at 50% 46%, rgba(246, 200, 159, 0.15), transparent 72%),
         rgba(18, 5, 22, 0.62);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 26px 18px 18px;
+      padding: 16px 12px 36px;
       overflow: hidden;
-      cursor: zoom-out;
+      cursor: zoom-in;
     }
-    .zoom-enter-scale {
-      width: 100%;
+    .mikro-vp.habis { cursor: default; }
+    .mikro-vp:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+    .mk-gbr { width: 100%; display: flex; justify-content: center; }
+    .mk-gbr.masuk { animation: lensaMasuk 0.38s var(--ease-smooth) both; }
+    .mk-gbr.naik { animation: lensaNaik 0.38s var(--ease-smooth) both; }
+    .mk-gbr.menyelam { animation: lensaSelam 0.3s cubic-bezier(0.5, 0, 0.9, 0.42) forwards; }
+    @keyframes lensaMasuk {
+      from { opacity: 0; transform: scale(0.4); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes lensaNaik {
+      from { opacity: 0; transform: scale(1.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes lensaSelam {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(3.4); }
+    }
+
+    /* Titik selam di atas struktur */
+    .hs { cursor: zoom-in; }
+    .hs:focus { outline: none; }
+    .hs-cincin {
+      fill: none;
+      stroke: var(--peach);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 7;
+      stroke-opacity: 0.26;
+      transition: stroke-opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+    .hs-denyut { animation: hsDenyut 2.9s ease-in-out infinite; }
+    @keyframes hsDenyut {
+      0%, 100% { stroke-opacity: 0.2; }
+      50% { stroke-opacity: 0.58; }
+    }
+    .hs:hover .hs-cincin,
+    .hs:focus-visible .hs-cincin { stroke-opacity: 0.95; stroke-width: 2; animation: none; }
+    .hs-lup { opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+    .hs:hover .hs-lup, .hs:focus-visible .hs-lup { opacity: 1; }
+
+    /* Aliran pembuluh pada lensa organ */
+    .alir { stroke-dasharray: 2 13; animation: alirJalan 2.4s linear infinite; }
+    .alir-balik { animation-direction: reverse; animation-duration: 3.4s; }
+    @keyframes alirJalan { to { stroke-dashoffset: -15; } }
+
+    /* Enzim dapat dipilih */
+    .enz { cursor: pointer; }
+    .enz:focus { outline: none; }
+    .enz:hover .enz-tanda, .enz:focus-visible .enz-tanda { opacity: 1; }
+    .enz:focus-visible .enz-nyala { opacity: 0.7; }
+    .mk-enz .terpilih { color: var(--peach); font-weight: 600; }
+    .mk-zona {
       display: flex;
-      justify-content: center;
-      transform: scale(1.26);
-      animation: organZoom 0.44s var(--ease-smooth) both;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 9px;
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(246, 200, 159, 0.26);
+      background: rgba(246, 200, 159, 0.07);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--teks-2);
     }
-    .zoom-viewport .artifact-stage {
-      max-width: 340px;
-      height: 245px;
-    }
-    .zoom-viewport svg.liver-svg {
-      max-width: 325px;
-      filter: drop-shadow(0 24px 44px rgba(8, 2, 12, 0.72));
-    }
-    @keyframes organZoom {
-      from { transform: scale(0.92); opacity: 0.5; }
-      to { transform: scale(1.26); opacity: 1; }
-    }
-    .zoom-pins {
-      position: absolute;
-      inset: 14px;
-      pointer-events: none;
-    }
-    .zpin {
-      position: absolute;
-      max-width: 152px;
-      padding: 5px 9px;
-      border-radius: 9px;
-      background: rgba(25, 9, 30, 0.88);
-      border: 1px solid rgba(246, 200, 159, 0.34);
-      backdrop-filter: blur(8px);
-      font-size: 11px;
-      line-height: 1.25;
+    .mk-zona b { color: var(--peach); font-weight: 600; flex: none; }
+    .mk-zona-x {
+      font: inherit;
+      font-size: 11.5px;
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--garis-terang);
+      background: transparent;
       color: var(--krem);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      flex: none;
     }
-    .zpin b { display: block; color: var(--peach); font-size: 10.5px; }
-    .zpin.p1 { top: 4px; left: 4px; }
-    .zpin.p2 { top: 4px; right: 4px; text-align: right; }
-    .zpin.p3 { bottom: 38px; left: 4px; }
-    .zoom-out-hint {
+    .mk-zona-x:hover { background: rgba(246, 200, 159, 0.14); border-color: var(--peach); }
+    svg.lensa-svg {
+      width: 100%;
+      max-width: 432px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 34px rgba(8, 2, 12, 0.58));
+    }
+    .mk-hint {
       position: absolute;
       bottom: 12px;
       font-size: 11.5px;
       color: rgba(246, 200, 159, 0.8);
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       background: rgba(60, 30, 66, 0.62);
       border: 1px solid rgba(246, 200, 159, 0.18);
     }
-    .enz-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+
+    .zoom-detail h4 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--krem);
+      margin: 5px 0 7px;
+    }
+    .mk-fase-ket {
+      margin: 14px 0;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--garis);
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--teks-2);
+    }
+    .mk-fase-cap { display: block; font-size: 11.5px; color: var(--peach); margin-bottom: 4px; }
+    .mk-fakta { display: grid; gap: 9px; margin-bottom: 14px; }
+    .mk-f { padding: 10px 14px; border-radius: 13px; border: 1px solid var(--garis); background: rgba(0, 0, 0, 0.18); }
+    .mk-fk { font-size: 12px; color: var(--teks-3); }
+    .mk-fv { font-size: 15px; font-weight: 600; color: var(--krem); margin: 2px 0 3px; line-height: 1.35; }
+    .mk-fs { font-size: 11.5px; color: var(--teks-2); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .mk-nav { display: flex; gap: 10px; }
+    .mk-nav button { flex: 1; }
+    .mk-nav button:disabled { opacity: 0.32; pointer-events: none; }
+    .mk-enz {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr;
+      align-items: baseline;
+      gap: 6px 10px;
       margin: 0 0 14px;
-    }
-    .echip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(246, 200, 159, 0.09);
-      border: 1px solid rgba(246, 200, 159, 0.22);
-      color: var(--krem);
-    }
-    .echip b { color: var(--peach); }
-    .zoom-detail h3 {
-      margin: 8px 0 4px;
-      font-size: 24px;
-      text-transform: none;
-      letter-spacing: -0.02em;
-      color: var(--krem);
-    }
-    .zoom-enz {
-      display: grid;
-      gap: 7px;
-      margin: 12px 0 14px;
-    }
-    .zenz-row {
-      display: grid;
-      grid-template-columns: 78px 118px 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(246, 200, 159, 0.12);
+      padding: 11px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--garis);
+      background: rgba(0, 0, 0, 0.18);
       font-size: 12.5px;
     }
-    .zenz-row .ez { font-weight: 700; color: var(--peach); }
-    .zenz-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(246, 200, 159, 0.14);
-      overflow: hidden;
-    }
-    .zenz-bar i {
-      display: block;
-      height: 100%;
-      border-radius: 999px;
-      background: var(--grad-terang);
-    }
-    .zenz-row .ket { color: var(--krem); text-align: right; font-size: 12px; }
+    .mk-enz dt { font-weight: 700; color: var(--peach); white-space: nowrap; }
+    .mk-enz dd { margin: 0; color: var(--teks-2); line-height: 1.35; }
     .ref-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1398,10 +1518,40 @@
       .wrap { padding: 9px 24px 12px; }
       .artifact-stage { max-width: 300px; height: 215px; }
       svg.liver-svg { max-width: 282px; }
-      .zoom-shell { padding: 14px 18px; }
-      .zoom-viewport { min-height: 345px; }
-      .zoom-enter-scale { transform: scale(1.18); }
-      .zoom-viewport svg.liver-svg { max-width: 295px; }
+      .zoom-shell { padding: 11px 16px; }
+      .mk-kop { margin-bottom: 9px; }
+      .mk-kop h3 { font-size: 20px; }
+      .mk-rail { margin-bottom: 10px; }
+      .mk-step { padding: 5px 12px 5px 6px; }
+      .mk-step .mk-nm { font-size: 12.5px; }
+      .mikro-vp { min-height: 286px; }
+      svg.lensa-svg { max-width: 404px; }
+      .zoom-detail h4 { font-size: 18px; }
+      .mk-fase-ket { margin: 7px 0; padding: 8px 13px; font-size: 12.5px; }
+      .zoom-detail .ket-l { font-size: 13px; }
+      .zaksi { margin-top: 9px; }
+      .mikro-vp { padding: 10px 10px 28px; }
+      .mk-fakta { gap: 7px; margin-bottom: 10px; }
+      .mk-f { padding: 6px 12px; }
+      .mk-fv { font-size: 14px; }
+      .zstat { margin: 10px 0 9px; }
+      .mk-fakta { grid-template-columns: 1fr 1fr; }
+      .zoom-detail {
+        max-height: calc(100vh - 212px);
+        display: flex;
+        flex-direction: column;
+      }
+      .zd-isi {
+        overflow-y: auto;
+        min-height: 0;
+        padding-right: 7px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(246, 200, 159, 0.34) transparent;
+      }
+      .zd-isi::-webkit-scrollbar { width: 6px; }
+      .zd-isi::-webkit-scrollbar-thumb { background: rgba(246, 200, 159, 0.34); border-radius: 3px; }
+      .mk-enz { margin-bottom: 10px; padding: 8px 13px; gap: 4px 9px; font-size: 12px; }
+      .mk-zona { margin-bottom: 9px; padding: 7px 12px; font-size: 12px; }
       .skenario-bar { margin-bottom: 9px; gap: 10px; }
       .kartu-sk { padding: 7px 86px 7px 42px; }
       .kartu-sk .ket { display: none; }
@@ -1424,7 +1574,6 @@
       .kotak-r { padding: 6px 10px; }
       .v { font-size: 23px; }
     }
-    .zhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .zstat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; margin: 16px 0 14px; }
     .zs .k { font-size: 12.5px; color: var(--teks-3); }
     .zs .v { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--peach); line-height: 1.15; margin-top: 2px; }
@@ -1802,7 +1951,7 @@
     @media print {
       @page { margin: 12mm; }
       html, body { background: #FFF !important; }
-      #app-shell, #gate-login, .layer-view.active, .zoom-enter-scale {
+      #app-shell, #gate-login, .layer-view.active, .mk-gbr, .hs-denyut, .alir {
         animation: none !important; opacity: 1 !important; transform: none !important;
       }
       body.mode-cetak > *:not(#cetak-wadah) { display: none !important; }
@@ -1990,17 +2139,17 @@
         </button>
       </nav>
 
-      <!-- LAYER 00: BERANDA (EXPLORE FETAL · NEONATUS · DEWASA) -->
+      <!-- LAYER 00: BERANDA — LIMA FASE ONTOGENI & MIKROSKOP LIMA TINGKAT -->
       <section class="layer-view active" id="layer-beranda" role="tabpanel" aria-labelledby="tab-beranda">
         <div class="beranda-v">
 
           <header class="br-kop">
             <div class="eyebrow">Ontogeni hati manusia</div>
             <h2 class="judul-l">Hati anak bukan hati dewasa yang diperkecil</h2>
-            <p class="ket-l">Pilih fase untuk melihat profil metabolismenya. Ketuk organ di tengah untuk uraian lengkap.</p>
+            <p class="ket-l">Pilih fase untuk melihat profil metabolismenya. Ketuk organ di tengah, lalu perbesar bertahap dari organ sampai ke enzim.</p>
           </header>
 
-          <div class="cf" id="cf" tabindex="0" role="group" aria-label="Pemilih fase hati, gunakan tombol panah">
+          <div class="cf" id="cf" tabindex="0" role="group" aria-label="Pemilih fase hati, gunakan tombol panah kiri dan kanan, Enter untuk memperbesar">
             <button type="button" class="cf-nav prev" id="cf-prev" aria-label="Fase sebelumnya">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -2031,7 +2180,7 @@
         </div>
 
         <!-- Uraian fase: tampil saat organ di tengah diketuk -->
-        <div class="zoom-shell" id="zoom-shell" aria-live="polite"></div>
+        <div class="zoom-shell" id="zoom-shell"></div>
       </section>
 
       <!-- LAYER 1 -->
@@ -2335,6 +2484,9 @@
                   <li>Ekskresi ginjal kafein pada neonatus prematur: angka dipakai dari dokumen internal; sumber primer belum diverifikasi.</li>
                   <li>Barter, Z. E., dkk. (2007). Hepatoselularitas konsensus 99 (rentang 99&ndash;139) juta sel/g hati.</li>
                   <li>Johnson, T. N., dkk. (2005). Model volume hati manusia lahir sampai 18 tahun.</li>
+                  <li>Suchy, F. J. (2021). <i>Functional Development of the Liver</i>, dalam <i>Liver Disease in Children</i>, Bab 2. Hati ±4% berat badan saat lahir dan ±2% pada dewasa; massa berganda pada 12 bulan.</li>
+                  <li>Lau, C., dkk. (2021). <i>Scientific Reports</i>, 11:9343. Luas lobulus manusia 0,89 mm&sup2;; diameter sirkumsirkel median 1,3 mm.</li>
+                  <li>Braet, F., &amp; Wisse, E. (2002). <i>Comparative Hepatology</i>, 1:1. Fenestra endotel sinusoid 150&ndash;175 nm, 9&ndash;13 per &micro;m&sup2;.</li>
                 </ol>
               </div>
             </details>
@@ -2570,6 +2722,9 @@
         layer: "beranda",
         stage: 1,
         zoomed: false,
+        lens: 0,
+        zona: null,
+        enz: null,
         unlocked: false
       };
 
@@ -2718,7 +2873,10 @@
         if (!S.unlocked) return;
         var tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "select" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (e.key === "Escape" && S.layer === "beranda" && S.zoomed) { closeZoom(); return; }
+        if (e.key === "Escape" && S.layer === "beranda" && S.zoomed) {
+          if (S.lens > 0) mikroKe(S.lens - 1); else closeZoom();
+          return;
+        }
         if (S.layer === "beranda" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
           setStage(S.stage + (e.key === "ArrowRight" ? 1 : -1));
           return;
@@ -3153,6 +3311,17 @@
           ]
         },
         {
+          judul: "Struktur hati pada mikroskop",
+          baris: [
+            ["Berat hati terhadap berat badan", "±4% saat lahir, ±2% dewasa", "pub", "Suchy, F. J. (2021). Functional Development of the Liver, Bab 2. Massa hati berganda pada 12 bulan dan bertriplikasi pada 3 tahun."],
+            ["Luas lobulus hati manusia", "0,89 mm² (SB 0,51)", "pub", "Lau dkk. (2021). Scientific Reports, 11:9343. Diameter sirkumsirkel median 1,3 mm."],
+            ["Fenestra endotel sinusoid", "150–175 nm · 9–13 per µm²", "pub", "Braet dan Wisse (2002). Comparative Hepatology, 1:1. Menutup 6–8% permukaan endotel."],
+            ["Diameter lumen sinusoid", "5–10 µm", "pub", "Nilai literatur histologi hati."],
+            ["Diameter hepatosit", "25–40 µm, poligonal", "pub", "Nilai literatur histologi hati."],
+            ["Letak kelima penanda", "CYP dan UGT pada membran RE; SULT sitosolik", "pub", "Biokimia baku: sisi aktif CYP menghadap sitosol, sisi aktif UGT berada di lumen RE."]
+          ]
+        },
+        {
           judul: "Cakupan prediksi",
           baris: [
             ["Kontribusi sulfasi parasetamol neonatus", "65–68%", "pub", "Life, 2025, 15(7):1099."],
@@ -3236,14 +3405,16 @@
         gerakPmini();
       });
 
-      /* ---------- Layer 00: Beranda Karusel Hati & Zoom-In ---------- */
+      /* ================================================================
+         LIMA FASE ONTOGENI HATI
+         Angka terpublikasi diberi lencana sumber. Parameter mikro (0–1)
+         hanya mengatur kerapatan gambar skematis — bukan hasil ukur.
+         ================================================================ */
       var HATI_FASE = [
         {
           id: "fetal",
           nama: "Hati Fetal",
           usia: "Pra-term, di bawah 32 minggu",
-          tag: "FASE FETAL · < 32 MINGGU",
-          ringkas: "Lobus kiri berkembang besar; dominan CYP3A7 dan sulfasi.",
           kalimat: "Hepatosit turunan iPSC cenderung berhenti pada fenotipe serupa fetal. Fase ini dipakai sebagai pembanding kualitatif, bukan target rilis.",
           angka: [
             { k: "CYP3A7", v: "Dominan", kecil: true, src: "pub" },
@@ -3251,20 +3422,15 @@
             { k: "Rasio G:S", v: "Tanpa titik rujukan", kecil: true, src: "asm" }
           ],
           posisi: null,
-          chips: [["CYP3A7", "Dominan"], ["CYP1A2", "Negatif"], ["UGT", "Imatur"]],
           gs: "—",
           gsKet: "Tanpa titik rujukan kuantitatif. Rujukan terdekat 0,12 pada neonatus pra-term <32 minggu (Mian dkk., 2014).",
           berat: "Tanpa angka acuan tim",
           jendela: "Di bawah jendela rilis",
-          skalaOrgan: 0.85,
-          gradA: "#E7A89E",
-          gradB: "#9A4861",
+          skalaOrgan: 0.82,
+          aksen: "#EFBFA8",
+          gradA: "#EFC4B4",
+          gradB: "#A9566C",
           gradC: "#3C1E42",
-          pins: [
-            { t: "CYP3A7", v: "Dominan fetal" },
-            { t: "CYP1A2", v: "Tidak terdeteksi" },
-            { t: "SULT · UGT", v: "Sulfasi terjaga" }
-          ],
           enzim: [
             ["CYP3A7", "Dominan tinggi", 92],
             ["CYP3A4", "Sangat rendah", 10],
@@ -3273,14 +3439,20 @@
             ["SULT", "Terjaga", 45]
           ],
           catatan: "Organoid iPSC alami sering terhenti di fase ini; perlu titrasi menuju neonatus.",
-          preset: 1
+          preset: 1,
+          mikro: {
+            organ: "Lobus kiri masih sebesar lobus kanan, dan hati menempati bagian terbesar rongga perut. Pada minggu ke-38 hati menyumbang sekitar 3,8% berat badan.",
+            lobulus: "Batas zona belum tegas. Pulau hematopoiesis masih mengisi parenkim: hati adalah organ pembentuk darah utama pada masa fetal.",
+            sinusoid: "Sinusoid lebar dan tidak teratur. Makrofag yang menyemai hati fetal membentuk pulau eritroblastik di dalam lumen.",
+            hepatosit: "Rasio inti terhadap sitoplasma tinggi, simpanan glikogen tipis, dan retikulum endoplasma halus belum rimbun.",
+            enzim: "CYP3A7 mengisi hampir seluruh kapasitas CYP3A. CYP1A2 belum terbaca; sulfasi menanggung konjugasi.",
+            p: { zonasi: 0.14, hemato: 0.95, triad: 0.44, fen: 0.48, kupffer: 2, disse: 0.44, ser: 0.28, glikogen: 0.10, inti: 1.16 }
+          }
         },
         {
           id: "neonatus",
           nama: "Hati Neonatus Cukup Bulan",
           usia: "0–28 hari",
-          tag: "TARGET KALIBRASI · 0–28 HARI",
-          ringkas: "Target utama NeoHepatica: CYP3A7 tinggi, SULT terjaga, UGT masih rendah.",
           kalimat: "Fase target NeoHepatica. Perfusi dititrasi, bukan dimaksimalkan, agar bets berhenti di jendela rilis.",
           angka: [
             { k: "CYP3A7, 0–12 hari", v: "~75%", sat: "total CYP", src: "pub" },
@@ -3288,20 +3460,15 @@
             { k: "Berat hati pada 3,4 kg", v: "±115 g", src: "pub" }
           ],
           posisi: 0.34,
-          chips: [["CYP3A7", "~75% CYP"], ["SULT1A1", "24% · Aktif"], ["G:S", "0,34"]],
           gs: "0,34",
           gsKet: "Miller dkk., 1976",
           berat: "±115 g (33,8 g/kg · 3,4 kg)",
           jendela: "Masuk jendela rilis",
-          skalaOrgan: 0.96,
+          skalaOrgan: 0.94,
+          aksen: "#F6C89F",
           gradA: "#F6C89F",
           gradB: "#B35C6E",
           gradC: "#3C1E42",
-          pins: [
-            { t: "CYP3A7", v: "~75% total CYP" },
-            { t: "CYP1A2", v: "Tidak terdeteksi" },
-            { t: "SULT1A1", v: "24% · 65–68% PCT" }
-          ],
           enzim: [
             ["CYP3A7", "~75% total CYP (0–12 hr)", 80],
             ["CYP3A4", "Rendah (50% @ 6–12 bln)", 22],
@@ -3310,14 +3477,58 @@
             ["SULT", "SULT1A1 24% · 65–68% klirens", 68]
           ],
           catatan: "Perfusi dititrasi—bukan dimaksimalkan—agar tetap di jendela 0,28–0,45.",
-          preset: 0
+          preset: 0,
+          mikro: {
+            organ: "Hati menyumbang sekitar 4% berat badan, dua kali bagian pada dewasa (Suchy, 2021). Lobus kanan mulai melampaui lobus kiri.",
+            lobulus: "Pola zona mulai terbentuk namun belum tajam. Sisa hematopoiesis ekstramedula masih dapat dijumpai.",
+            sinusoid: "Lumen menyempit mendekati 5–10 µm. Fenestra endotel belum serapat dewasa, sehingga pertukaran masih terbatas.",
+            hepatosit: "Glikogen mulai tersimpan. Retikulum endoplasma halus menebal, namun isinya masih didominasi CYP3A7.",
+            enzim: "Inilah jendela yang diverifikasi: CYP3A7 tinggi, SULT terjaga, CYP1A2 belum ada, dan UGT masih rendah.",
+            p: { zonasi: 0.40, hemato: 0.26, triad: 0.60, fen: 0.68, kupffer: 1, disse: 0.56, ser: 0.44, glikogen: 0.30, inti: 1.08 }
+          }
+        },
+        {
+          id: "bayi",
+          nama: "Hati Bayi",
+          usia: "1–12 bulan",
+          kalimat: "Fase peralihan tercepat. Massa hati berganda menjelang usia 12 bulan sementara saklar CYP3A7 ke CYP3A4 berjalan separuh jalan. Dipakai sebagai batas atas kewaspadaan, bukan target rilis.",
+          angka: [
+            { k: "Massa hati pada 12 bulan", v: "2×", sat: "berat lahir", src: "pub" },
+            { k: "CYP3A4 pada 6–12 bulan", v: "~50%", sat: "dewasa", src: "pub" },
+            { k: "Rasio G:S", v: "Antara 0,34 dan 0,75", kecil: true, src: "asm" }
+          ],
+          posisi: null,
+          gs: "—",
+          gsKet: "Tanpa titik rujukan tunggal pada penggaris; terletak antara 0,34 (neonatus) dan 0,75 (anak 3–9 tahun).",
+          berat: "±2× berat lahir pada 12 bulan (Suchy, 2021)",
+          jendela: "Melampaui jendela rilis",
+          skalaOrgan: 1.0,
+          aksen: "#E6A4B4",
+          gradA: "#EEBB9B",
+          gradB: "#AE5468",
+          gradC: "#37193D",
+          enzim: [
+            ["CYP3A7", "Surut cepat", 24],
+            ["CYP3A4", "~50% dewasa (6–12 bln)", 50],
+            ["CYP1A2", "Mulai terekspresi", 30],
+            ["UGT", "Menanjak", 44],
+            ["SULT", "Masih dominan", 78]
+          ],
+          catatan: "Bukan fase target dan bukan jangkar pembanding. Ditampilkan karena di sinilah saklar enzim bergerak paling cepat—bets yang menembus fase ini sudah kehilangan pertanyaan neonatus.",
+          preset: null,
+          mikro: {
+            organ: "Massa hati berganda menjelang 12 bulan dan bertriplikasi pada usia 3 tahun (Suchy, 2021). Lobus kanan jelas mendominasi.",
+            lobulus: "Heksagon lobulus sudah terbaca. Zona 1 periportal dan zona 3 perisentral mulai terpisah tegas; pulau hematopoiesis praktis hilang.",
+            sinusoid: "Fenestra endotel merapat dan ruang Disse melebar, sehingga pertukaran obat antara darah dan hepatosit meningkat.",
+            hepatosit: "Retikulum endoplasma halus merimbun—persis kompartemen tempat CYP3A4 menggantikan CYP3A7.",
+            enzim: "Dua kurva berpotongan di sini: CYP3A7 menurun sementara CYP3A4 dan UGT menanjak. Sulfasi masih memimpin konjugasi.",
+            p: { zonasi: 0.62, hemato: 0.06, triad: 0.76, fen: 0.84, kupffer: 1, disse: 0.72, ser: 0.66, glikogen: 0.52, inti: 1.02 }
+          }
         },
         {
           id: "anak",
           nama: "Hati Anak",
           usia: "3–9 tahun",
-          tag: "FASE ANAK · 3–9 TAHUN",
-          ringkas: "Saklar enzim hampir selesai; glukuronidasi sudah melampaui sulfasi.",
           kalimat: "Titik rujukan di atas jendela rilis. Bets yang mencapai rasio ini sudah terlalu matang untuk pertanyaan neonatus.",
           angka: [
             { k: "Rasio glukuronida : sulfat", v: "0,75", src: "pub" },
@@ -3325,20 +3536,15 @@
             { k: "Penggaris usia", v: "Di atas jendela", kecil: true, src: "tim" }
           ],
           posisi: 0.75,
-          chips: [["G:S", "0,75"], ["CYP3A4", "Mendekati dewasa"], ["CYP3A7", "Praktis hilang"]],
           gs: "0,75",
           gsKet: "Behm dkk., 2003",
           berat: "Tanpa angka acuan tim",
           jendela: "Di atas jendela rilis",
-          skalaOrgan: 1.01,
+          skalaOrgan: 1.03,
+          aksen: "#D98B93",
           gradA: "#E7AF97",
           gradB: "#A44F65",
           gradC: "#341739",
-          pins: [
-            { t: "Rasio G:S", v: "0,75 · di atas jendela" },
-            { t: "CYP3A4", v: "Mendekati dewasa" },
-            { t: "CYP3A7", v: "Praktis hilang" }
-          ],
           enzim: [
             ["CYP3A7", "Praktis hilang", 8],
             ["CYP3A4", "Mendekati dewasa", 82],
@@ -3347,14 +3553,20 @@
             ["SULT", "Peran menurun", 72]
           ],
           catatan: "Hanya titik rujukan penggaris usia; bukan fase target maupun jangkar pembanding dalam gerbang rilis.",
-          preset: null
+          preset: null,
+          mikro: {
+            organ: "Massa hati sekitar tiga kali berat lahir pada usia 3 tahun (Suchy, 2021), namun bagiannya terhadap berat badan sudah turun mendekati nilai dewasa.",
+            lobulus: "Arsitektur lobulus matang: vena sentral di pusat, enam trias portal di sudut, dan gradien zona yang tajam.",
+            sinusoid: "Sinusoid, fenestra, dan ruang Disse praktis setara dewasa.",
+            hepatosit: "Glikogen padat dan retikulum endoplasma halus luas; profil enzim hampir sepenuhnya bercorak dewasa.",
+            enzim: "Saklar hampir selesai. Glukuronidasi sudah melampaui sulfasi—terbaca sebagai rasio G:S 0,75.",
+            p: { zonasi: 0.86, hemato: 0, triad: 0.90, fen: 0.95, kupffer: 1, disse: 0.88, ser: 0.86, glikogen: 0.76, inti: 0.98 }
+          }
         },
         {
           id: "dewasa",
           nama: "Hati Dewasa",
           usia: "Pembanding Set B · acuan 100%",
-          tag: "PEMBANDING SET B · ACUAN 100%",
-          ringkas: "Lobus kanan masif; saklar penuh ke CYP3A4, CYP1A2, dan glukuronidasi.",
           kalimat: "Jangkar pembanding. Semua lipat-perubahan panel pola dihitung terhadap fase ini, dari lini iPSC yang sama.",
           angka: [
             { k: "Rasio glukuronida : sulfat", v: "1,80", src: "pub" },
@@ -3362,20 +3574,15 @@
             { k: "CYP3A4 dan CYP1A2", v: "Acuan 100%", kecil: true, src: "pub" }
           ],
           posisi: 1.8,
-          chips: [["CYP3A4", "100% Acuan"], ["CYP1A2", "Paraxanthine +"], ["G:S", "1,80"]],
           gs: "1,80",
           gsKet: "Subash dan Prasad, 2024",
           berat: "25,7 g/kg (±1.799 g / 70 kg)",
           jendela: "Jangkar dewasa (ditolak)",
-          skalaOrgan: 1.07,
+          skalaOrgan: 1.08,
+          aksen: "#B35C6E",
           gradA: "#DA9393",
           gradB: "#94425B",
           gradC: "#2C1133",
-          pins: [
-            { t: "CYP3A4", v: "Acuan 100%" },
-            { t: "CYP1A2", v: "Paraxanthine +" },
-            { t: "UGT · SULT", v: "G:S dewasa 1,80" }
-          ],
           enzim: [
             ["CYP3A7", "Hilang (saklar selesai)", 3],
             ["CYP3A4", "Acuan 100%", 100],
@@ -3384,179 +3591,1037 @@
             ["SULT", "Acuan 100%", 100]
           ],
           catatan: "Set B dari iPSC sama untuk mengisolasi perbedaan usia murni.",
-          preset: 2
+          preset: 2,
+          mikro: {
+            organ: "Hati menyumbang sekitar 2% berat badan (Suchy, 2021). Lobus kanan masif; lobus kiri jauh lebih ramping.",
+            lobulus: "Lobulus matang: luas rata-rata 0,89 mm² dan diameter sirkumsirkel median 1,3 mm pada hati manusia (Lau dkk., 2021).",
+            sinusoid: "Fenestra endotel berdiameter 150–175 nm, berkerapatan 9–13 per µm², menutup 6–8% permukaan endotel (Braet dan Wisse, 2002).",
+            hepatosit: "Hepatosit poligonal 25–40 µm; hepatoselularitas 99 × 10⁶ sel per gram hati menjadi faktor penskalaan Jembatan PK (Barter dkk., 2007).",
+            enzim: "Semua lipat-perubahan panel pola dihitung terhadap profil ini: CYP3A4, CYP1A2, UGT, dan SULT sebagai acuan 100%.",
+            p: { zonasi: 1, hemato: 0, triad: 1, fen: 1, kupffer: 1, disse: 1, ser: 1, glikogen: 1, inti: 0.95 }
+          }
         }
       ];
 
-      function svgHati(f, idx, uid) {
-        var gid = "lh-" + uid + "-" + idx;
-        /* Geometri anatomi khas tiap fase: fetal (lobus kiri besar), neonatus (transisi), dewasa (lobus kanan dominan & vaskular padat) */
-        var geo = {
-          fetal: {
-            rLobe: "M180 54 C156 42 116 43 82 68 C54 90 48 128 60 158 C72 184 102 190 132 176 C150 168 164 156 176 142 C179 112 180 82 180 54 Z",
-            lLobe: "M179 55 C208 54 244 52 278 66 C306 78 312 96 298 112 C282 128 244 136 206 140 C190 142 183 144 175 142 C178 112 179 82 179 55 Z",
-            falc: "M183 52 Q186 92 178 142 Q173 147 170 143 Q177 95 178 53 Z",
-            falcEdge: "M181 53 Q183 96 175 143",
-            teres: "M175 143 Q170 162 162 174",
-            ivcTop: "M172 30 C172 30 174 53 175 56 L188 55 C189 48 190 36 190 30 Z",
-            ivcLumen: { cx: 181, cy: 30, rx: 9, ry: 3.4 },
-            ivcBot: "M180 138 L181 154 C183 157 188 157 190 154 L190 136 Z",
-            gb: "M138 166 C133 174 125 186 130 194 C135 201 146 198 151 188 C154 180 154 170 154 162 Z",
-            duct: "M151 164 Q163 152 171 142 M169 144 L167 176",
-            porta: "M173 138 C148 128 118 126 88 134 M144 129 C132 108 118 92 98 84 M130 130 C116 148 100 162 84 168 M180 126 C210 112 242 104 274 96 M216 112 C232 94 250 82 268 78",
-            hepV: "M180 55 C160 76 138 94 114 106 M183 56 C198 76 218 92 242 102 M176 58 C170 86 164 108 156 124",
-            rim: "M74 96 C92 66 134 52 170 57",
-            rimL: "M196 60 C230 58 264 62 288 74"
-          },
-          neonatus: {
-            rLobe: "M188 48 C162 34 114 32 74 60 C42 84 34 128 48 164 C60 194 96 202 130 186 C148 178 166 164 182 146 C186 114 188 80 188 48 Z",
-            lLobe: "M186 49 C214 54 248 48 286 58 C314 66 324 80 314 94 C302 109 266 118 224 126 C204 130 192 138 181 146 C184 114 186 80 186 49 Z",
-            falc: "M190 46 Q193 90 184 146 Q178 151 175 147 Q182 95 184 47 Z",
-            falcEdge: "M188 47 Q190 95 180 147",
-            teres: "M180 147 Q175 166 168 179",
-            ivcTop: "M177 24 C177 24 179 47 180 50 L195 49 C196 42 197 30 197 24 Z",
-            ivcLumen: { cx: 187, cy: 24, rx: 10, ry: 3.6 },
-            ivcBot: "M186 138 L187 158 C189 161 195 161 197 158 L197 136 Z",
-            gb: "M138 172 C131 182 122 196 128 205 C134 213 147 209 152 197 C155 188 154 176 155 166 Z",
-            duct: "M152 168 Q165 155 174 143 M172 145 L170 182",
-            porta: "M178 139 C150 128 118 123 82 132 M146 128 C132 104 114 86 90 74 M124 128 C108 148 92 164 72 174 M110 100 C92 94 74 96 60 104 M186 124 C216 108 248 96 286 82 M224 105 C240 86 258 72 280 65 M236 101 C254 106 270 102 288 94",
-            hepV: "M185 49 C164 74 138 94 108 108 M189 50 C206 72 228 86 254 92 M182 52 C174 84 166 110 156 128 M152 72 C130 70 108 74 92 84",
-            rim: "M64 96 C86 60 132 44 174 49",
-            rimL: "M202 55 C238 55 274 58 302 68"
-          },
-          anak: {
-            rLobe: "M 190.2 44.7 C 162 28.5 109.6 27.6 68.5 57.8 C 34.3 84 26.3 130.2 41.4 168.4 C 54.5 200.6 94.9 208.6 131.1 190.4 C 151.3 180.2 169.3 165.1 184.2 144.9 C 188.2 111.8 190.2 77.8 190.2 44.7 Z",
-            lLobe: "M 188.2 45.7 C 216.2 51.8 251.3 45.8 290.4 54.7 C 319.5 61.6 330.6 75.6 319.5 88.5 C 306.4 103 267.1 111.4 224 121.6 C 204 126.7 193.1 135.8 183.2 144.9 C 186.2 111.8 188.2 77.8 188.2 45.7 Z",
-            falc: "M 192.2 42.7 Q 195.2 87.8 186.2 144.9 Q 180.2 149.9 177.2 145.9 Q 184.2 93.3 186.2 43.7 Z",
-            falcEdge: "M 190.2 43.7 Q 192.2 93.3 182.2 145.9",
-            teres: "M 182.2 145.9 Q 177.2 166 170.2 180.1",
-            ivcTop: "M 178.7 20.7 C 178.7 20.7 180.7 43.7 181.7 46.7 L 197.8 45.7 C 198.8 38.7 199.8 26.7 199.8 20.7 Z",
-            ivcLumen: { cx: 189.2, cy: 20.7, rx: 10.6, ry: 3.7 },
-            ivcBot: "M 187.7 136.9 L 188.7 158.6 C 190.7 161.6 196.7 161.6 198.7 158.6 L 198.7 134.9 Z",
-            gb: "M 138 175.3 C 130.4 185.8 121.5 200.4 127.5 209.9 C 134 217.9 147.6 213.9 152.6 201.4 C 155.6 191.8 154.6 179.3 155.6 168.2 Z",
-            duct: "M 152.6 170.2 Q 166.1 156.1 175.7 143 M 173.7 145 L 171.7 184.2",
-            porta: "M182 138 C152 126 116 120 74 130 M148 126 C132 98 110 78 82 64 M120 126 C100 148 82 168 58 180 M104 94 C84 86 64 90 48 100 M138 142 C128 164 114 182 96 192 M190 120 C222 104 256 90 298 76 M230 100 C248 80 268 66 292 60 M244 96 C264 100 282 94 302 86",
-            hepV: "M189 43 C166 70 138 92 102 108 M193 44 C212 68 236 80 264 86 M186 46 C176 80 168 108 156 128 M152 68 C128 64 104 68 84 80 M142 96 C122 102 102 114 86 126",
-            rim: "M 58.5 96 C 81.6 56.7 129.8 39.6 175.1 45.1",
-            rimL: "M 204.2 52.2 C 241.3 51.1 278.4 54.7 306.4 64.7"
-          },
-          dewasa: {
-            rLobe: "M192 42 C162 24 106 24 64 56 C28 84 20 132 36 172 C50 206 94 214 132 194 C154 182 172 166 186 144 C190 110 192 76 192 42 Z",
-            lLobe: "M190 43 C218 50 254 44 294 52 C324 58 336 72 324 84 C310 98 268 106 224 118 C204 124 194 134 185 144 C188 110 190 76 190 43 Z",
-            falc: "M194 40 Q197 86 188 144 Q182 149 179 145 Q186 92 188 41 Z",
-            falcEdge: "M192 41 Q194 92 184 145",
-            teres: "M184 145 Q179 166 172 181",
-            ivcTop: "M180 18 C180 18 182 41 183 44 L200 43 C201 36 202 24 202 18 Z",
-            ivcLumen: { cx: 191, cy: 18, rx: 11, ry: 3.8 },
-            ivcBot: "M189 136 L190 159 C192 162 198 162 200 159 L200 134 Z",
-            gb: "M138 178 C130 189 121 204 127 214 C134 222 148 218 153 205 C156 195 155 182 156 170 Z",
-            duct: "M153 172 Q167 157 177 143 M175 145 L173 186",
-            porta: "M182 138 C152 126 116 120 74 130 M148 126 C132 98 110 78 82 64 M120 126 C100 148 82 168 58 180 M104 94 C84 86 64 90 48 100 M138 142 C128 164 114 182 96 192 M190 120 C222 104 256 90 298 76 M230 100 C248 80 268 66 292 60 M244 96 C264 100 282 94 302 86",
-            hepV: "M189 43 C166 70 138 92 102 108 M193 44 C212 68 236 80 264 86 M186 46 C176 80 168 108 156 128 M152 68 C128 64 104 68 84 80 M142 96 C122 102 102 114 86 126",
-            rim: "M54 96 C78 54 128 36 176 42",
-            rimL: "M206 50 C244 48 282 52 310 62"
-          }
-        }[f.id];
+      /* ================================================================
+         GEOMETRI ANATOMI ORGAN PER FASE
+         Fetal: lobus kiri hampir sebesar lobus kanan.
+         Dewasa: lobus kanan masif, percabangan vaskular lebih padat.
+         Fase bayi disintesis dengan interpolasi jalur antara neonatus
+         dan anak—bukan pengukuran, hanya penghalus visual.
+         ================================================================ */
+      var GEO_HATI = {
+        fetal: {
+          rLobe: "M180 54 C156 42 116 43 82 68 C54 90 48 128 60 158 C72 184 102 190 132 176 C150 168 164 156 176 142 C179 112 180 82 180 54 Z",
+          lLobe: "M179 55 C208 54 244 52 278 66 C306 78 312 96 298 112 C282 128 244 136 206 140 C190 142 183 144 175 142 C178 112 179 82 179 55 Z",
+          falc: "M183 52 Q186 92 178 142 Q173 147 170 143 Q177 95 178 53 Z",
+          falcEdge: "M181 53 Q183 96 175 143",
+          teres: "M175 143 Q170 162 162 174",
+          ivcTop: "M172 30 C172 30 174 53 175 56 L188 55 C189 48 190 36 190 30 Z",
+          ivcLumen: { cx: 181, cy: 30, rx: 9, ry: 3.4 },
+          ivcBot: "M180 138 L181 154 C183 157 188 157 190 154 L190 136 Z",
+          gb: "M138 166 C133 174 125 186 130 194 C135 201 146 198 151 188 C154 180 154 170 154 162 Z",
+          duct: "M151 164 Q163 152 171 142 M169 144 L167 176",
+          porta: "M173 138 C148 128 118 126 88 134 M144 129 C132 108 118 92 98 84 M130 130 C116 148 100 162 84 168 M180 126 C210 112 242 104 274 96 M216 112 C232 94 250 82 268 78",
+          hepV: "M180 55 C160 76 138 94 114 106 M183 56 C198 76 218 92 242 102 M176 58 C170 86 164 108 156 124",
+          rim: "M74 96 C92 66 134 52 170 57",
+          rimL: "M196 60 C230 58 264 62 288 74",
+          porta_hepatis: [174, 136],
+          gb_titik: [140, 186],
+          lobK: [104, 150],
+          lobL: [262, 106]
+        },
+        neonatus: {
+          rLobe: "M188 48 C162 34 114 32 74 60 C42 84 34 128 48 164 C60 194 96 202 130 186 C148 178 166 164 182 146 C186 114 188 80 188 48 Z",
+          lLobe: "M186 49 C214 54 248 48 286 58 C314 66 324 80 314 94 C302 109 266 118 224 126 C204 130 192 138 181 146 C184 114 186 80 186 49 Z",
+          falc: "M190 46 Q193 90 184 146 Q178 151 175 147 Q182 95 184 47 Z",
+          falcEdge: "M188 47 Q190 95 180 147",
+          teres: "M180 147 Q175 166 168 179",
+          ivcTop: "M177 24 C177 24 179 47 180 50 L195 49 C196 42 197 30 197 24 Z",
+          ivcLumen: { cx: 187, cy: 24, rx: 10, ry: 3.6 },
+          ivcBot: "M186 138 L187 158 C189 161 195 161 197 158 L197 136 Z",
+          gb: "M138 172 C131 182 122 196 128 205 C134 213 147 209 152 197 C155 188 154 176 155 166 Z",
+          duct: "M152 168 Q165 155 174 143 M172 145 L170 182",
+          porta: "M178 139 C150 128 118 123 82 132 M146 128 C132 104 114 86 90 74 M124 128 C108 148 92 164 72 174 M110 100 C92 94 74 96 60 104 M186 124 C216 108 248 96 286 82 M224 105 C240 86 258 72 280 65 M236 101 C254 106 270 102 288 94",
+          hepV: "M185 49 C164 74 138 94 108 108 M189 50 C206 72 228 86 254 92 M182 52 C174 84 166 110 156 128 M152 72 C130 70 108 74 92 84",
+          rim: "M64 96 C86 60 132 44 174 49",
+          rimL: "M202 55 C238 55 274 58 302 68",
+          porta_hepatis: [180, 138],
+          gb_titik: [140, 192],
+          lobK: [100, 152],
+          lobL: [268, 104]
+        },
+        bayi: {
+          rLobe: "M 188.7 47 C 162 32.4 112.7 30.7 72.3 59.3 C 39.7 84 31.7 128.7 46 165.3 C 58.4 196 95.7 204 130.3 187.3 C 149 178.7 167 164.3 182.7 145.7 C 186.7 113.3 188.7 79.3 188.7 47 Z",
+          lLobe: "M 186.7 48 C 214.7 53.3 249 47.3 287.3 57 C 315.6 64.7 326 78.7 315.6 92.3 C 303.3 107.2 266.3 116 224 124.7 C 204 129 192.3 137.3 181.7 145.7 C 184.7 113.3 186.7 79.3 186.7 48 Z",
+          falc: "M 190.7 45 Q 193.7 89.3 184.7 145.7 Q 178.7 150.7 175.7 146.7 Q 182.7 94.5 184.7 46 Z",
+          falcEdge: "M 188.7 46 Q 190.7 94.5 180.7 146.7",
+          teres: "M 180.7 146.7 Q 175.7 166 168.7 179.3",
+          ivcTop: "M 177.5 23 C 177.5 23 179.5 46 180.5 49 L 195.8 48 C 196.8 41 197.8 29 197.8 23 Z",
+          ivcLumen: { cx: 187.7, cy: 23, rx: 10.2, ry: 3.6 },
+          ivcBot: "M 186.5 137.7 L 187.5 158.2 C 189.5 161.2 195.5 161.2 197.5 158.2 L 197.5 135.7 Z",
+          gb: "M 138 173 C 130.8 183.1 121.8 197.3 127.8 206.5 C 134 214.5 147.2 210.5 152.2 198.3 C 155.2 189.1 154.2 177 155.2 166.7 Z",
+          duct: "M 152.2 168.7 Q 165.3 155.3 174.5 143 M 172.5 145 L 170.5 182.7",
+          porta: "M178 139 C150 128 118 123 82 132 M146 128 C132 104 114 86 90 74 M124 128 C108 148 92 164 72 174 M110 100 C92 94 74 96 60 104 M186 124 C216 108 248 96 286 82 M224 105 C240 86 258 72 280 65 M236 101 C254 106 270 102 288 94",
+          hepV: "M185 49 C164 74 138 94 108 108 M189 50 C206 72 228 86 254 92 M182 52 C174 84 166 110 156 128 M152 72 C130 70 108 74 92 84",
+          rim: "M 62.4 96 C 84.7 59 131.3 42.7 174.3 47.8",
+          rimL: "M 202.7 54.2 C 239 53.8 275.3 57 303.3 67",
+          porta_hepatis: [181, 138],
+          gb_titik: [140, 194],
+          lobK: [98, 153],
+          lobL: [270, 103]
+        },
+        anak: {
+          rLobe: "M 190.2 44.7 C 162 28.5 109.6 27.6 68.5 57.8 C 34.3 84 26.3 130.2 41.4 168.4 C 54.5 200.6 94.9 208.6 131.1 190.4 C 151.3 180.2 169.3 165.1 184.2 144.9 C 188.2 111.8 190.2 77.8 190.2 44.7 Z",
+          lLobe: "M 188.2 45.7 C 216.2 51.8 251.3 45.8 290.4 54.7 C 319.5 61.6 330.6 75.6 319.5 88.5 C 306.4 103 267.1 111.4 224 121.6 C 204 126.7 193.1 135.8 183.2 144.9 C 186.2 111.8 188.2 77.8 188.2 45.7 Z",
+          falc: "M 192.2 42.7 Q 195.2 87.8 186.2 144.9 Q 180.2 149.9 177.2 145.9 Q 184.2 93.3 186.2 43.7 Z",
+          falcEdge: "M 190.2 43.7 Q 192.2 93.3 182.2 145.9",
+          teres: "M 182.2 145.9 Q 177.2 166 170.2 180.1",
+          ivcTop: "M 178.7 20.7 C 178.7 20.7 180.7 43.7 181.7 46.7 L 197.8 45.7 C 198.8 38.7 199.8 26.7 199.8 20.7 Z",
+          ivcLumen: { cx: 189.2, cy: 20.7, rx: 10.6, ry: 3.7 },
+          ivcBot: "M 187.7 136.9 L 188.7 158.6 C 190.7 161.6 196.7 161.6 198.7 158.6 L 198.7 134.9 Z",
+          gb: "M 138 175.3 C 130.4 185.8 121.5 200.4 127.5 209.9 C 134 217.9 147.6 213.9 152.6 201.4 C 155.6 191.8 154.6 179.3 155.6 168.2 Z",
+          duct: "M 152.6 170.2 Q 166.1 156.1 175.7 143 M 173.7 145 L 171.7 184.2",
+          porta: "M182 138 C152 126 116 120 74 130 M148 126 C132 98 110 78 82 64 M120 126 C100 148 82 168 58 180 M104 94 C84 86 64 90 48 100 M138 142 C128 164 114 182 96 192 M190 120 C222 104 256 90 298 76 M230 100 C248 80 268 66 292 60 M244 96 C264 100 282 94 302 86",
+          hepV: "M189 43 C166 70 138 92 102 108 M193 44 C212 68 236 80 264 86 M186 46 C176 80 168 108 156 128 M152 68 C128 64 104 68 84 80 M142 96 C122 102 102 114 86 126",
+          rim: "M 58.5 96 C 81.6 56.7 129.8 39.6 175.1 45.1",
+          rimL: "M 204.2 52.2 C 241.3 51.1 278.4 54.7 306.4 64.7",
+          porta_hepatis: [183, 137],
+          gb_titik: [140, 196],
+          lobK: [96, 154],
+          lobL: [272, 100]
+        },
+        dewasa: {
+          rLobe: "M192 42 C162 24 106 24 64 56 C28 84 20 132 36 172 C50 206 94 214 132 194 C154 182 172 166 186 144 C190 110 192 76 192 42 Z",
+          lLobe: "M190 43 C218 50 254 44 294 52 C324 58 336 72 324 84 C310 98 268 106 224 118 C204 124 194 134 185 144 C188 110 190 76 190 43 Z",
+          falc: "M194 40 Q197 86 188 144 Q182 149 179 145 Q186 92 188 41 Z",
+          falcEdge: "M192 41 Q194 92 184 145",
+          teres: "M184 145 Q179 166 172 181",
+          ivcTop: "M180 18 C180 18 182 41 183 44 L200 43 C201 36 202 24 202 18 Z",
+          ivcLumen: { cx: 191, cy: 18, rx: 11, ry: 3.8 },
+          ivcBot: "M189 136 L190 159 C192 162 198 162 200 159 L200 134 Z",
+          gb: "M138 178 C130 189 121 204 127 214 C134 222 148 218 153 205 C156 195 155 182 156 170 Z",
+          duct: "M153 172 Q167 157 177 143 M175 145 L173 186",
+          porta: "M182 138 C152 126 116 120 74 130 M148 126 C132 98 110 78 82 64 M120 126 C100 148 82 168 58 180 M104 94 C84 86 64 90 48 100 M138 142 C128 164 114 182 96 192 M190 120 C222 104 256 90 298 76 M230 100 C248 80 268 66 292 60 M244 96 C264 100 282 94 302 86",
+          hepV: "M189 43 C166 70 138 92 102 108 M193 44 C212 68 236 80 264 86 M186 46 C176 80 168 108 156 128 M152 68 C128 64 104 68 84 80 M142 96 C122 102 102 114 86 126",
+          rim: "M54 96 C78 54 128 36 176 42",
+          rimL: "M206 50 C244 48 282 52 310 62",
+          porta_hepatis: [184, 136],
+          gb_titik: [140, 199],
+          lobK: [94, 156],
+          lobL: [276, 98]
+        }
+      };
 
-        return '<div class="artifact-stage">' +
-          '<div class="artifact-pedestal" aria-hidden="true">' +
-          '<div class="pedestal-ring"></div>' +
-          '<div class="pedestal-inner"></div>' +
-          '</div>' +
-          '<div class="artifact-shadow" aria-hidden="true"></div>' +
-          '<div class="artifact-body">' +
-          '<svg class="liver-svg" viewBox="0 0 360 240" role="img" aria-label="Ilustrasi anatomi ' + esc(f.nama) + '">' +
-          '<defs>' +
-          /* Gradasi parenkim utama sesuai fase & warna situs */
+      /* Gradasi & klip bersama untuk kartu maupun lensa organ */
+      function defsHati(f, gid, geo) {
+        return '<defs>' +
           '<linearGradient id="' + gid + '-main" x1="8%" y1="8%" x2="90%" y2="92%">' +
           '<stop offset="0%" stop-color="' + f.gradA + '"/>' +
           '<stop offset="48%" stop-color="' + f.gradB + '"/>' +
           '<stop offset="100%" stop-color="' + f.gradC + '"/>' +
           '</linearGradient>' +
-          /* Lobus kiri sedikit lebih hangat-terang agar batas anatomi menonjol */
           '<linearGradient id="' + gid + '-left" x1="0%" y1="10%" x2="100%" y2="88%">' +
           '<stop offset="0%" stop-color="' + f.gradA + '" stop-opacity="0.96"/>' +
           '<stop offset="56%" stop-color="' + f.gradB + '" stop-opacity="0.92"/>' +
           '<stop offset="100%" stop-color="' + f.gradC + '"/>' +
           '</linearGradient>' +
-          /* Highlight kubah 3D */
           '<radialGradient id="' + gid + '-dome" cx="34%" cy="32%" r="52%">' +
-          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.46"/>' +
-          '<stop offset="45%" stop-color="#F6C89F" stop-opacity="0.16"/>' +
+          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.42"/>' +
+          '<stop offset="45%" stop-color="#F6C89F" stop-opacity="0.14"/>' +
           '<stop offset="100%" stop-color="#3C1E42" stop-opacity="0"/>' +
           '</radialGradient>' +
-          /* Bayangan tepi inferior (kedalaman visceral) */
           '<linearGradient id="' + gid + '-visc" x1="50%" y1="52%" x2="50%" y2="100%">' +
           '<stop offset="0%" stop-color="#19091E" stop-opacity="0"/>' +
-          '<stop offset="100%" stop-color="#19091E" stop-opacity="0.54"/>' +
+          '<stop offset="100%" stop-color="#19091E" stop-opacity="0.50"/>' +
           '</linearGradient>' +
-          /* Kantung empedu selaras palet peach-rose-plum */
           '<linearGradient id="' + gid + '-gb" x1="20%" y1="0%" x2="80%" y2="100%">' +
           '<stop offset="0%" stop-color="#E2BA95"/>' +
           '<stop offset="52%" stop-color="#8B635E"/>' +
           '<stop offset="100%" stop-color="#43243B"/>' +
           '</linearGradient>' +
-          /* Vena kava inferior */
           '<linearGradient id="' + gid + '-ivc" x1="0%" y1="0%" x2="100%" y2="0%">' +
           '<stop offset="0%" stop-color="#5B2E5E"/>' +
           '<stop offset="45%" stop-color="#C97D8A"/>' +
           '<stop offset="100%" stop-color="#3C1E42"/>' +
           '</linearGradient>' +
-          /* Kilap dinamis mengikuti putaran pelan artefak */
-          '<linearGradient id="' + gid + '-sheen" x1="0%" y1="0%" x2="100%" y2="30%">' +
+          '<linearGradient id="' + gid + '-sheen" x1="12%" y1="0%" x2="76%" y2="46%">' +
           '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0"/>' +
-          '<stop offset="48%" stop-color="#FBEFE4" stop-opacity="0.18"/>' +
-          '<stop offset="56%" stop-color="#F6C89F" stop-opacity="0.08"/>' +
+          '<stop offset="46%" stop-color="#FBEFE4" stop-opacity="0.13"/>' +
+          '<stop offset="60%" stop-color="#F6C89F" stop-opacity="0.05"/>' +
           '<stop offset="100%" stop-color="#FBEFE4" stop-opacity="0"/>' +
-          '<animateTransform attributeName="gradientTransform" type="translate" values="-0.7 0; 0.7 0; -0.7 0" dur="11s" repeatCount="indefinite"/>' +
           '</linearGradient>' +
-          /* Ligamen falsiformis */
           '<linearGradient id="' + gid + '-lig" x1="0%" y1="0%" x2="0%" y2="100%">' +
-          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.72"/>' +
-          '<stop offset="100%" stop-color="#F6C89F" stop-opacity="0.28"/>' +
+          '<stop offset="0%" stop-color="#FBEFE4" stop-opacity="0.70"/>' +
+          '<stop offset="100%" stop-color="#F6C89F" stop-opacity="0.26"/>' +
           '</linearGradient>' +
           '<clipPath id="' + gid + '-clip"><path d="' + geo.rLobe + '"/><path d="' + geo.lLobe + '"/></clipPath>' +
-          '</defs>' +
+          '</defs>';
+      }
 
-          /* 1. Struktur posterior (di belakang tepi hati) */
-          '<g>' +
-          '<path d="' + geo.ivcBot + '" fill="url(#' + gid + '-ivc)" opacity="0.88"/>' +
-          '<path d="' + geo.ivcTop + '" fill="url(#' + gid + '-ivc)" stroke="rgba(246,200,159,0.34)" stroke-width="1"/>' +
-          '<ellipse cx="' + geo.ivcLumen.cx + '" cy="' + geo.ivcLumen.cy + '" rx="' + geo.ivcLumen.rx + '" ry="' + geo.ivcLumen.ry + '" fill="#240D2B" stroke="rgba(246,200,159,0.52)" stroke-width="1.2"/>' +
-          '<path d="' + geo.duct + '" fill="none" stroke="#C9A082" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>' +
-          '<path d="' + geo.gb + '" fill="url(#' + gid + '-gb)" stroke="rgba(246,200,159,0.45)" stroke-width="1.2"/>' +
-          '<path d="' + geo.gb + '" fill="url(#' + gid + '-dome)" opacity="0.5"/>' +
+      /* Isi organ. tenang=true menipiskan jaring vaskular agar pratinjau
+         kartu tidak terlihat padat. */
+      function isiHati(f, gid, geo, tenang) {
+        var oPorta = tenang ? 0.20 : 0.38;
+        var oPortaK = tenang ? 0.10 : 0.20;
+        var oHepV = tenang ? 0.13 : 0.24;
+        return '<g>' +
+          '<path d="' + geo.ivcBot + '" fill="url(#' + gid + '-ivc)" opacity="0.86"/>' +
+          '<path d="' + geo.ivcTop + '" fill="url(#' + gid + '-ivc)" stroke="rgba(246,200,159,0.32)" stroke-width="1"/>' +
+          '<ellipse cx="' + geo.ivcLumen.cx + '" cy="' + geo.ivcLumen.cy + '" rx="' + geo.ivcLumen.rx + '" ry="' + geo.ivcLumen.ry + '" fill="#240D2B" stroke="rgba(246,200,159,0.50)" stroke-width="1.2"/>' +
+          '<path d="' + geo.duct + '" fill="none" stroke="#C9A082" stroke-width="2.1" stroke-linecap="round" opacity="' + (tenang ? 0.5 : 0.7) + '"/>' +
+          '<path d="' + geo.gb + '" fill="url(#' + gid + '-gb)" stroke="rgba(246,200,159,0.42)" stroke-width="1.2"/>' +
+          '<path d="' + geo.gb + '" fill="url(#' + gid + '-dome)" opacity="0.46"/>' +
           '</g>' +
-
-          /* 2. Parenkim Lobus Kiri & Kanan dengan kedalaman 3D */
-          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-left)" stroke="rgba(251,239,228,0.46)" stroke-width="1.4" stroke-linejoin="round"/>' +
-          '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-main)" stroke="rgba(251,239,228,0.54)" stroke-width="1.6" stroke-linejoin="round"/>' +
-
-          /* 3. Vaskularisasi intrahepatik + bayangan & kilap di dalam klip parenkim */
+          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-left)" stroke="rgba(251,239,228,0.42)" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-main)" stroke="rgba(251,239,228,0.50)" stroke-width="1.6" stroke-linejoin="round"/>' +
           '<g clip-path="url(#' + gid + '-clip)">' +
           '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-dome)"/>' +
           '<path d="' + geo.rLobe + '" fill="url(#' + gid + '-visc)"/>' +
-          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-visc)" opacity="0.65"/>' +
-          /* Cabang vena porta (aliran masuk dari porta hepatis) */
-          '<path d="' + geo.porta + '" fill="none" stroke="#F6C89F" stroke-opacity="0.40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="' + geo.porta + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/>' +
-          /* Cabang vena hepatika menuju VCI */
-          '<path d="' + geo.hepV + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/>' +
-          /* Sapuan cahaya kapsul Glisson yang berputar halus */
+          '<path d="' + geo.lLobe + '" fill="url(#' + gid + '-visc)" opacity="0.6"/>' +
+          '<path d="' + geo.porta + '" fill="none" stroke="#F6C89F" stroke-opacity="' + oPorta + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="' + geo.porta + '" fill="none" stroke="#FBEFE4" stroke-opacity="' + oPortaK + '" stroke-width="0.9" stroke-linecap="round"/>' +
+          '<path d="' + geo.hepV + '" fill="none" stroke="#FBEFE4" stroke-opacity="' + oHepV + '" stroke-width="1.6" stroke-linecap="round"/>' +
           '<rect x="0" y="0" width="360" height="240" fill="url(#' + gid + '-sheen)"/>' +
           '</g>' +
-
-          /* 4. Alur fisura, ligamen falsiformis, ligamen teres & tepi kilap kapsul */
           '<path d="' + geo.falc + '" fill="url(#' + gid + '-lig)"/>' +
-          '<path d="' + geo.falcEdge + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.78" stroke-width="1.4" stroke-linecap="round"/>' +
-          '<path d="' + geo.teres + '" fill="none" stroke="#F6C89F" stroke-opacity="0.72" stroke-width="2.1" stroke-linecap="round"/>' +
-          '<path d="' + geo.rim + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.44" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<path d="' + geo.rimL + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.30" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<circle cx="' + (geo.ivcLumen.cx - 8) + '" cy="142" r="3.4" fill="#FBEFE4" fill-opacity="0.65"/>' +
-          '</svg>' +
-          '</div>' +
-          '</div>';
+          '<path d="' + geo.falcEdge + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.74" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<path d="' + geo.teres + '" fill="none" stroke="#F6C89F" stroke-opacity="0.66" stroke-width="2.1" stroke-linecap="round"/>' +
+          '<path d="' + geo.rim + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.40" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="' + geo.rimL + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/>';
       }
+
+      /* Pratinjau kartu: ukuran relatif tiap fase ikut terbaca */
+      function svgHati(f, idx, uid) {
+        var gid = "lh-" + uid + "-" + idx;
+        var geo = GEO_HATI[f.id];
+        var sk = f.skalaOrgan || 1;
+        return '<div class="artifact-stage">' +
+          '<div class="artifact-pedestal" aria-hidden="true"><div class="pedestal-ring"></div><div class="pedestal-inner"></div></div>' +
+          '<div class="artifact-shadow" aria-hidden="true"></div>' +
+          '<div class="artifact-body">' +
+          '<svg class="liver-svg" viewBox="0 0 360 240" role="img" aria-label="Ilustrasi anatomi ' + esc(f.nama) + '">' +
+          defsHati(f, gid, geo) +
+          '<g transform="translate(180 120) scale(' + sk + ') translate(-180 -120)">' +
+          isiHati(f, gid, geo, true) +
+          '</g>' +
+          '</svg>' +
+          '</div></div>';
+      }
+
+      /* ================================================================
+         LENSA MIKROSKOP — lima tingkat pembesaran
+         Organ → Lobulus → Sinusoid → Hepatosit → Enzim.
+         Semua gambar skematis: proporsi tidak berskala, hanya urutan
+         struktur dan arah alirannya yang mengikuti anatomi.
+         ================================================================ */
+      var VB_L = "0 0 360 268";
+
+      function lbl(x, y, tx, ty, teks, anc) {
+        var s = "";
+        if (tx !== null) {
+          s += '<line x1="' + x + '" y1="' + (y - 3) + '" x2="' + tx + '" y2="' + ty + '" stroke="rgba(251,239,228,0.30)" stroke-width="0.9"/>' +
+            '<circle cx="' + tx + '" cy="' + ty + '" r="1.7" fill="rgba(251,239,228,0.62)"/>';
+        }
+        return s + '<text x="' + x + '" y="' + y + '" fill="rgba(251,239,228,0.84)" font-size="10.5" text-anchor="' + (anc || "middle") + '">' + esc(teks) + "</text>";
+      }
+
+      function batangSkala(teks, x0) {
+        var x = x0 === undefined ? 236 : x0, y = 256;
+        return '<g opacity="0.82">' +
+          '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 56) + '" y2="' + y + '" stroke="' + C.peach + '" stroke-width="1.5"/>' +
+          '<line x1="' + x + '" y1="' + (y - 4) + '" x2="' + x + '" y2="' + (y + 4) + '" stroke="' + C.peach + '" stroke-width="1.5"/>' +
+          '<line x1="' + (x + 56) + '" y1="' + (y - 4) + '" x2="' + (x + 56) + '" y2="' + (y + 4) + '" stroke="' + C.peach + '" stroke-width="1.5"/>' +
+          '<text x="' + (x + 62) + '" y="' + (y + 3.6) + '" fill="' + C.peach + '" font-size="10.5">' + esc(teks) + "</text></g>";
+      }
+
+      /* Titik selam: lingkaran tak terlihat dengan cincin berdenyut.
+         Mengetuknya menyelam ke struktur yang ditunjuk. */
+      function titikSelam(i, h) {
+        var atas = h.y - h.r - 12 > 16;
+        var ly = atas ? h.y - h.r - 12 : h.y + h.r + 20;
+        var lx = Math.max(50, Math.min(h.x, 310));
+        return '<g class="hs" data-hs="' + i + '" tabindex="0" role="button" aria-label="' + esc(h.aria) + '">' +
+          '<circle cx="' + h.x + '" cy="' + h.y + '" r="' + h.r + '" fill="transparent"/>' +
+          '<circle class="hs-cincin hs-denyut" cx="' + h.x + '" cy="' + h.y + '" r="' + h.r + '"/>' +
+          '<g class="hs-lup">' +
+          '<rect x="' + (lx - 47) + '" y="' + (ly - 11) + '" width="94" height="17" rx="8.5" fill="rgba(22,8,27,0.92)" stroke="rgba(246,200,159,0.42)" stroke-width="0.9"/>' +
+          '<text x="' + lx + '" y="' + (ly + 1.4) + '" fill="' + C.peach + '" font-size="9.5" font-weight="600" text-anchor="middle">' + esc(h.teks) + "</text>" +
+          "</g></g>";
+      }
+
+      /* ================================================================
+         MESIN GERAK
+         Satu gelung requestAnimationFrame untuk lensa yang sedang tampil.
+         Fungsi langkah di bawah murni: memajukan keadaan partikel tanpa
+         menyentuh DOM, agar perilakunya dapat diperiksa terpisah.
+         ================================================================ */
+      var kurangGerak = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var ANIM = { id: 0, tLalu: 0, langkah: null };
+
+      function hentikanAnim() {
+        if (ANIM.id) cancelAnimationFrame(ANIM.id);
+        ANIM.id = 0;
+        ANIM.langkah = null;
+        ANIM.tLalu = 0;
+      }
+
+      function mulaiAnim(langkah) {
+        hentikanAnim();
+        if (kurangGerak || !langkah) return;
+        ANIM.langkah = langkah;
+        ANIM.id = requestAnimationFrame(function bingkai(ts) {
+          if (!ANIM.langkah) return;
+          var dt = ANIM.tLalu ? Math.min((ts - ANIM.tLalu) / 1000, 0.05) : 0.016;
+          ANIM.tLalu = ts;
+          try { ANIM.langkah(dt, ts / 1000); }
+          catch (e) { hentikanAnim(); return; }
+          ANIM.id = requestAnimationFrame(bingkai);
+        });
+      }
+
+      /* --- fungsi murni --- */
+      function majuSiklus(p, dt) {           /* maju pada lintasan 0–1, berulang */
+        p.u += p.v * dt;
+        while (p.u > 1) p.u -= 1;
+        return p.u;
+      }
+      function tarikKe(p, tx, ty, dt) {      /* bergerak menuju sasaran, mengembalikan sisa jarak */
+        var dx = tx - p.x, dy = ty - p.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 1e-4) return 0;
+        var s = Math.min(p.v * dt, d);
+        p.x += dx / d * s;
+        p.y += dy / d * s;
+        return d - s;
+      }
+      function titikBezier(j, u) {
+        var v = 1 - u;
+        return {
+          x: v * v * j.x1 + 2 * v * u * j.mx + u * u * j.x2,
+          y: v * v * j.y1 + 2 * v * u * j.my + u * u * j.y2
+        };
+      }
+
+      /* ---------- Lensa 1: organ ---------- */
+      function svgOrgan(f, uid) {
+        var gid = "lo-" + uid + "-" + f.id, geo = GEO_HATI[f.id], sk = f.skalaOrgan || 1;
+        var ph = geo.porta_hepatis, gbt = geo.gb_titik, lk = geo.lobK, ll = geo.lobL;
+        function P(p, dx, dy) { return [180 + (p[0] - 180) * sk + (dx || 0), 120 + (p[1] - 120) * sk + (dy || 0)]; }
+        var aPh = P(ph), aGb = P(gbt), aLk = P(lk), aLl = P(ll), aIvc = P([geo.ivcLumen.cx, geo.ivcLumen.cy + 6]);
+        return '<svg class="lensa-svg" viewBox="' + VB_L + '" role="img" aria-label="Anatomi organ ' + esc(f.nama) + '">' +
+          defsHati(f, gid, geo) +
+          '<ellipse cx="180" cy="226" rx="104" ry="13" fill="rgba(8,2,12,0.45)"/>' +
+          '<g transform="translate(180 120) scale(' + sk + ') translate(-180 -120)">' +
+          isiHati(f, gid, geo, false) +
+          /* aliran masuk vena porta dan aliran keluar vena hepatika */
+          '<g clip-path="url(#' + gid + '-clip)">' +
+          '<path class="alir" d="' + geo.porta + '" fill="none" stroke="' + C.peach + '" stroke-opacity="0.9" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path class="alir alir-balik" d="' + geo.hepV + '" fill="none" stroke="' + C.krem + '" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>' +
+          "</g></g>" +
+          lbl(20, 20, aIvc[0], aIvc[1], "Vena kava inferior", "start") +
+          lbl(340, 20, aLl[0], aLl[1], "Lobus kiri", "end") +
+          lbl(340, 140, aPh[0], aPh[1], "Porta hepatis", "end") +
+          lbl(20, 236, aLk[0], aLk[1], "Lobus kanan", "start") +
+          lbl(196, 252, aGb[0] + 4, aGb[1] + 6, "Kandung empedu", "start") +
+          titikSelam(0, { x: aLk[0] + 6, y: aLk[1] - 22, r: 33, teks: "Lobulus →", aria: "Selami parenkim menuju lobulus" }) +
+          batangSkala("ukuran relatif antarfase", 14) +
+          "</svg>";
+      }
+
+      /* ---------- Lensa 2: lobulus ---------- */
+      var LOB = { cx: 168, cy: 122, R: 94 };
+      function jalurRadial() {
+        var out = [];
+        for (var k = 0; k < 6; k++) {
+          for (var j = -2; j <= 2; j++) {
+            var a = (-90 + 60 * k + j * 11) * Math.PI / 180;
+            out.push({
+              x1: LOB.cx + (LOB.R - 6) * Math.cos(a), y1: LOB.cy + (LOB.R - 6) * Math.sin(a),
+              mx: LOB.cx + 55 * Math.cos(a + 0.09), my: LOB.cy + 55 * Math.sin(a + 0.09),
+              x2: LOB.cx + 19 * Math.cos(a), y2: LOB.cy + 19 * Math.sin(a)
+            });
+          }
+        }
+        return out;
+      }
+
+      function svgLobulus(f, uid) {
+        var gid = "ll-" + uid + "-" + f.id, p = f.mikro.p;
+        var cx = LOB.cx, cy = LOB.cy, R = LOB.R;
+        function hex(r) {
+          var d = "";
+          for (var k = 0; k < 6; k++) {
+            var a = (-90 + 60 * k) * Math.PI / 180;
+            d += (k ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1) + " ";
+          }
+          return d + "Z";
+        }
+        var s = '<svg class="lensa-svg" viewBox="' + VB_L + '" role="img" aria-label="Lobulus hati fase ' + esc(f.nama) + '">' +
+          "<defs>" +
+          '<radialGradient id="' + gid + '-par" cx="50%" cy="50%" r="54%">' +
+          '<stop offset="0%" stop-color="' + f.gradB + '" stop-opacity="0.9"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '"/></radialGradient>' +
+          '<radialGradient id="' + gid + '-z3" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="' + C.peach + '" stop-opacity="' + (0.08 + 0.34 * p.zonasi).toFixed(3) + '"/>' +
+          '<stop offset="100%" stop-color="' + C.peach + '" stop-opacity="0"/></radialGradient>' +
+          "</defs>";
+
+        s += '<path d="' + hex(R) + '" fill="url(#' + gid + '-par)" stroke="rgba(251,239,228,0.34)" stroke-width="1.4"/>';
+
+        jalurRadial().forEach(function (j) {
+          s += '<path d="M' + j.x1.toFixed(1) + " " + j.y1.toFixed(1) + "Q" + j.mx.toFixed(1) + " " + j.my.toFixed(1) + " " + j.x2.toFixed(1) + " " + j.y2.toFixed(1) +
+            '" fill="none" stroke="#FBEFE4" stroke-opacity="0.17" stroke-width="0.9"/>';
+        });
+
+        s += '<path d="' + hex(46) + '" fill="url(#' + gid + '-z3)"/>';
+        s += '<path d="' + hex(R) + '" fill="none" stroke="' + C.krem + '" stroke-opacity="' + (0.05 + 0.13 * p.zonasi).toFixed(3) + '" stroke-width="22"/>';
+        s += '<path d="' + hex(70) + '" fill="none" stroke="rgba(251,239,228,' + (0.06 + 0.18 * p.zonasi).toFixed(3) + ')" stroke-width="0.9" stroke-dasharray="4 5"/>';
+        s += '<path d="' + hex(46) + '" fill="none" stroke="rgba(246,200,159,' + (0.08 + 0.22 * p.zonasi).toFixed(3) + ')" stroke-width="0.9" stroke-dasharray="4 5"/>';
+
+        var PULAU = [[112, 74], [224, 80], [96, 148], [236, 156], [168, 54], [132, 182], [204, 190], [76, 112], [258, 118], [148, 100], [196, 140], [120, 118], [214, 104], [160, 170]];
+        var nIsl = Math.round(p.hemato * PULAU.length);
+        for (var i = 0; i < nIsl; i++) {
+          var px = PULAU[i][0], py = PULAU[i][1];
+          s += '<g opacity="' + (0.42 + 0.3 * p.hemato).toFixed(2) + '">';
+          [[0, 0], [4.4, 2.2], [-4, 2.6], [1.4, -4.2], [-2.2, -2]].forEach(function (o) {
+            s += '<circle cx="' + (px + o[0]) + '" cy="' + (py + o[1]) + '" r="1.9" fill="#E6A4B4"/>';
+          });
+          s += "</g>";
+        }
+
+        /* darah mengalir dari sudut portal menuju vena sentral */
+        s += '<g id="gk-lob">';
+        for (var d = 0; d < 30; d++) s += '<circle cx="-20" cy="-20" r="2" fill="#E6A4B4" opacity="0"/>';
+        s += "</g>";
+
+        for (var k2 = 0; k2 < 6; k2++) {
+          var aa = (-90 + 60 * k2) * Math.PI / 180;
+          var vx = cx + R * Math.cos(aa), vy = cy + R * Math.sin(aa);
+          var ix = cx + (R - 13) * Math.cos(aa), iy = cy + (R - 13) * Math.sin(aa);
+          var ox = (ix - vx) * 0.9, oy = (iy - vy) * 0.9;
+          s += '<g opacity="' + (0.55 + 0.45 * p.triad).toFixed(2) + '">' +
+            '<circle cx="' + vx.toFixed(1) + '" cy="' + vy.toFixed(1) + '" r="' + (5 + 2.2 * p.triad).toFixed(1) + '" fill="#5B2E5E" stroke="rgba(251,239,228,0.56)" stroke-width="1.1"/>' +
+            '<circle cx="' + (vx + ox * 0.5 - oy * 0.42).toFixed(1) + '" cy="' + (vy + oy * 0.5 + ox * 0.42).toFixed(1) + '" r="2.6" fill="#B35C6E" stroke="rgba(251,239,228,0.42)" stroke-width="0.8"/>' +
+            '<circle cx="' + (vx + ox * 0.5 + oy * 0.42).toFixed(1) + '" cy="' + (vy + oy * 0.5 - ox * 0.42).toFixed(1) + '" r="2.6" fill="#C9A082" stroke="rgba(251,239,228,0.42)" stroke-width="0.8"/>' +
+            "</g>";
+        }
+
+        s += '<circle id="gk-vs" cx="' + cx + '" cy="' + cy + '" r="17" fill="#240D2B" stroke="' + C.krem + '" stroke-opacity="0.6" stroke-width="1.6"/>';
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="#3C1E42" stroke="rgba(246,200,159,0.34)" stroke-width="0.9"/>';
+
+        var tegas = p.zonasi >= 0.3;
+        s += lbl(20, 20, cx - 72, cy - 78, "Trias portal", "start");
+        s += lbl(340, 20, cx + 52, cy - 62, tegas ? "Zona 1 · periportal" : "Zona belum terpisah", "end");
+        s += lbl(20, 240, cx - 60, cy + 40, "Sinusoid radial", "start");
+        s += lbl(340, 240, cx + 30, cy + 24, tegas ? "Zona 3 · perisentral" : "Pulau hematopoiesis", "end");
+        s += lbl(340, 128, cx + 20, cy, "Vena sentral", "end");
+        s += titikSelam(0, { x: cx - 68, y: cy + 48, r: 25, teks: "Zona 1 →", aria: "Selami sinusoid zona 1 periportal" });
+        s += titikSelam(1, { x: cx + 40, y: cy - 30, r: 23, teks: "Zona 3 →", aria: "Selami sinusoid zona 3 perisentral" });
+        s += batangSkala("1,3 mm");
+        return s + "</svg>";
+      }
+
+      function animLobulus() {
+        var g = document.getElementById("gk-lob"), vs = document.getElementById("gk-vs");
+        if (!g) return null;
+        var jal = jalurRadial(), n = g.children.length, P = [];
+        for (var i = 0; i < n; i++) {
+          P.push({ j: jal[i % jal.length], u: Math.random(), v: 0.1 + Math.random() * 0.1 });
+        }
+        return function (dt, t) {
+          for (var i = 0; i < n; i++) {
+            var p = P[i], u = majuSiklus(p, dt), q = titikBezier(p.j, u), el = g.children[i];
+            el.setAttribute("cx", q.x.toFixed(1));
+            el.setAttribute("cy", q.y.toFixed(1));
+            el.setAttribute("opacity", (0.18 + 0.62 * Math.sin(Math.PI * u)).toFixed(2));
+          }
+          if (vs) vs.setAttribute("r", (17 + 0.9 * Math.sin(t * 2.1)).toFixed(2));
+        };
+      }
+
+      /* ---------- Lensa 3: sinusoid ---------- */
+      var SIN = { X0: 16, X1: 344, yLum: 137, yEndA: 116, yDisA: 106, yHepA: 86, yEndB: 158, yDisB: 168, yHepB: 196, kanalX: 168, kanalY: 65 };
+
+      function svgSinusoid(f, uid) {
+        var gid = "ls-" + uid + "-" + f.id, p = f.mikro.p;
+        var X0 = SIN.X0, X1 = SIN.X1, span = X1 - X0;
+        var s = '<svg class="lensa-svg" viewBox="' + VB_L + '" role="img" aria-label="Sinusoid hati fase ' + esc(f.nama) + '">' +
+          "<defs>" +
+          '<linearGradient id="' + gid + '-hep" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + f.gradB + '" stop-opacity="0.58"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '"/></linearGradient>' +
+          '<linearGradient id="' + gid + '-lum" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#8E3F56" stop-opacity="0.5"/>' +
+          '<stop offset="100%" stop-color="#4A1F3E" stop-opacity="0.5"/></linearGradient>' +
+          '<marker id="' + gid + '-ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">' +
+          '<path d="M0 1 L7 4 L0 7 Z" fill="' + C.peach + '" fill-opacity="0.75"/></marker>' +
+          "</defs>";
+
+        s += '<rect x="' + X0 + '" y="34" width="' + span + '" height="66" rx="13" fill="url(#' + gid + '-hep)" stroke="rgba(251,239,228,0.26)" stroke-width="1.1"/>';
+        s += '<rect x="' + X0 + '" y="174" width="' + span + '" height="62" rx="13" fill="url(#' + gid + '-hep)" stroke="rgba(251,239,228,0.26)" stroke-width="1.1"/>';
+        [[112, 36, 98], [224, 36, 98], [138, 176, 234], [252, 176, 234]].forEach(function (b) {
+          s += '<line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + b[0] + '" y2="' + b[2] + '" stroke="rgba(251,239,228,0.2)" stroke-width="1"/>';
+        });
+        [[62, 68], [140, 76], [196, 76], [286, 68], [74, 206], [194, 206], [300, 206]].forEach(function (n) {
+          s += '<circle cx="' + n[0] + '" cy="' + n[1] + '" r="8.4" fill="#2C1133" fill-opacity="0.72" stroke="rgba(251,239,228,0.3)" stroke-width="0.9"/>';
+        });
+
+        s += '<line x1="168" y1="36" x2="168" y2="56" stroke="rgba(251,239,228,0.26)" stroke-width="1"/>';
+        s += '<line x1="168" y1="74" x2="168" y2="98" stroke="rgba(251,239,228,0.26)" stroke-width="1"/>';
+        s += '<ellipse cx="168" cy="65" rx="9.5" ry="6.4" fill="#1C0A22" stroke="' + C.peach + '" stroke-opacity="0.72" stroke-width="1.3"/>';
+        for (var mv = 0; mv < 5; mv++) {
+          s += '<line x1="' + (162 + mv * 3) + '" y1="61" x2="' + (162 + mv * 3) + '" y2="69" stroke="' + C.peach + '" stroke-opacity="0.44" stroke-width="0.7"/>';
+        }
+        s += '<circle cx="168" cy="56" r="2.1" fill="' + C.peach + '" fill-opacity="0.8"/><circle cx="168" cy="74" r="2.1" fill="' + C.peach + '" fill-opacity="0.8"/>';
+        s += '<path d="M152 65 L138 65" stroke="' + C.peach + '" stroke-opacity="0.72" stroke-width="1.4" marker-end="url(#' + gid + '-ar)"/>';
+        s += '<text x="132" y="68" fill="rgba(251,239,228,0.8)" font-size="9" text-anchor="end">empedu</text>';
+        /* tetes empedu mengalir berlawanan arah di kanalikulus */
+        s += '<g id="gk-sin-emp">';
+        for (var be = 0; be < 4; be++) s += '<circle cx="-20" cy="65" r="1.8" fill="' + C.peach + '" opacity="0"/>';
+        s += "</g>";
+
+        var tD = (10 + 4 * p.disse).toFixed(1), oD = (0.11 + 0.11 * p.disse).toFixed(3);
+        s += '<rect x="' + X0 + '" y="' + (113 - tD) + '" width="' + span + '" height="' + tD + '" rx="3" fill="' + C.krem + '" fill-opacity="' + oD + '"/>';
+        s += '<rect x="' + X0 + '" y="161" width="' + span + '" height="' + tD + '" rx="3" fill="' + C.krem + '" fill-opacity="' + oD + '"/>';
+        for (var v = 0; v < 24; v++) {
+          var vx = X0 + 10 + v * 13.6;
+          if (vx > X1 - 10) break;
+          s += '<line x1="' + vx.toFixed(1) + '" y1="100" x2="' + vx.toFixed(1) + '" y2="' + (105 + 3 * p.disse).toFixed(1) + '" stroke="' + C.peach + '" stroke-opacity="0.26" stroke-width="0.7"/>';
+          s += '<line x1="' + vx.toFixed(1) + '" y1="174" x2="' + vx.toFixed(1) + '" y2="' + (169 - 3 * p.disse).toFixed(1) + '" stroke="' + C.peach + '" stroke-opacity="0.26" stroke-width="0.7"/>';
+        }
+
+        s += '<rect x="' + X0 + '" y="119" width="' + span + '" height="36" rx="4" fill="url(#' + gid + '-lum)"/>';
+
+        /* sel darah merah di dalam lumen */
+        s += '<g id="gk-sin-rbc">';
+        for (var rb = 0; rb < 7; rb++) {
+          s += '<g opacity="0"><ellipse rx="6.6" ry="4.2" fill="#8E3F56" stroke="' + C.krem + '" stroke-opacity="0.34" stroke-width="0.8"/>' +
+            '<ellipse rx="2.6" ry="1.7" fill="#5B2238" fill-opacity="0.8"/></g>';
+        }
+        s += "</g>";
+
+        var nF = Math.round(6 + p.fen * 11), celah = 3.4 + 3.6 * p.fen;
+        var ruas = (span - nF * celah) / (nF + 1);
+        function endotel(y) {
+          var out = "", x = X0;
+          for (var i = 0; i <= nF; i++) {
+            out += '<line x1="' + x.toFixed(1) + '" y1="' + y + '" x2="' + (x + ruas).toFixed(1) + '" y2="' + y +
+              '" stroke="#D99D9B" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round"/>';
+            x += ruas + celah;
+          }
+          return out;
+        }
+        s += endotel(116) + endotel(158);
+
+        /* molekul obat menyeberangi fenestra menuju hepatosit */
+        s += '<g id="gk-sin-obat">';
+        for (var ob = 0; ob < 12; ob++) {
+          s += '<circle cx="-20" cy="-20" r="2.6" fill="none" stroke="' + C.peach + '" stroke-width="1.5" opacity="0"/>';
+        }
+        s += "</g>";
+
+        s += '<path d="M26 142 L212 142" stroke="' + C.krem + '" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="9 7" marker-end="url(#' + gid + '-ar)"/>';
+        s += '<rect x="22" y="121" width="86" height="15" rx="7" fill="rgba(22,8,27,0.74)"/>';
+        s += '<text x="28" y="132" fill="rgba(251,239,228,0.86)" font-size="9">zona 1 &rarr; zona 3</text>';
+
+        s += '<g id="gk-kupffer" transform="translate(266 137)"><path d="M0 -13 C8 -14 15 -7 13 1 C11 9 3 14 -4 12 C-12 9 -14 1 -11 -6 C-8 -11 -4 -12 0 -13 Z" fill="#7E3548" stroke="' + C.krem + '" stroke-opacity="0.6" stroke-width="1.1"/>' +
+          '<path d="M-11 -6 L-18 -10 M13 1 L20 4 M-4 12 L-6 18 M0 -13 L1 -19" stroke="#7E3548" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="-1" cy="-1" r="4" fill="#2C1133" fill-opacity="0.82"/></g>';
+
+        s += '<g transform="translate(102 168)"><ellipse cx="0" cy="0" rx="12" ry="6.4" fill="#C9A082" fill-opacity="0.86" stroke="' + C.krem + '" stroke-opacity="0.52" stroke-width="0.9"/>' +
+          '<circle cx="-4.6" cy="0" r="2.3" fill="#F6C89F"/><circle cx="1" cy="1.5" r="1.9" fill="#F6C89F"/><circle cx="5.6" cy="-1" r="1.7" fill="#F6C89F"/>' +
+          '<path d="M-12 -1 C-22 -4 -29 0 -34 4 M12 1 C22 4 29 1 35 -3" fill="none" stroke="#C9A082" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></g>';
+
+        s += lbl(28, 48, null, null, "Hepatosit", "start");
+        s += lbl(28, 230, null, null, "Hepatosit", "start");
+        s += lbl(168, 22, 168, 58, "Kanalikulus biliaris", "middle");
+        s += lbl(332, 96, 282, 130, "Sel Kupffer", "end");
+        s += lbl(28, 96, 72, 108, "Ruang Disse", "start");
+        s += lbl(332, 196, 300, 160, "Endotel berfenestra", "end");
+        s += lbl(120, 202, 112, 174, "Sel stelata (Ito)", "start");
+        s += titikSelam(0, { x: 68, y: 70, r: 20, teks: "Hepatosit →", aria: "Selami satu hepatosit" });
+        s += batangSkala("10 µm");
+        return s + "</svg>";
+      }
+
+      function obatBaru(fen, segera) {
+        return {
+          x: SIN.X0 + Math.random() * 90,
+          y: 124 + Math.random() * 26,
+          v: 26 + Math.random() * 20,
+          fase: 0,
+          atas: Math.random() < 0.55,
+          tunda: segera ? Math.random() * 1.4 : 0.3 + Math.random() * (3.4 - 2.4 * fen),
+          jalan: 40 + Math.random() * 150,
+          pudar: 1
+        };
+      }
+
+      function animSinusoid(f) {
+        var gR = document.getElementById("gk-sin-rbc"),
+          gO = document.getElementById("gk-sin-obat"),
+          gB = document.getElementById("gk-sin-emp"),
+          gK = document.getElementById("gk-kupffer");
+        if (!gR || !gO || !gB) return null;
+        var p = f.mikro.p, R = [], O = [], B = [];
+        var i;
+        for (i = 0; i < gR.children.length; i++) {
+          R.push({ x: SIN.X0 + Math.random() * (SIN.X1 - SIN.X0), y: 127 + Math.random() * 20, v: 24 + Math.random() * 18, a: Math.random() * 360, w: (Math.random() - 0.5) * 70 });
+        }
+        for (i = 0; i < gO.children.length; i++) O.push(obatBaru(p.fen, true));
+        for (i = 0; i < gB.children.length; i++) B.push({ x: 90 + Math.random() * 70, v: 9 + Math.random() * 6 });
+
+        return function (dt, t) {
+          var el, q;
+          for (i = 0; i < R.length; i++) {
+            q = R[i];
+            q.x += q.v * dt;
+            if (q.x > SIN.X1 + 10) { q.x = SIN.X0 - 10; q.y = 127 + Math.random() * 20; }
+            q.a += q.w * dt;
+            el = gR.children[i];
+            el.setAttribute("transform", "translate(" + q.x.toFixed(1) + " " + q.y.toFixed(1) + ") rotate(" + q.a.toFixed(1) + ")");
+            el.setAttribute("opacity", "0.92");
+          }
+          for (i = 0; i < O.length; i++) {
+            q = O[i];
+            el = gO.children[i];
+            if (q.tunda > 0) { q.tunda -= dt; el.setAttribute("opacity", "0"); continue; }
+            if (q.fase === 0) {
+              q.x += q.v * dt;
+              q.jalan -= q.v * dt;
+              if (q.jalan <= 0 || q.x > SIN.X1 - 24) q.fase = 1;
+              q.pudar = 1;
+            } else if (q.fase === 1) {
+              q.v = 22;
+              if (tarikKe(q, q.x + 4, q.atas ? SIN.yDisA : SIN.yDisB, dt) < 1.2) q.fase = 2;
+            } else {
+              q.v = 16;
+              if (tarikKe(q, q.x + 2, q.atas ? SIN.yHepA : SIN.yHepB, dt) < 1.2) { O[i] = obatBaru(p.fen); continue; }
+              q.pudar = q.atas ? (q.y - SIN.yHepA) / (SIN.yDisA - SIN.yHepA) : (SIN.yHepB - q.y) / (SIN.yHepB - SIN.yDisB);
+            }
+            el.setAttribute("cx", q.x.toFixed(1));
+            el.setAttribute("cy", q.y.toFixed(1));
+            el.setAttribute("opacity", Math.max(0, Math.min(1, q.pudar)).toFixed(2));
+          }
+          for (i = 0; i < B.length; i++) {
+            q = B[i];
+            q.x -= q.v * dt;
+            if (q.x < 112) q.x = 166;
+            el = gB.children[i];
+            el.setAttribute("cx", q.x.toFixed(1));
+            el.setAttribute("opacity", (0.3 + 0.5 * Math.sin((166 - q.x) / 54 * Math.PI)).toFixed(2));
+          }
+          if (gK) {
+            gK.setAttribute("transform", "translate(" + (266 + Math.sin(t * 0.6) * 7).toFixed(1) + " " +
+              (137 + Math.sin(t * 0.9 + 1) * 2.4).toFixed(1) + ") scale(" + (1 + 0.05 * Math.sin(t * 1.7)).toFixed(3) + " " + (1 - 0.05 * Math.sin(t * 1.7)).toFixed(3) + ")");
+          }
+        };
+      }
+
+      /* ---------- Lensa 4: hepatosit ---------- */
+      var SEL_JALUR = "M96 74 L136 40 L228 36 L278 72 L284 160 L236 204 L132 208 L88 164 Z";
+
+      function svgHepatosit(f, uid) {
+        var gid = "lc-" + uid + "-" + f.id, p = f.mikro.p;
+        var ser = Math.max(0.12, Math.min(1, p.ser * (S.zona === 3 ? 1.22 : S.zona === 1 ? 0.84 : 1)));
+        var s = '<svg class="lensa-svg" viewBox="' + VB_L + '" role="img" aria-label="Hepatosit fase ' + esc(f.nama) + '">' +
+          "<defs>" +
+          '<linearGradient id="' + gid + '-sit" x1="10%" y1="6%" x2="88%" y2="96%">' +
+          '<stop offset="0%" stop-color="' + f.gradA + '" stop-opacity="0.44"/>' +
+          '<stop offset="60%" stop-color="' + f.gradB + '" stop-opacity="0.72"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '"/></linearGradient>' +
+          '<clipPath id="' + gid + '-cl"><path d="' + SEL_JALUR + '"/></clipPath>' +
+          "</defs>";
+
+        s += '<path d="M150 36 L150 20 M214 36 L214 20" stroke="rgba(251,239,228,0.34)" stroke-width="1"/>';
+        s += '<rect x="150" y="22" width="64" height="13" rx="6" fill="#1C0A22" stroke="' + C.peach + '" stroke-opacity="0.66" stroke-width="1.2"/>';
+        for (var i = 0; i < 7; i++) {
+          s += '<line x1="' + (156 + i * 8.6) + '" y1="24" x2="' + (156 + i * 8.6) + '" y2="33" stroke="' + C.peach + '" stroke-opacity="0.44" stroke-width="0.8"/>';
+        }
+        s += '<circle cx="150" cy="36" r="2.4" fill="' + C.peach + '" fill-opacity="0.8"/><circle cx="214" cy="36" r="2.4" fill="' + C.peach + '" fill-opacity="0.8"/>';
+
+        s += '<path d="' + SEL_JALUR + '" fill="url(#' + gid + '-sit)" stroke="rgba(251,239,228,0.46)" stroke-width="1.5" stroke-linejoin="round"/>';
+
+        s += '<g clip-path="url(#' + gid + '-cl)">';
+        var nSer = Math.round(4 + ser * 8);
+        for (var r = 0; r < nSer; r++) {
+          var by = 62 + r * (128 / nSer);
+          s += '<path d="M' + (196 + (r % 3) * 7) + " " + by.toFixed(1) + " C" + (232 + (r % 2) * 10) + " " + (by - 9).toFixed(1) + " " + (248 - (r % 3) * 8) + " " + (by + 11).toFixed(1) + " " + 278 + " " + (by + 1).toFixed(1) +
+            '" fill="none" stroke="' + C.peach + '" stroke-opacity="' + (0.26 + 0.4 * ser).toFixed(2) + '" stroke-width="1.7" stroke-linecap="round"/>';
+        }
+        for (var q = 0; q < 3; q++) {
+          var qy = 150 + q * 14;
+          s += '<path d="M104 ' + qy + " C128 " + (qy - 7) + " 152 " + (qy + 7) + " 176 " + qy + '" fill="none" stroke="#FBEFE4" stroke-opacity="0.26" stroke-width="1.3"/>';
+          for (var d2 = 0; d2 < 6; d2++) {
+            s += '<circle cx="' + (108 + d2 * 12) + '" cy="' + (qy + (d2 % 2 ? 3 : -3)) + '" r="1.3" fill="#FBEFE4" fill-opacity="0.4"/>';
+          }
+        }
+        s += '<g id="gk-mito">';
+        [[120, 96, -18], [250, 60, 24], [136, 190, 12], [258, 184, -22]].forEach(function (m) {
+          s += '<g transform="translate(' + m[0] + " " + m[1] + ') rotate(' + m[2] + ')" data-x="' + m[0] + '" data-y="' + m[1] + '" data-a="' + m[2] + '">' +
+            '<ellipse rx="15" ry="7.5" fill="#8E3F56" fill-opacity="0.72" stroke="' + C.krem + '" stroke-opacity="0.44" stroke-width="0.9"/>' +
+            '<path d="M-10 -3 L-6 3 M-2 -3 L2 3 M6 -3 L10 3" stroke="' + C.krem + '" stroke-opacity="0.5" stroke-width="0.9"/></g>';
+        });
+        s += "</g>";
+        s += '<g transform="translate(186 92)" opacity="0.8">' +
+          '<path d="M-20 0 C-10 -9 10 -9 20 0" fill="none" stroke="#C9A082" stroke-width="2"/>' +
+          '<path d="M-17 6 C-8 -2 8 -2 17 6" fill="none" stroke="#C9A082" stroke-width="2"/>' +
+          '<path d="M-14 12 C-6 5 6 5 14 12" fill="none" stroke="#C9A082" stroke-width="2"/></g>';
+        var GLI = [[114, 136], [156, 170], [230, 124], [196, 180], [142, 62], [262, 148], [108, 112], [214, 198], [168, 140]];
+        var nG = Math.round(p.glikogen * GLI.length);
+        for (var g = 0; g < nG; g++) {
+          var gx = GLI[g][0], gy = GLI[g][1];
+          [[0, 0], [4, 2.4], [-4, 2.4], [0, -4.4], [3.4, -2], [-3.4, -2]].forEach(function (o) {
+            s += '<circle cx="' + (gx + o[0]) + '" cy="' + (gy + o[1]) + '" r="1.5" fill="' + C.krem + '" fill-opacity="0.44"/>';
+          });
+        }
+        s += "</g>";
+
+        var rI = (26 * p.inti).toFixed(1);
+        s += '<circle cx="152" cy="118" r="' + rI + '" fill="#2C1133" stroke="' + C.krem + '" stroke-opacity="0.56" stroke-width="1.5"/>';
+        s += '<circle cx="152" cy="118" r="' + (rI * 0.97) + '" fill="none" stroke="rgba(246,200,159,0.22)" stroke-width="3"/>';
+        s += '<circle cx="146" cy="112" r="7.4" fill="' + C.rose + '" fill-opacity="0.76"/>';
+
+        s += '<rect x="78" y="216" width="208" height="12" rx="6" fill="' + C.krem + '" fill-opacity="0.12"/>';
+        for (var b = 0; b < 20; b++) {
+          s += '<line x1="' + (92 + b * 10) + '" y1="208" x2="' + (92 + b * 10) + '" y2="217" stroke="' + C.peach + '" stroke-opacity="0.34" stroke-width="0.8"/>';
+        }
+
+        /* obat masuk dari sisi basal, diolah di RE halus, keluar lewat kanalikulus */
+        s += '<g id="gk-hep">';
+        for (var o2 = 0; o2 < 10; o2++) {
+          s += '<g opacity="0"><circle r="2.8" fill="none" stroke="' + C.peach + '" stroke-width="1.5"/>' +
+            '<path d="M0 -3.4 L3.4 0 L0 3.4 L-3.4 0 Z" fill="' + C.peach + '" display="none"/></g>';
+        }
+        s += "</g>";
+
+        s += lbl(24, 126, 128, 118, "Inti", "start");
+        s += lbl(344, 52, 258, 78, "RE halus · letak CYP", "end");
+        s += lbl(24, 196, 120, 180, "RE kasar", "start");
+        s += lbl(24, 76, 116, 94, "Mitokondria", "start");
+        s += lbl(168, 14, 182, 24, "Domain kanalikuler (apikal)", "middle");
+        s += lbl(344, 236, 240, 220, "Domain sinusoidal (basal)", "end");
+        s += titikSelam(0, { x: 252, y: 122, r: 28, teks: "Enzim →", aria: "Selami membran retikulum endoplasma hingga enzim" });
+        s += batangSkala("30 µm");
+        return s + "</svg>";
+      }
+
+      function hepBaru(segera) {
+        return {
+          x: 110 + Math.random() * 150, y: 222,
+          v: 20 + Math.random() * 14,
+          fase: 0, jeda: 0, produk: false,
+          tx: 214 + Math.random() * 56, ty: 64 + Math.random() * 112,
+          tunda: segera ? Math.random() * 2 : 0.4 + Math.random() * 2.4
+        };
+      }
+
+      function animHepatosit() {
+        var g = document.getElementById("gk-hep"), gm = document.getElementById("gk-mito");
+        if (!g) return null;
+        var P = [], i;
+        for (i = 0; i < g.children.length; i++) P.push(hepBaru(true));
+        var mito = [];
+        if (gm) for (i = 0; i < gm.children.length; i++) {
+          var e = gm.children[i];
+          mito.push({ el: e, x: +e.getAttribute("data-x"), y: +e.getAttribute("data-y"), a: +e.getAttribute("data-a"), f: Math.random() * 6.3 });
+        }
+        return function (dt, t) {
+          for (i = 0; i < P.length; i++) {
+            var p = P[i], el = g.children[i];
+            if (p.tunda > 0) { p.tunda -= dt; el.setAttribute("opacity", "0"); continue; }
+            if (p.fase === 0) {
+              if (tarikKe(p, p.tx, p.ty, dt) < 2) { p.fase = 1; p.jeda = 0.45 + Math.random() * 0.35; }
+            } else if (p.fase === 1) {
+              p.jeda -= dt;
+              if (p.jeda <= 0) { p.fase = 2; p.produk = true; }
+            } else {
+              if (tarikKe(p, 182, 28, dt) < 2) { P[i] = hepBaru(); el.setAttribute("opacity", "0"); continue; }
+            }
+            el.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+            el.setAttribute("opacity", p.fase === 1 ? (0.55 + 0.45 * Math.abs(Math.sin(t * 7))).toFixed(2) : "0.92");
+            el.firstChild.setAttribute("display", p.produk ? "none" : "");
+            el.lastChild.setAttribute("display", p.produk ? "" : "none");
+          }
+          for (i = 0; i < mito.length; i++) {
+            var m = mito[i];
+            m.f += dt * 0.9;
+            m.el.setAttribute("transform", "translate(" + (m.x + Math.sin(m.f) * 1.8).toFixed(1) + " " +
+              (m.y + Math.cos(m.f * 0.8) * 1.4).toFixed(1) + ") rotate(" + (m.a + Math.sin(m.f * 0.5) * 4).toFixed(1) + ")");
+          }
+        };
+      }
+
+      /* ---------- Lensa 5: enzim ---------- */
+      var Y_MEM = 136;
+      var ENZ_TATA = [
+        { nama: "CYP3A7", x: 48, sisi: "sitosol", sub: "midazolam", pro: "1′-OH-midazolam" },
+        { nama: "CYP3A4", x: 118, sisi: "sitosol", sub: "midazolam", pro: "1′-OH-midazolam" },
+        { nama: "CYP1A2", x: 188, sisi: "sitosol", sub: "kafein", pro: "paraxantin" },
+        { nama: "UGT", x: 254, sisi: "lumen", sub: "parasetamol", pro: "glukuronida" },
+        { nama: "SULT", x: 314, sisi: "bebas", sub: "parasetamol", pro: "sulfat" }
+      ];
+
+      function posEnzim(f) {
+        var n = {};
+        f.enzim.forEach(function (e) { n[e[0]] = e[2]; });
+        return ENZ_TATA.map(function (t) {
+          var v = n[t.nama] || 0, fr = Math.max(0, Math.min(v, 100)) / 100;
+          var r = 9 + 12 * fr;
+          var cy = t.sisi === "lumen" ? Y_MEM + 13 + r : (t.sisi === "bebas" ? 74 : Y_MEM - 13 - r);
+          return { nama: t.nama, x: t.x, cy: cy, r: r, fr: fr, v: v, sisi: t.sisi, sub: t.sub, pro: t.pro, xk: t.x, yk: cy };
+        });
+      }
+
+      function svgEnzim(f, uid) {
+        var gid = "le-" + uid + "-" + f.id;
+        var E = posEnzim(f);
+        if (S.enz === null || S.enz >= E.length) {
+          S.enz = E.reduce(function (a, e, i) { return e.v > E[a].v ? i : a; }, 0);
+        }
+        var s = '<svg class="lensa-svg" viewBox="' + VB_L + '" role="img" aria-label="Enzim pada membran retikulum endoplasma, fase ' + esc(f.nama) + '">';
+        s += "<defs>" +
+          '<linearGradient id="' + gid + '-sit" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + f.gradC + '" stop-opacity="0.2"/>' +
+          '<stop offset="100%" stop-color="' + f.gradB + '" stop-opacity="0.26"/></linearGradient>' +
+          '<linearGradient id="' + gid + '-lum" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + f.gradB + '" stop-opacity="0.3"/>' +
+          '<stop offset="100%" stop-color="' + f.gradC + '" stop-opacity="0.16"/></linearGradient>' +
+          "</defs>";
+        s += '<rect x="0" y="16" width="360" height="' + (Y_MEM - 26) + '" fill="url(#' + gid + '-sit)"/>';
+        s += '<rect x="0" y="' + (Y_MEM + 10) + '" width="360" height="' + (242 - Y_MEM) + '" fill="url(#' + gid + '-lum)"/>';
+        s += '<text x="14" y="30" fill="rgba(251,239,228,0.8)" font-size="10.5">Sitosol</text>';
+        s += '<text x="14" y="236" fill="rgba(251,239,228,0.8)" font-size="10.5">Lumen retikulum endoplasma</text>';
+
+        s += '<g id="gk-mem">';
+        for (var i = 0; i < 37; i++) {
+          var x = 8 + i * 9.6;
+          s += '<g data-x="' + x + '"><circle cx="' + x + '" cy="' + (Y_MEM - 7) + '" r="3.2" fill="' + C.peach + '" fill-opacity="0.44"/>' +
+            '<line x1="' + x + '" y1="' + (Y_MEM - 4) + '" x2="' + x + '" y2="' + Y_MEM + '" stroke="' + C.peach + '" stroke-opacity="0.26" stroke-width="1.1"/>' +
+            '<circle cx="' + x + '" cy="' + (Y_MEM + 7) + '" r="3.2" fill="' + C.peach + '" fill-opacity="0.44"/>' +
+            '<line x1="' + x + '" y1="' + (Y_MEM + 4) + '" x2="' + x + '" y2="' + Y_MEM + '" stroke="' + C.peach + '" stroke-opacity="0.26" stroke-width="1.1"/></g>';
+        }
+        s += "</g>";
+        s += lbl(58, 170, 96, 142, "membran RE", "start");
+
+        /* substrat dan produk yang beredar */
+        s += '<g id="gk-sub">';
+        for (var sb = 0; sb < 18; sb++) {
+          s += '<g opacity="0"><circle r="3" fill="none" stroke="' + C.peach + '" stroke-width="1.6"/>' +
+            '<path d="M0 -3.8 L3.8 0 L0 3.8 L-3.8 0 Z" fill="' + C.peach + '" display="none"/></g>';
+        }
+        s += "</g>";
+
+        /* kelima protein; ukuran dan kepekatan mengikuti kadar fase ini */
+        s += '<g id="gk-enz">';
+        E.forEach(function (e, i) {
+          var op = (0.26 + 0.68 * e.fr).toFixed(2);
+          var o = '<g class="enz" data-enz="' + i + '" tabindex="0" role="button" aria-label="' + esc(e.nama + ", " + e.v + " persen. " + e.sub + " menjadi " + e.pro) + '">';
+          o += '<circle cx="' + e.x + '" cy="' + e.cy.toFixed(1) + '" r="' + (e.r + 14).toFixed(1) + '" fill="transparent"/>';
+          if (e.sisi !== "bebas") {
+            o += '<rect x="' + (e.x - 4.4) + '" y="' + (Y_MEM - 11) + '" width="8.8" height="22" rx="4" fill="' + C.rose + '" fill-opacity="' + op + '"/>';
+          }
+          o += '<circle class="enz-nyala" cx="' + e.x + '" cy="' + e.cy.toFixed(1) + '" r="' + (e.r + 5).toFixed(1) + '" fill="none" stroke="' + C.peach + '" stroke-width="1.6" opacity="0"/>';
+          o += '<circle cx="' + e.x + '" cy="' + e.cy.toFixed(1) + '" r="' + e.r.toFixed(1) + '" fill="' + C.rose + '" fill-opacity="' + op + '" stroke="' + C.krem + '" stroke-opacity="' + (0.32 + 0.4 * e.fr).toFixed(2) + '" stroke-width="1.3"/>';
+          if (e.nama.indexOf("CYP") === 0) {
+            o += '<path d="M' + e.x + " " + (e.cy - 5).toFixed(1) + "L" + (e.x + 5) + " " + e.cy.toFixed(1) + "L" + e.x + " " + (e.cy + 5).toFixed(1) + "L" + (e.x - 5) + " " + e.cy.toFixed(1) +
+              'Z" fill="' + C.peach + '" fill-opacity="' + (0.4 + 0.5 * e.fr).toFixed(2) + '"/>';
+          }
+          if (i === S.enz) {
+            o += '<circle class="enz-tanda" cx="' + e.x + '" cy="' + e.cy.toFixed(1) + '" r="' + (e.r + 8).toFixed(1) + '" fill="none" stroke="' + C.peach + '" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.85"/>';
+          }
+          o += "</g>";
+          s += o;
+        });
+        s += "</g>";
+
+        /* label tetap di luar kelompok yang bergerak */
+        E.forEach(function (e) {
+          var bawah = e.sisi === "lumen";
+          var ty = bawah ? e.cy + e.r + 15 : e.cy - e.r - 10;
+          var py = bawah ? ty + 13 : ty - 13;
+          var lw = Math.max(e.nama.length * 6.4, 32) + 11;
+          var ay = Math.min(ty, py) - 10;
+          s += '<rect x="' + (e.x - lw / 2).toFixed(1) + '" y="' + ay.toFixed(1) + '" width="' + lw.toFixed(1) +
+            '" height="26" rx="8" fill="rgba(22,8,27,0.74)"/>';
+          s += '<text x="' + e.x + '" y="' + ty.toFixed(1) + '" fill="' + C.krem + '" font-size="10.5" font-weight="600" text-anchor="middle">' + esc(e.nama) + "</text>";
+          s += '<text x="' + e.x + '" y="' + py.toFixed(1) + '" fill="' + C.peach + '" font-size="9.5" text-anchor="middle" opacity="0.92">' + e.v + "%</text>";
+        });
+
+        s += '<text x="314" y="106" fill="rgba(251,239,228,0.8)" font-size="9" text-anchor="middle">tanpa jangkar</text>';
+        s += '<text x="348" y="236" fill="rgba(251,239,228,0.8)" font-size="9" text-anchor="end">sisi aktif UGT di lumen</text>';
+
+        /* reaksi enzim terpilih */
+        var t = E[S.enz];
+        s += '<g transform="translate(180 22)">' +
+          '<rect x="-112" y="-11" width="224" height="19" rx="9.5" fill="rgba(22,8,27,0.86)" stroke="rgba(246,200,159,0.34)" stroke-width="0.9"/>' +
+          '<text x="0" y="2.6" fill="' + C.krem + '" font-size="10" text-anchor="middle">' +
+          esc(t.nama) + " · " + esc(t.sub) + " → " + esc(t.pro) + "</text></g>";
+
+        s += batangSkala("≈5 nm · tebal membran", 14);
+        return s + "</svg>";
+      }
+
+      function substratBaru(E, segera) {
+        /* peluang sebanding kadar: enzim yang hampir padam jarang kebagian substrat */
+        var bobot = E.map(function (e) { return Math.max(e.fr, 0.006); });
+        var jml = bobot.reduce(function (a, b) { return a + b; }, 0);
+        var r = Math.random() * jml, pilih = 0;
+        for (var i = 0; i < bobot.length; i++) { r -= bobot[i]; if (r <= 0) { pilih = i; break; } }
+        var e = E[pilih], dariLumen = e.sisi === "lumen";
+        return {
+          e: pilih, fase: 0, produk: false, jeda: 0,
+          x: e.x + (Math.random() - 0.5) * 150,
+          y: dariLumen ? 244 + Math.random() * 16 : 10 - Math.random() * 16,
+          v: 46 + Math.random() * 34,
+          tx: 0, ty: 0,
+          tunda: segera ? Math.random() * 1.6 : Math.random() * (0.2 + 1.2 * (1 - e.fr))
+        };
+      }
+
+      function animEnzim(f) {
+        var gE = document.getElementById("gk-enz"),
+          gS = document.getElementById("gk-sub"),
+          gM = document.getElementById("gk-mem");
+        if (!gE || !gS) return null;
+        var E = posEnzim(f), i;
+        var laju = S.zona === 3 ? 1.2 : (S.zona === 1 ? 0.85 : 1);
+        var simpul = [];
+        for (i = 0; i < E.length; i++) {
+          simpul.push({
+            el: gE.children[i],
+            nyala: gE.children[i].querySelector(".enz-nyala"),
+            f: Math.random() * 6.3,
+            laju: 0.42 + Math.random() * 0.3,
+            amp: E[i].sisi === "bebas" ? 13 : 6.5,
+            ampY: E[i].sisi === "bebas" ? 7 : 1.8,
+            kilat: 0
+          });
+        }
+        var S_ = [];
+        for (i = 0; i < gS.children.length; i++) S_.push(substratBaru(E, true));
+        var lipid = [];
+        if (gM) for (i = 0; i < gM.children.length; i++) lipid.push({ el: gM.children[i], x: +gM.children[i].getAttribute("data-x") });
+
+        return function (dt, t) {
+          var el, p, e, sp;
+          for (i = 0; i < simpul.length; i++) {
+            sp = simpul[i]; e = E[i];
+            sp.f += sp.laju * dt;
+            var dx = Math.sin(sp.f) * sp.amp + Math.sin(sp.f * 0.41 + 1.7) * sp.amp * 0.38;
+            var dy = Math.sin(sp.f * 0.77 + i) * sp.ampY;
+            sp.el.setAttribute("transform", "translate(" + dx.toFixed(2) + " " + dy.toFixed(2) + ")");
+            e.xk = e.x + dx; e.yk = e.cy + dy;
+            if (sp.kilat > 0) {
+              sp.kilat = Math.max(0, sp.kilat - dt * 2.2);
+              if (sp.nyala) sp.nyala.setAttribute("opacity", (sp.kilat * 0.8).toFixed(2));
+            }
+          }
+          for (i = 0; i < lipid.length; i++) {
+            lipid[i].el.setAttribute("transform", "translate(0 " + (Math.sin(t * 1.3 + lipid[i].x * 0.055) * 1.1).toFixed(2) + ")");
+          }
+          for (i = 0; i < S_.length; i++) {
+            p = S_[i]; el = gS.children[i]; e = E[p.e];
+            if (p.tunda > 0) { p.tunda -= dt * laju; el.setAttribute("opacity", "0"); continue; }
+            var sisa;
+            if (p.fase === 0) {
+              sisa = tarikKe(p, e.xk, e.yk, dt);
+              if (sisa < e.r) {
+                p.fase = 1;
+                p.jeda = 0.2 + Math.random() * 0.22;
+                simpul[p.e].kilat = 1;
+              }
+            } else if (p.fase === 1) {
+              p.x = e.xk; p.y = e.yk;
+              p.jeda -= dt * laju;
+              if (p.jeda <= 0) {
+                p.fase = 2;
+                p.produk = true;
+                p.tx = e.x + (Math.random() - 0.5) * 170;
+                p.ty = e.sisi === "lumen" ? 256 : -6;
+              }
+            } else {
+              sisa = tarikKe(p, p.tx, p.ty, dt);
+              if (sisa < 2) { S_[i] = substratBaru(E); el.setAttribute("opacity", "0"); continue; }
+            }
+            el.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+            el.setAttribute("opacity", p.fase === 1 ? (0.6 + 0.4 * Math.abs(Math.sin(t * 9))).toFixed(2) : "0.9");
+            el.firstChild.setAttribute("display", p.produk ? "none" : "");
+            el.lastChild.setAttribute("display", p.produk ? "" : "none");
+          }
+        };
+      }
+
+      function pasangAnimasi() {
+        hentikanAnim();
+        if (!S.zoomed || document.hidden) return;
+        var f = HATI_FASE[S.stage];
+        var buat = [null, animLobulus, animSinusoid, animHepatosit, animEnzim][S.lens];
+        if (buat) mulaiAnim(buat(f));
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) hentikanAnim();
+        else if (S.zoomed) pasangAnimasi();
+      });
+
+      var LENSA = [
+        {
+          id: "organ", nama: "Organ", ukur: "sentimeter",
+          judul: "Organ dan pembuluh besarnya",
+          ket: "Dua aliran masuk—vena porta dan arteri hepatika—bertemu di porta hepatis; darah keluar lewat vena hepatika menuju vena kava inferior. Empedu mengalir berlawanan arah, keluar melalui duktus biliaris.",
+          svg: svgOrgan,
+          hs: [{ ke: 1 }],
+          fakta: [
+            { k: "Berat hati terhadap berat badan", v: "±4% saat lahir, ±2% pada dewasa", src: "pub", ket: "Suchy, 2021" },
+            { k: "Pertumbuhan massa hati", v: "2× berat lahir pada 12 bulan, 3× pada 3 tahun", src: "pub", ket: "Suchy, 2021" }
+          ]
+        },
+        {
+          id: "lobulus", nama: "Lobulus", ukur: "milimeter",
+          judul: "Heksagon lobulus dan gradien zona",
+          ket: "Vena sentral di pusat, enam trias portal di sudut. Darah merembes dari sudut ke pusat, menciptakan gradien oksigen dan enzim: zona 1 periportal hingga zona 3 perisentral, tempat enzim sitokrom P450 paling pekat.",
+          svg: svgLobulus,
+          hs: [{ ke: 2, zona: 1 }, { ke: 2, zona: 3 }],
+          fakta: [
+            { k: "Luas lobulus manusia", v: "0,89 mm² (SB 0,51)", src: "pub", ket: "Lau dkk., 2021" },
+            { k: "Diameter sirkumsirkel median", v: "1,3 mm", src: "pub", ket: "Lau dkk., 2021" }
+          ]
+        },
+        {
+          id: "sinusoid", nama: "Sinusoid", ukur: "mikrometer",
+          judul: "Sinusoid, ruang Disse, dan kanalikulus",
+          ket: "Kapiler hati dilapisi endotel berfenestra tanpa membran basal utuh. Obat menyeberang fenestra ke ruang Disse, lalu masuk hepatosit. Sel Kupffer berada di dalam lumen, sel stelata di ruang Disse, dan empedu mengalir berlawanan arah lewat kanalikulus.",
+          svg: svgSinusoid,
+          hs: [{ ke: 3 }],
+          fakta: [
+            { k: "Diameter lumen sinusoid", v: "5–10 µm", src: "pub", ket: "Nilai literatur histologi" },
+            { k: "Fenestra endotel", v: "150–175 nm · 9–13 per µm² · 6–8% permukaan", src: "pub", ket: "Braet dan Wisse, 2002" }
+          ]
+        },
+        {
+          id: "hepatosit", nama: "Hepatosit", ukur: "mikrometer",
+          judul: "Sel tempat perhitungan bermula",
+          ket: "Hepatosit berkutub dua: sisi basal menghadap ruang Disse, sisi apikal membentuk kanalikulus biliaris. Retikulum endoplasma halus di sitoplasma adalah kompartemen tempat CYP dan UGT berada—inilah struktur yang diukur panel pola.",
+          svg: svgHepatosit,
+          hs: [{ ke: 4 }],
+          fakta: [
+            { k: "Diameter hepatosit", v: "25–40 µm, poligonal", src: "pub", ket: "Nilai literatur histologi" },
+            { k: "Hepatoselularitas", v: "99 × 10⁶ sel per gram hati", src: "pub", ket: "Barter dkk., 2007 — faktor penskalaan Jembatan PK" }
+          ]
+        },
+        {
+          id: "enzim", nama: "Enzim", ukur: "nanometer",
+          judul: "Lima penanda pada membran",
+          ket: "CYP3A7, CYP3A4, dan CYP1A2 tertanam di membran retikulum endoplasma dengan sisi aktif menghadap sitosol. UGT juga protein membran RE, namun sisi aktifnya berada di lumen. SULT sepenuhnya sitosolik. Setiap enzim berdifusi di bidang membran dan menangkap substratnya; kerapatan putaran pada gambar mengikuti kadar relatif fase ini, bukan hasil ukur kinetik.",
+          svg: svgEnzim,
+          hs: [],
+          fakta: [
+            { k: "Letak CYP", v: "Membran RE, sisi aktif di sitosol, kofaktor hem", src: "pub", ket: "Biokimia baku" },
+            { k: "Letak UGT dan SULT", v: "UGT di membran RE dengan sisi aktif di lumen; SULT sitosolik", src: "pub", ket: "Biokimia baku" }
+          ]
+        }
+      ];
 
       /* ---------- Koverflow fase ---------- */
       function renderBeranda() {
@@ -3564,10 +4629,10 @@
           return '<button type="button" class="cf-kartu" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
             '<span class="cf-sinar" aria-hidden="true"></span>' +
             svgHati(f, i, "cf") +
-            '<span class="cf-nama">' + esc(f.nama) + "</span>" +
+            '<span class="cf-nama"><b>' + esc(f.nama.replace(/^Hati /, "")) + "</b>" + esc(f.usia.split(" \u00b7 ")[0]) + "</span>" +
             '<span class="cf-lup" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>' +
-            "Ketuk untuk uraian</span>" +
+            "Ketuk untuk memperbesar</span>" +
             "</button>";
         }).join("");
         $("pm-svg").innerHTML = svgPmini();
@@ -3582,8 +4647,8 @@
           var d = i - S.stage, ad = Math.abs(d), el = kartu[i];
           var geser, skala, opak, z;
           if (ad === 0) { geser = 0; skala = 1; opak = 1; z = 40; }
-          else if (ad === 1) { geser = d * lebar * 0.56; skala = 0.74; opak = 0.52; z = 30; }
-          else { geser = (d < 0 ? -1 : 1) * lebar * (0.56 + (ad - 1) * 0.17); skala = 0.6; opak = 0.22; z = 20 - ad; }
+          else if (ad === 1) { geser = d * lebar * 0.68; skala = 0.72; opak = 0.55; z = 30; }
+          else { geser = (d < 0 ? -1 : 1) * lebar * (0.68 + (ad - 1) * 0.22); skala = 0.56; opak = 0.2; z = 20 - ad; }
           el.style.transform = "translateX(" + Math.round(geser) + "px) scale(" + skala + ")";
           el.style.opacity = opak;
           el.style.zIndex = z;
@@ -3662,62 +4727,180 @@
         S.stage = baru;
         posisiKartu();
         renderInfoFase(false);
-        if (S.zoomed) renderZoomDetail();
+        if (S.zoomed) renderMikro("");
       }
 
-      function renderZoomDetail() {
-        var f = HATI_FASE[S.stage];
+      /* ================================================================
+         MIKROSKOP: organ → lobulus → sinusoid → hepatosit → enzim
+         Setiap ketukan pada gambar memperbesar satu tingkat.
+         ================================================================ */
+      function renderMikro(arah) {
+        var f = HATI_FASE[S.stage], L = LENSA[S.lens];
+        var dalam = S.lens >= LENSA.length - 1;
+        var adaSelam = (L.hs || []).length > 0;
         var z = $("zoom-shell");
+
+        var rail = LENSA.map(function (l, i) {
+          return '<button type="button" class="mk-step' + (i === S.lens ? " kini" : "") + (i < S.lens ? " lewat" : "") +
+            '" data-lens="' + i + '" aria-current="' + (i === S.lens ? "step" : "false") + '">' +
+            '<span class="mk-n">' + (i + 1) + "</span>" +
+            '<span class="mk-t"><span class="mk-nm">' + esc(l.nama) + '</span><span class="mk-uk">' + esc(l.ukur) + "</span></span>" +
+            "</button>";
+        }).join('<span class="mk-garis" aria-hidden="true"></span>');
+
+        var fase = HATI_FASE.map(function (fa, i) {
+          return '<button type="button" class="mk-fase' + (i === S.stage ? " kini" : "") + '" data-stage="' + i +
+            '" aria-pressed="' + (i === S.stage ? "true" : "false") + '">' + esc(fa.nama.replace(/^Hati /, "").split(" ")[0]) + "</button>";
+        }).join("");
+
+        var fakta = L.fakta.map(function (a) {
+          return '<div class="mk-f"><div class="mk-fk">' + esc(a.k) + "</div>" +
+            '<div class="mk-fv">' + esc(a.v) + "</div>" +
+            '<div class="mk-fs">' + esc(a.ket) + " " + lencanaStatus(a.src) + "</div></div>";
+        }).join("");
+
+        var tambahan = "";
+        if (L.id === "organ") {
+          tambahan = '<div class="zstat">' +
+            '<div class="zs"><div class="k">Rasio glukuronida : sulfat</div><div class="v">' + esc(f.gs) + '</div><div class="s">' + esc(f.gsKet) + "</div></div>" +
+            '<div class="zs"><div class="k">Berat hati acuan</div><div class="v kecilkan">' + esc(f.berat) + '</div><div class="s">' + esc(f.jendela) + "</div></div>" +
+            "</div>";
+        } else if (L.id === "enzim") {
+          tambahan = '<dl class="mk-enz">' +
+            f.enzim.map(function (ez, i) {
+              var pil = i === S.enz ? ' class="terpilih"' : "";
+              return "<dt" + pil + ">" + esc(ez[0]) + "</dt><dd" + pil + ">" + esc(ez[1]) + "</dd>";
+            }).join("") + "</dl>";
+        }
+
+        var zonaKet = "";
+        if (S.zona && S.lens >= 2) {
+          zonaKet = '<div class="mk-zona"><b>Jalur ' + (S.zona === 1 ? "zona 1 &middot; periportal" : "zona 3 &middot; perisentral") + "</b>" +
+            (S.zona === 3
+              ? "Enzim sitokrom P450 paling pekat di zona perisentral; kerapatan retikulum endoplasma halus pada gambar mengikuti gradien itu secara skematis."
+              : "Zona periportal menerima darah paling kaya oksigen; kepekatan sitokrom P450 di sini lebih rendah daripada zona perisentral.") +
+            '<button type="button" class="mk-zona-x" id="btn-zona-x">Lepas jalur</button></div>';
+        }
+
         z.innerHTML =
+          '<div class="mk-kop">' +
+          '<div><div class="eyebrow">' + esc(f.usia) + '</div><h3>' + esc(f.nama) + "</h3></div>" +
+          '<div class="mk-kop-k">' +
+          '<div class="mk-fase-grup" role="group" aria-label="Pilih fase hati">' + fase + "</div>" +
+          '<button type="button" class="aksi2" id="btn-zoom-close">Tutup</button>' +
+          "</div></div>" +
+
+          '<nav class="mk-rail" aria-label="Tingkat pembesaran">' + rail + "</nav>" +
+
           '<div class="zoom-grid">' +
-          '<div class="zoom-viewport" id="zoom-out-area" role="button" tabindex="0" aria-label="Perkecil dan kembali ke pemilih fase">' +
-          '<div class="zoom-enter-scale">' + svgHati(f, S.stage, "zoom") + '</div>' +
-          '<div class="zoom-pins">' +
-          '<div class="zpin p1"><b>' + esc(f.pins[0].t) + '</b>' + esc(f.pins[0].v) + '</div>' +
-          '<div class="zpin p2"><b>' + esc(f.pins[1].t) + '</b>' + esc(f.pins[1].v) + '</div>' +
-          '<div class="zpin p3"><b>' + esc(f.pins[2].t) + '</b>' + esc(f.pins[2].v) + '</div>' +
-          '</div>' +
-          '<span class="zoom-out-hint">Ketuk organ atau Esc untuk kembali</span>' +
-          '</div>' +
-          '<div class="zoom-detail">' +
-          '<div class="zhead">' +
-          '<div><div class="eyebrow">' + esc(f.usia) + '</div><h3>' + esc(f.nama) + '</h3></div>' +
-          '<button type="button" class="aksi2" id="btn-zoom-close">Kembali</button>' +
-          '</div>' +
-          '<p class="ket-l">' + esc(f.catatan) + '</p>' +
-          '<div class="zstat">' +
-          '<div class="zs"><div class="k">Rasio glukuronida : sulfat</div><div class="v">' + esc(f.gs) + '</div><div class="s">' + esc(f.gsKet) + '</div></div>' +
-          '<div class="zs"><div class="k">Berat hati acuan</div><div class="v kecilkan">' + esc(f.berat) + '</div><div class="s">' + esc(f.jendela) + '</div></div>' +
-          '</div>' +
-          '<div class="zoom-enz">' +
-          f.enzim.map(function (ez) {
-            return '<div class="zenz-row"><span class="ez">' + esc(ez[0]) + '</span>' +
-              '<span class="zenz-bar" aria-hidden="true"><i style="width:' + ez[2] + '%"></i></span>' +
-              '<span class="ket">' + esc(ez[1]) + '</span></div>';
-          }).join("") +
-          '</div>' +
+          '<div class="mikro-vp' + (dalam ? " habis" : "") + '" id="mikro-vp" role="button" tabindex="0" aria-label="' +
+          (dalam ? "Tingkat pembesaran terdalam" : "Perbesar ke tingkat " + esc(LENSA[S.lens + 1].nama)) + '">' +
+          '<div class="mk-gbr' + (arah ? " " + arah : "") + '">' + L.svg(f, "z") + "</div>" +
+          '<span class="mk-hint">' + (dalam
+            ? "Ketuk sebuah enzim untuk melihat reaksinya &middot; Esc untuk kembali"
+            : (adaSelam ? "Ketuk cincin pada struktur untuk menyelam" : "Ketuk gambar untuk memperbesar")) + "</span>" +
+          "</div>" +
+
+          '<div class="zoom-detail"><div class="zd-isi">' +
+          '<div class="eyebrow" role="status">Tingkat ' + (S.lens + 1) + " dari " + LENSA.length + " &middot; skala " + esc(L.ukur) + " &middot; " + esc(L.nama) + "</div>" +
+          "<h4>" + esc(L.judul) + "</h4>" +
+          '<p class="ket-l">' + esc(L.ket) + "</p>" +
+          '<div class="mk-fase-ket"><span class="mk-fase-cap">Pada ' + esc(f.nama.toLowerCase()) + "</span>" + esc(f.mikro[L.id]) + "</div>" +
+          zonaKet +
+          '<div class="mk-fakta">' + fakta + "</div>" +
+          tambahan +
+          "</div>" +
+          '<div class="mk-nav">' +
+          '<button type="button" class="aksi2" id="btn-mk-out"' + (S.lens === 0 ? " disabled" : "") + '>&larr; Perkecil</button>' +
+          '<button type="button" class="aksi" id="btn-mk-in"' + (dalam ? " disabled" : "") + ">Perbesar &rarr;</button>" +
+          "</div>" +
           '<div class="zaksi">' +
-          (f.preset === null ? "" : '<button type="button" class="aksi" data-load-preset="' + f.preset + '">Muat contoh di verifikasi</button>') +
+          (f.preset === null ? "" : '<button type="button" class="aksi2" data-load-preset="' + f.preset + '">Muat contoh di verifikasi</button>') +
           '<button type="button" class="aksi2" data-goto="pk">Jembatan PK</button>' +
-          '</div>' +
-          '</div></div>';
+          "</div>" +
+          "</div></div>";
+
+        pasangAnimasi();
+      }
+
+      function mikroKe(n) {
+        var baru = Math.max(0, Math.min(LENSA.length - 1, n));
+        if (baru === S.lens) return;
+        var arah = baru > S.lens ? "masuk" : "naik";
+        S.lens = baru;
+        renderMikro(arah);
+        var vp = document.getElementById("mikro-vp");
+        if (vp) vp.focus();
+      }
+
+      /* Menyelam dari satu struktur: gambar membesar ke arah titik yang
+         diketuk, lalu lensa berikutnya terbuka dari dalam. */
+      function menyelam(el) {
+        var h = (LENSA[S.lens].hs || [])[+el.dataset.hs] || {};
+        var tujuan = h.ke === undefined ? S.lens + 1 : h.ke;
+        if (h.zona !== undefined) S.zona = h.zona;
+        var c = el.querySelector("circle"), g = document.querySelector(".mk-gbr");
+        if (g && c && !kurangGerak) {
+          g.style.transformOrigin =
+            (+c.getAttribute("cx") / 360 * 100).toFixed(1) + "% " +
+            (+c.getAttribute("cy") / 268 * 100).toFixed(1) + "%";
+          g.classList.remove("masuk", "naik");
+          g.classList.add("menyelam");
+          hentikanAnim();
+          setTimeout(function () {
+            if (!S.zoomed) return;
+            if (tujuan === S.lens) renderMikro("masuk"); else mikroKe(tujuan);
+          }, 300);
+        } else if (tujuan === S.lens) {
+          renderMikro("");
+        } else {
+          mikroKe(tujuan);
+        }
       }
 
       function openZoom(idx) {
         if (typeof idx === "number") S.stage = idx;
         posisiKartu();
         S.zoomed = true;
-        renderZoomDetail();
+        S.lens = 0;
+        S.zona = null;
+        renderMikro("masuk");
         document.querySelector(".beranda-v").classList.add("hidden");
         $("zoom-shell").classList.add("active");
       }
 
       function closeZoom() {
+        hentikanAnim();
         S.zoomed = false;
+        S.lens = 0;
+        S.zona = null;
         $("zoom-shell").classList.remove("active");
         document.querySelector(".beranda-v").classList.remove("hidden");
       }
 
+      $("zoom-shell").addEventListener("click", function (e) {
+        var st = e.target.closest("[data-lens]");
+        if (st) { mikroKe(+st.dataset.lens); return; }
+        if (e.target.closest("#btn-zona-x")) { S.zona = null; renderMikro(""); return; }
+        var ez = e.target.closest("[data-enz]");
+        if (ez) { S.enz = +ez.dataset.enz; renderMikro(""); return; }
+        var hs = e.target.closest("[data-hs]");
+        if (hs) { menyelam(hs); return; }
+        if (e.target.closest("#btn-mk-in")) { mikroKe(S.lens + 1); return; }
+        if (e.target.closest("#btn-mk-out")) { mikroKe(S.lens - 1); return; }
+        if (e.target.closest(".mikro-vp")) { mikroKe(S.lens + 1); return; }
+      });
+
+      $("zoom-shell").addEventListener("keydown", function (e) {
+        var pilih = e.key === "Enter" || e.key === " ";
+        var hs = e.target.closest("[data-hs]");
+        if (hs && pilih) { menyelam(hs); e.preventDefault(); return; }
+        var ez = e.target.closest("[data-enz]");
+        if (ez && pilih) { S.enz = +ez.dataset.enz; renderMikro(""); e.preventDefault(); return; }
+        if (!e.target.closest(".mikro-vp")) return;
+        if (pilih || e.key === "ArrowRight" || e.key === "+") { mikroKe(S.lens + 1); e.preventDefault(); }
+        else if (e.key === "ArrowLeft" || e.key === "-") { mikroKe(S.lens - 1); e.preventDefault(); }
+      });
       /* Geser, tarik, gulir, dan papan tombol pada koverflow */
       var dragStartX = null, dragDelta = 0, wasDragged = false;
       var cfEl = $("cf");
@@ -3741,7 +4924,7 @@
       function geserDasar(i) {
         var d = i - S.stage, ad = Math.abs(d);
         var lebar = window.innerWidth < 980 ? 330 : 436;
-        return ad === 0 ? 0 : (ad === 1 ? d * lebar * 0.56 : (d < 0 ? -1 : 1) * lebar * (0.56 + (ad - 1) * 0.17));
+        return ad === 0 ? 0 : (ad === 1 ? d * lebar * 0.68 : (d < 0 ? -1 : 1) * lebar * (0.68 + (ad - 1) * 0.22));
       }
       function finishDrag() {
         if (dragStartX === null) return;
@@ -3792,7 +4975,7 @@
           openZoom(+zm.dataset.zoom);
           return;
         }
-        if (e.target.closest("#btn-zoom-close") || e.target.closest("#zoom-out-area")) {
+        if (e.target.closest("#btn-zoom-close")) {
           closeZoom();
           return;
         }
