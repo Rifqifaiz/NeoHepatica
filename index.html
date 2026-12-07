@@ -1966,11 +1966,183 @@
       #cetak-wadah .kertas-putusan { padding: 12px 16px; margin: 12px 0; }
       #cetak-wadah .kertas-kaki { margin-top: 14px; padding-top: 10px; }
       #cetak-wadah .kertas-p { margin: 4px 0 0; }
-      .drawer, .drawer-scrim, .topbar, .skenario-bar { display: none !important; }
+      .drawer, .drawer-scrim, .topbar, .skenario-bar, #intro-opening { display: none !important; }
+    }
+
+    /* ================================================================
+       OPENING SEQUENCE (ORGAN-ON-CHIP -> RIAK -> LOGO NEOHepatica)
+       ================================================================ */
+    #intro-opening {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #19091E;
+      overflow: hidden;
+      user-select: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease-smooth);
+    }
+    #intro-opening.aktif { opacity: 1; pointer-events: auto; }
+    #intro-opening.keluar { opacity: 0; pointer-events: none; }
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .intro-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      transform: scale(0.90) translateY(20px);
+      transition: opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+      pointer-events: none;
+    }
+    #intro-opening.tampil .intro-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 159, 0.28);
+      background: rgba(60, 30, 66, 0.48);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(246, 200, 159, 0.14);
+    }
+    .intro-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--peach);
+      box-shadow: 0 0 10px rgba(246, 200, 159, 0.85);
+    }
+    .intro-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--peach);
+      animation: introPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes introPing {
+      0% { transform: scale(1); opacity: 0.85; }
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    .intro-logo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 148px;
+      height: 110px;
+      margin-bottom: 10px;
+      background: radial-gradient(closest-side, rgba(246, 200, 159, 0.16), rgba(179, 92, 110, 0.08) 55%, transparent 78%);
+    }
+    .intro-logo-wrap img {
+      height: 82px;
+      width: auto;
+      filter: drop-shadow(0 8px 28px rgba(246, 200, 159, 0.35)) drop-shadow(0 0 18px rgba(179, 92, 110, 0.32));
+    }
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0 0 6px;
+      background: var(--grad-terang);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .intro-motto {
+      margin: 0 0 22px;
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(251, 239, 228, 0.84);
+    }
+    .intro-btn {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ungu);
+      background: var(--grad-terang);
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 24px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 32px rgba(179, 92, 110, 0.36);
+      transition: transform 0.2s var(--ease-smooth), filter 0.2s ease;
+    }
+    .intro-btn:hover { transform: translateY(-1px) scale(1.02); filter: brightness(1.06); }
+    .intro-prog {
+      width: 148px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(246, 200, 159, 0.16);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+    .intro-prog i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--grad-terang);
+      transition: width 2.15s linear;
+    }
+    #intro-opening.tampil .intro-prog i { width: 100%; }
+    .intro-foot {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: rgba(251, 239, 228, 0.56);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #intro-opening, .intro-card, .intro-prog i { transition-duration: 0.01ms !important; }
+      .intro-dot { animation: none !important; }
     }
   </style>
 </head>
 <body>
+
+  <!-- OVERLAY OPENING: ORGAN-ON-CHIP -> NEOHepatica -->
+  <div id="intro-opening" hidden aria-label="Animasi pembuka organ-on-chip NeoHepatica" role="dialog" aria-modal="true">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-card">
+      <div class="intro-badge"><span class="intro-dot" aria-hidden="true"></span><span>ORGAN-ON-CHIP TERKALIBRASI &middot; 0&ndash;28 HARI</span></div>
+      <div class="intro-logo-wrap">
+        <img id="intro-logo-img" alt="Logo NeoHepatica">
+      </div>
+      <h1 class="intro-title">NeoHepatica</h1>
+      <p class="intro-motto">&ldquo;Ukur kematangannya, bukan sekadar klaim.&rdquo;</p>
+      <button type="button" class="intro-btn" id="intro-skip">Masuk ke Beranda <span>&rarr;</span></button>
+      <div class="intro-prog" aria-hidden="true"><i></i></div>
+      <div class="intro-foot">Memuat ruang kerja verifikasi bets &middot; Healthon Pharmanova ITB</div>
+    </div>
+  </div>
 
   <!-- ================================================================
        HALAMAN PEMBUKA (OPENING SCREEN)
@@ -2732,12 +2904,318 @@
       var gateEl = $("gate-login");
       var appEl = $("app-shell");
       var errEl = $("gate-err");
+      var introEl = $("intro-opening");
+      var introCanvas = $("intro-canvas");
+      var introRaf = null;
+      var introTimers = [];
+      var introClosing = false;
+
+      if (introEl && $("intro-logo-img")) {
+        var bImg = document.querySelector(".brand img");
+        if (bImg) $("intro-logo-img").src = bImg.src;
+      }
+
+      function bersihIntroTimer() {
+        if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
+        while (introTimers.length) clearTimeout(introTimers.pop());
+      }
+
+      function tutupIntro() {
+        if (!introEl || introEl.hidden || introClosing) return;
+        introClosing = true;
+        bersihIntroTimer();
+        appEl.classList.remove("gate-hidden");
+        introEl.classList.add("keluar");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        introTimers.push(setTimeout(function () {
+          introEl.hidden = true;
+          introEl.classList.remove("aktif", "tampil", "keluar");
+          introClosing = false;
+        }, 560));
+      }
+
+      function jalankanOpening() {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!introEl || !introCanvas || reduced) {
+          appEl.classList.remove("gate-hidden");
+          window.scrollTo({ top: 0, behavior: "instant" });
+          return;
+        }
+        bersihIntroTimer();
+        introClosing = false;
+        introEl.classList.remove("tampil", "keluar", "aktif");
+        introEl.hidden = false;
+        void introEl.offsetWidth;
+        introEl.classList.add("aktif");
+
+        var ctx = introCanvas.getContext("2d", { alpha: false });
+        if (!ctx) { tutupIntro(); return; }
+
+        var W = 0, H = 0, dpr = 1;
+        function ukur() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          introCanvas.width = Math.round(W * dpr);
+          introCanvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        ukur();
+
+        var easeIn3 = function (x) { return x * x * x; };
+        var easeOut3 = function (x) { return 1 - Math.pow(1 - x, 3); };
+        var T_IMP = 1000, T_REVEAL = 1420, T_END = 4200;
+        var RIPPLE_N = 5, RIPPLE_STEP = 260, RIPPLE_DUR = 2600;
+
+        var parts = [];
+        for (var i = 0; i < 28; i++) {
+          var a = -Math.PI + Math.random() * Math.PI * 2;
+          var sp = 110 + Math.random() * 240;
+          parts.push({
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 40,
+            r: 1.4 + Math.random() * 2.4,
+            life: 0.75 + Math.random() * 0.55,
+            rose: Math.random() < 0.42
+          });
+        }
+
+        function titikS(x0, y0, x1, y1, u) {
+          var mx = (x0 + x1) * 0.5;
+          var m = 1 - u;
+          return {
+            x: m*m*m*x0 + 3*m*m*u*mx + 3*m*u*u*mx + u*u*u*x1,
+            y: m*m*m*y0 + 3*m*m*u*y0 + 3*m*u*u*y1 + u*u*u*y1
+          };
+        }
+
+        function kotakBulat(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function gambarChip(cx, cy, sc, alp, perfU, glowA) {
+          if (alp <= 0.01) return;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(sc, sc);
+          ctx.globalAlpha = alp;
+
+          var cw = 248, ch = 118, r = 20;
+          /* Badan keping mikrofluidik kaca/PDMS */
+          kotakBulat(-cw / 2, -ch / 2, cw, ch, r);
+          ctx.fillStyle = "rgba(42, 16, 48, 0.62)";
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = "rgba(246, 200, 159, 0.46)";
+          ctx.stroke();
+
+          /* Label tipis chip di bawah keping saat fase perfusi */
+          ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(246, 200, 159, 0.72)";
+          ctx.fillText("LIVER-ON-CHIP PERFUSION", 0, ch / 2 + 24);
+
+          /* Tanda sudut kalibrasi keping */
+          ctx.strokeStyle = "rgba(179, 92, 110, 0.45)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-cw / 2 + 12, -ch / 2 + 10); ctx.lineTo(-cw / 2 + 24, -ch / 2 + 10);
+          ctx.moveTo(cw / 2 - 24, ch / 2 - 10); ctx.lineTo(cw / 2 - 12, ch / 2 - 10);
+          ctx.stroke();
+
+          /* Saluran mikrofluidik kiri (Set A) & kanan (Set B) ke ruang kultur organoid */
+          var jalur = [
+            { x0: -102, y0: -24, x1: 0, y1: 0, col: "246, 200, 159" },
+            { x0: -102, y0: 24, x1: 0, y1: 0, col: "246, 200, 159" },
+            { x0: 102, y0: 0, x1: 0, y1: 0, col: "179, 92, 110" }
+          ];
+          jalur.forEach(function (j) {
+            ctx.beginPath();
+            ctx.moveTo(j.x0, j.y0);
+            ctx.bezierCurveTo((j.x0 + j.x1) * 0.5, j.y0, (j.x0 + j.x1) * 0.5, j.y1, j.x1, j.y1);
+            ctx.strokeStyle = "rgba(" + j.col + ", 0.25)";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            /* Port inlet/outlet */
+            ctx.beginPath();
+            ctx.arc(j.x0, j.y0, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#19091E";
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = "rgba(" + j.col + ", 0.85)";
+            ctx.stroke();
+          });
+
+          /* Aliran perfusat bergerak menyusuri saluran menuju pusat */
+          if (perfU > 0 && perfU < 1.05) {
+            var uu = Math.min(1, perfU);
+            jalur.forEach(function (j) {
+              var segs = 12;
+              var uStart = Math.max(0, uu - 0.34);
+              for (var s = 0; s < segs; s++) {
+                var ua = uStart + (uu - uStart) * (s / segs);
+                var ub = uStart + (uu - uStart) * ((s + 1) / segs);
+                var pa = titikS(j.x0, j.y0, j.x1, j.y1, ua);
+                var pb = titikS(j.x0, j.y0, j.x1, j.y1, ub);
+                ctx.beginPath();
+                ctx.moveTo(pa.x, pa.y);
+                ctx.lineTo(pb.x, pb.y);
+                ctx.strokeStyle = "rgba(" + j.col + ", " + ((s + 1) / segs * 0.92) + ")";
+                ctx.lineWidth = 2 + (s / segs) * 2.4;
+                ctx.lineCap = "round";
+                ctx.stroke();
+              }
+              var head = titikS(j.x0, j.y0, j.x1, j.y1, uu);
+              var hg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 12);
+              hg.addColorStop(0, "rgba(" + j.col + ", 0.8)");
+              hg.addColorStop(1, "rgba(" + j.col + ", 0)");
+              ctx.fillStyle = hg;
+              ctx.fillRect(head.x - 12, head.y - 12, 24, 24);
+            });
+          }
+
+          /* Ruang kultur hepatosit pusat chip */
+          ctx.beginPath();
+          ctx.arc(0, 0, 27, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(25, 9, 30, 0.88)";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "rgba(246, 200, 159, " + (0.45 + 0.5 * glowA) + ")";
+          ctx.stroke();
+
+          /* Siluet mini organoid hati bercahaya di tengah chamber */
+          ctx.beginPath();
+          ctx.moveTo(-14, 4);
+          ctx.bezierCurveTo(-15, -6, -6, -13, 2, -10);
+          ctx.bezierCurveTo(9, -8, 16, -9, 15, -2);
+          ctx.bezierCurveTo(14, 3, 5, 5, 1, 7);
+          ctx.bezierCurveTo(-4, 11, -12, 11, -14, 4);
+          ctx.fillStyle = "rgba(246, 200, 159, " + (0.28 + 0.65 * glowA) + ")";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function gambarRiak(cx, cy, rad, a, rgb) {
+          if (a <= 0.01 || rad <= 0) return;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(" + rgb + ", " + (a * 0.16) + ")";
+          ctx.lineWidth = 10;
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + rgb + ", " + a + ")";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        var t0 = 0, revealed = false;
+        function frame(now) {
+          if (!t0) t0 = now;
+          var t = now - t0;
+          if (W !== window.innerWidth || H !== window.innerHeight) ukur();
+          var cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.56;
+
+          ctx.fillStyle = "#19091E";
+          ctx.fillRect(0, 0, W, H);
+
+          /* Pendar latar halus */
+          var bgG = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.45);
+          bgG.addColorStop(0, "rgba(179, 92, 110, 0.18)");
+          bgG.addColorStop(1, "rgba(25, 9, 30, 0)");
+          ctx.fillStyle = bgG;
+          ctx.fillRect(0, 0, W, H);
+
+          if (t < T_IMP) {
+            var chipA = Math.min(1, t / 240);
+            var perfU = easeIn3(Math.max(0, (t - 120) / (T_IMP - 120)));
+            var glow = Math.max(0, (perfU - 0.55) / 0.45);
+            gambarChip(cx, cy, 0.94 + 0.08 * perfU, chipA, perfU, glow);
+          } else {
+            var dt = t - T_IMP;
+            /* Keping organ-on-chip mengerut dan meluruh halus ke inti logo */
+            if (dt < 540) {
+              var kOut = 1 - dt / 540;
+              gambarChip(cx, cy, 1.02 - 0.24 * (1 - kOut), kOut, 0, kOut);
+            }
+
+            /* Kilatan pertemuan aliran di ruang kultur */
+            var fl = Math.max(0, 1 - dt / 880);
+            if (fl > 0) {
+              var fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 165);
+              fg.addColorStop(0, "rgba(246, 200, 159, " + (0.42 * fl) + ")");
+              fg.addColorStop(0.55, "rgba(179, 92, 110, " + (0.20 * fl) + ")");
+              fg.addColorStop(1, "rgba(60, 30, 66, 0)");
+              ctx.fillStyle = fg;
+              ctx.fillRect(cx - 165, cy - 165, 330, 330);
+            }
+
+            /* Gelombang riak konsentris bergaya RIAK */
+            for (var n = 0; n < RIPPLE_N; n++) {
+              var rt = dt - n * RIPPLE_STEP;
+              if (rt <= 0 || rt >= RIPPLE_DUR) continue;
+              var pr = rt / RIPPLE_DUR;
+              var rad = 14 + easeOut3(pr) * maxR;
+              var alp = Math.pow(1 - pr, 1.65) * 0.78;
+              gambarRiak(cx, cy, rad, alp, n % 2 === 0 ? "246, 200, 159" : "179, 92, 110");
+            }
+
+            /* Partikel bio-fluoresen lembut */
+            var sec = dt / 1000;
+            for (var pi = 0; pi < parts.length; pi++) {
+              var pt = parts[pi];
+              var pa = 1 - sec / pt.life;
+              if (pa <= 0) continue;
+              var px = cx + pt.vx * sec;
+              var py = cy + pt.vy * sec + 180 * sec * sec;
+              ctx.fillStyle = pt.rose ? "rgba(179, 92, 110, " + pa + ")" : "rgba(246, 200, 159, " + pa + ")";
+              ctx.beginPath();
+              ctx.arc(px, py, pt.r * (0.55 + 0.45 * pa), 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            if (!revealed && t >= T_REVEAL) {
+              revealed = true;
+              introEl.classList.add("tampil");
+            }
+          }
+
+          if (t < T_END && !introClosing) {
+            introRaf = requestAnimationFrame(frame);
+          } else {
+            introRaf = null;
+          }
+        }
+
+        introRaf = requestAnimationFrame(frame);
+        /* Otomatis lanjut halus ke 00 Beranda setelah logo tampil mantap */
+        introTimers.push(setTimeout(tutupIntro, 3650));
+      }
+
+      if ($("intro-skip")) $("intro-skip").addEventListener("click", tutupIntro);
+      document.addEventListener("keydown", function (e) {
+        if (introEl && !introEl.hidden && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          tutupIntro();
+        }
+      });
 
       function masukApp(username, instant) {
         S.unlocked = true;
         $("pill-user").textContent = username || "demo";
         errEl.classList.remove("show");
         if (instant) {
+          bersihIntroTimer();
+          if (introEl) introEl.hidden = true;
           gateEl.classList.add("gate-hidden");
           gateEl.classList.remove("leaving");
           appEl.classList.remove("gate-hidden");
@@ -2748,13 +3226,17 @@
         setTimeout(function () {
           gateEl.classList.add("gate-hidden");
           gateEl.classList.remove("leaving");
-          appEl.classList.remove("gate-hidden");
-          window.scrollTo({ top: 0, behavior: "instant" });
+          jalankanOpening();
         }, 260);
       }
 
       function keluarKePembuka() {
         S.unlocked = false;
+        bersihIntroTimer();
+        if (introEl) {
+          introEl.hidden = true;
+          introEl.classList.remove("aktif", "tampil", "keluar");
+        }
         appEl.classList.add("gate-hidden");
         gateEl.classList.remove("gate-hidden");
         window.scrollTo({ top: 0, behavior: "instant" });
