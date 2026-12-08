@@ -3337,19 +3337,139 @@
         var easeIn3 = function (x) { return x * x * x; };
         var easeOut3 = function (x) { return 1 - Math.pow(1 - x, 3); };
         var T_IMP = 1000, T_REVEAL = 1420, T_END = 4200;
-        var RIPPLE_N = 5, RIPPLE_STEP = 260, RIPPLE_DUR = 2600;
 
-        var parts = [];
-        for (var i = 0; i < 28; i++) {
-          var a = -Math.PI + Math.random() * Math.PI * 2;
-          var sp = 110 + Math.random() * 240;
-          parts.push({
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - 40,
-            r: 1.4 + Math.random() * 2.4,
-            life: 0.75 + Math.random() * 0.55,
-            rose: Math.random() < 0.42
+        /* Peta jalur sirkuit mikrofluidik (garis 90°/45° berujung simpul bulat) simetris di 4 kuadran */
+        var JEJAK_BASE = [
+          { pts: [[0.30, 0.06], [0.48, 0.06], [0.56, 0.14], [0.90, 0.14]], r: 5.4, delay: 0, dur: 640, rose: false, ring: true },
+          { pts: [[0.31, 0.20], [0.43, 0.20], [0.50, 0.28], [0.78, 0.28]], r: 4.3, delay: 70, dur: 620, rose: true, ring: false },
+          { pts: [[0.28, 0.34], [0.39, 0.34], [0.50, 0.48], [0.85, 0.48]], r: 4.8, delay: 130, dur: 680, rose: false, ring: true },
+          { pts: [[0.22, 0.48], [0.29, 0.56], [0.38, 0.68], [0.70, 0.68]], r: 4.5, delay: 190, dur: 700, rose: true, ring: true },
+          { pts: [[0.11, 0.52], [0.11, 0.68], [0.20, 0.78], [0.36, 0.87]], r: 4.0, delay: 230, dur: 660, rose: false, ring: false }
+        ];
+        var JEJAK = [];
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q, qi) {
+          JEJAK_BASE.forEach(function (jb, ji) {
+            JEJAK.push({
+              sx: q[0], sy: q[1],
+              pts: jb.pts,
+              r: jb.r,
+              delay: jb.delay + (qi % 2) * 35,
+              dur: jb.dur,
+              rose: jb.rose,
+              ring: jb.ring,
+              phase: (qi * 0.23 + ji * 0.17) % 1
+            });
           });
+        });
+
+        function gambarJejak(cx, cy, rx, ry, j, prog, pulseU, baseAlp, tr) {
+          var absPts = [];
+          var segLens = [];
+          var totalLen = 0;
+          for (var i = 0; i < j.pts.length; i++) {
+            var px = cx + j.sx * j.pts[i][0] * rx;
+            var py = cy + j.sy * j.pts[i][1] * ry;
+            absPts.push({ x: px, y: py });
+            if (i > 0) {
+              var dl = Math.hypot(px - absPts[i - 1].x, py - absPts[i - 1].y);
+              segLens.push(dl);
+              totalLen += dl;
+            }
+          }
+          if (totalLen <= 0 || prog <= 0) return;
+
+          var rgb = j.rose
+            ? (tr ? "140, 47, 70" : "179, 92, 110")
+            : (tr ? "198, 124, 68" : "246, 200, 159");
+          var bgFill = tr ? "#FBF4ED" : "#19091E";
+
+          function titikPada(u) {
+            var target = Math.max(0, Math.min(1, u)) * totalLen;
+            var acc = 0;
+            for (var k = 0; k < segLens.length; k++) {
+              if (acc + segLens[k] >= target || k === segLens.length - 1) {
+                var loc = segLens[k] > 0 ? (target - acc) / segLens[k] : 1;
+                return {
+                  x: absPts[k].x + (absPts[k + 1].x - absPts[k].x) * loc,
+                  y: absPts[k].y + (absPts[k + 1].y - absPts[k].y) * loc,
+                  seg: k
+                };
+              }
+              acc += segLens[k];
+            }
+            return { x: absPts[absPts.length - 1].x, y: absPts[absPts.length - 1].y, seg: segLens.length - 1 };
+          }
+
+          /* Gambar garis sirkuit bertahap sampai prog */
+          var head = titikPada(prog);
+          ctx.beginPath();
+          ctx.moveTo(absPts[0].x, absPts[0].y);
+          for (var s = 0; s < head.seg; s++) {
+            ctx.lineTo(absPts[s + 1].x, absPts[s + 1].y);
+          }
+          ctx.lineTo(head.x, head.y);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          /* Pendar tipis di belakang garis */
+          ctx.strokeStyle = "rgba(" + rgb + ", " + (baseAlp * 0.22) + ")";
+          ctx.lineWidth = 5.5;
+          ctx.stroke();
+
+          /* Garis utama tajam */
+          ctx.strokeStyle = "rgba(" + rgb + ", " + (baseAlp * (tr ? 0.68 : 0.72)) + ")";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          /* Titik kecil di sudut belokan yang sudah terlewati */
+          for (var b = 1; b <= head.seg; b++) {
+            ctx.beginPath();
+            ctx.arc(absPts[b].x, absPts[b].y, 2.0, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + rgb + ", " + (baseAlp * 0.75) + ")";
+            ctx.fill();
+          }
+
+          /* Ujung bulat / simpul terminal saat garis berjalan atau mencapai akhir */
+          var endNode = prog >= 0.98 ? absPts[absPts.length - 1] : head;
+          var nodeScale = prog >= 0.98 ? 1 : 0.68;
+          var nr = j.r * nodeScale;
+
+          /* Cincin pendar ujung bulat */
+          if (prog >= 0.98 && j.ring) {
+            var haloR = nr + 4.5 + Math.sin(pulseU * Math.PI * 2) * 1.4;
+            ctx.beginPath();
+            ctx.arc(endNode.x, endNode.y, haloR, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(" + rgb + ", " + (baseAlp * 0.30) + ")";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          /* Lingkaran terminal utama (isi latar + garis tepi tegas + inti bulat) */
+          ctx.beginPath();
+          ctx.arc(endNode.x, endNode.y, nr, 0, Math.PI * 2);
+          ctx.fillStyle = j.ring ? bgFill : "rgba(" + rgb + ", " + (baseAlp * 0.92) + ")";
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "rgba(" + rgb + ", " + (baseAlp * 0.95) + ")";
+          ctx.stroke();
+
+          if (j.ring) {
+            ctx.beginPath();
+            ctx.arc(endNode.x, endNode.y, nr * 0.44, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + rgb + ", " + (baseAlp * 0.96) + ")";
+            ctx.fill();
+          }
+
+          /* Pulsa cahaya kecil yang meluncur sepanjang garis setelah jalur penuh */
+          if (prog >= 0.99 && pulseU > 0) {
+            var pu = (pulseU + j.phase) % 1;
+            var pt = titikPada(pu);
+            var pg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 9);
+            pg.addColorStop(0, "rgba(" + rgb + ", " + (baseAlp * 0.92) + ")");
+            pg.addColorStop(1, "rgba(" + rgb + ", 0)");
+            ctx.fillStyle = pg;
+            ctx.fillRect(pt.x - 9, pt.y - 9, 18, 18);
+          }
         }
 
         function titikS(x0, y0, x1, y1, u) {
@@ -3481,24 +3601,13 @@
           ctx.restore();
         }
 
-        function gambarRiak(cx, cy, rad, a, rgb) {
-          if (a <= 0.01 || rad <= 0) return;
-          ctx.beginPath();
-          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(" + rgb + ", " + (a * 0.16) + ")";
-          ctx.lineWidth = 10;
-          ctx.stroke();
-          ctx.strokeStyle = "rgba(" + rgb + ", " + a + ")";
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-        }
-
         var t0 = 0, revealed = false;
         function frame(now) {
           if (!t0) t0 = now;
           var t = now - t0;
           if (W !== window.innerWidth || H !== window.innerHeight) ukur();
-          var cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.56;
+          var cx = W / 2, cy = H / 2;
+          var rx = Math.min(W * 0.48, 660), ry = Math.min(H * 0.48, 390);
           var tr = isLight();
 
           ctx.fillStyle = tr ? "#FBF4ED" : "#19091E";
@@ -3511,10 +3620,23 @@
           ctx.fillStyle = bgG;
           ctx.fillRect(0, 0, W, H);
 
+          /* Kisi titik mikro-chip tipis di latar belakang */
+          ctx.fillStyle = tr ? "rgba(60, 30, 66, 0.055)" : "rgba(246, 200, 159, 0.055)";
+          var step = 44;
+          for (var gx = (cx % step); gx < W; gx += step) {
+            for (var gy = (cy % step); gy < H; gy += step) {
+              ctx.fillRect(gx - 0.8, gy - 0.8, 1.6, 1.6);
+            }
+          }
+
           if (t < T_IMP) {
             var chipA = Math.min(1, t / 240);
             var perfU = easeIn3(Math.max(0, (t - 120) / (T_IMP - 120)));
             var glow = Math.max(0, (perfU - 0.55) / 0.45);
+            /* Siluet sangat tipis jalur sirkuit yang siap menyala */
+            for (var bi = 0; bi < JEJAK.length; bi++) {
+              gambarJejak(cx, cy, rx, ry, JEJAK[bi], 1, 0, 0.10 * chipA, tr);
+            }
             gambarChip(cx, cy, 0.94 + 0.08 * perfU, chipA, perfU, glow);
           } else {
             var dt = t - T_IMP;
@@ -3528,37 +3650,25 @@
             var fl = Math.max(0, 1 - dt / 880);
             if (fl > 0) {
               var fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 165);
-              fg.addColorStop(0, "rgba(" + (tr ? "246, 200, 159" : "246, 200, 159") + ", " + ((tr ? 0.55 : 0.42) * fl) + ")");
+              fg.addColorStop(0, "rgba(246, 200, 159, " + ((tr ? 0.55 : 0.42) * fl) + ")");
               fg.addColorStop(0.55, "rgba(179, 92, 110, " + (0.20 * fl) + ")");
               fg.addColorStop(1, "rgba(60, 30, 66, 0)");
               ctx.fillStyle = fg;
               ctx.fillRect(cx - 165, cy - 165, 330, 330);
             }
 
-            /* Gelombang riak konsentris bergaya RIAK */
-            for (var n = 0; n < RIPPLE_N; n++) {
-              var rt = dt - n * RIPPLE_STEP;
-              if (rt <= 0 || rt >= RIPPLE_DUR) continue;
-              var pr = rt / RIPPLE_DUR;
-              var rad = 14 + easeOut3(pr) * maxR;
-              var alp = Math.pow(1 - pr, 1.65) * (tr ? 0.62 : 0.78);
-              gambarRiak(cx, cy, rad, alp, n % 2 === 0 ? (tr ? "198, 124, 68" : "246, 200, 159") : (tr ? "140, 47, 70" : "179, 92, 110"));
-            }
-
-            /* Partikel bio-fluoresen lembut */
-            var sec = dt / 1000;
-            for (var pi = 0; pi < parts.length; pi++) {
-              var pt = parts[pi];
-              var pa = 1 - sec / pt.life;
-              if (pa <= 0) continue;
-              var px = cx + pt.vx * sec;
-              var py = cy + pt.vy * sec + 180 * sec * sec;
-              ctx.fillStyle = pt.rose
-                ? "rgba(" + (tr ? "140, 47, 70" : "179, 92, 110") + ", " + pa + ")"
-                : "rgba(" + (tr ? "198, 124, 68" : "246, 200, 159") + ", " + pa + ")";
-              ctx.beginPath();
-              ctx.arc(px, py, pt.r * (0.55 + 0.45 * pa), 0, Math.PI * 2);
-              ctx.fill();
+            /* Garis-garis sirkuit bio-chip berujung simpul bulat memancar simetris */
+            var pulseU = (dt / 1450) % 1;
+            var fadeOut = t > T_END - 550 ? Math.max(0, (T_END - t) / 550) : 1;
+            for (var ji = 0; ji < JEJAK.length; ji++) {
+              var jj = JEJAK[ji];
+              var jt = dt - jj.delay;
+              if (jt <= 0) {
+                gambarJejak(cx, cy, rx, ry, jj, 1, 0, 0.10 * fadeOut, tr);
+                continue;
+              }
+              var prog = easeOut3(Math.min(1, jt / jj.dur));
+              gambarJejak(cx, cy, rx, ry, jj, prog, pulseU, 0.88 * fadeOut, tr);
             }
 
             if (!revealed && t >= T_REVEAL) {
