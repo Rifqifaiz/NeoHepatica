@@ -493,8 +493,13 @@
       border: 1px solid var(--garis);
       flex: 0 1 auto;
       min-width: 0;
-      overflow: hidden;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .nav-layers::-webkit-scrollbar { display: none; }
     .nav-tab {
       font: inherit;
       font-size: 12.5px;
@@ -506,7 +511,7 @@
       padding: 7px 10px;
       cursor: pointer;
       white-space: nowrap;
-      min-width: 0;
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1519,9 +1524,22 @@
       .bib ol { columns: 1; }
     }
     @media (max-width: 880px) {
+      .topbar-inner { padding: 10px 14px; gap: 10px; }
+      .nav-layers { width: 100%; gap: 4px; }
+      .nav-tab { padding: 7px 12px; }
+      .nav-right { width: 100%; flex-wrap: wrap; gap: 6px; }
+      .wrap { padding: 14px 16px 24px; }
+      .beranda-v { grid-template-columns: minmax(0, 1fr); }
+      .beranda-v > * { min-width: 0; max-width: 100%; }
+      .cf { overflow: hidden; }
       .gate-card { grid-template-columns: 1fr; }
       .gate-left { border-right: 0; border-bottom: 1px solid rgba(246, 200, 159, 0.14); padding: 28px; }
       .gate-right { padding: 28px; }
+    }
+    @media (max-width: 520px) {
+      .cf { height: 244px; }
+      .cf-kartu { width: 280px; margin-left: -140px; height: 224px; }
+      .cf-kartu .artifact-stage { height: 172px; max-width: 230px; }
     }
     @media (max-height: 840px) and (min-width: 1181px) {
       .topbar-inner { padding: 7px 24px; }
@@ -3664,7 +3682,11 @@
         var sb = $("skenario-bar");
         if (sb) sb.style.display = nama === "input" ? "grid" : "none";
         document.querySelectorAll(".nav-tab").forEach(function (t) {
-          t.setAttribute("aria-selected", String(t.dataset.layer === nama));
+          var aktif = t.dataset.layer === nama;
+          t.setAttribute("aria-selected", String(aktif));
+          if (aktif && window.innerWidth <= 900 && t.scrollIntoView) {
+            try { t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+          }
         });
         document.querySelectorAll(".layer-view").forEach(function (v) {
           v.classList.toggle("active", v.id === "layer-" + nama);
