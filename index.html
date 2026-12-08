@@ -931,155 +931,318 @@
     .bib li { margin-bottom: 6px; break-inside: avoid; font-size: 13.5px; color: rgba(251, 239, 228, 0.9); }
 
     /* ================================================================
-       LAYER 00: BERANDA — OVERVIEW ORGAN & PETA FITUR NEOHEPATICA
+       LAYER 00: BERANDA — FLAGSHIP LIVER-ON-CHIP STAGE & OVERVIEW
        ================================================================ */
     :root { --fc-surf: #230D29; --fc-inv: #3C1E42; }
     .hub-v {
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      gap: 20px;
+      gap: 28px;
+      padding-top: 8px;
     }
-    .hub-hero {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 24px;
+
+    /* Centered Masthead (seperti RIAK) */
+    .hub-masthead {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 24px 28px;
-      border-radius: 24px;
-      background:
-        radial-gradient(520px 320px at 86% 50%, rgba(179, 92, 110, 0.16), transparent 68%),
-        var(--kaca);
-      border: 1px solid var(--garis);
-      box-shadow: var(--bayang-lembut);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      max-width: 720px;
+      margin: 6px auto 0;
     }
-    .hub-hero-copy { min-width: 0; }
-    .hub-title {
-      margin: 2px 0 0;
-      font-size: clamp(24px, 2.5vw, 32px);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+    .hub-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hub-pill-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+      background: rgba(60, 30, 66, 0.45);
+      border: 1px solid rgba(246, 200, 159, 0.24);
+      border-radius: 999px;
+      padding: 5px 13px;
+    }
+    .hp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--peach);
+      box-shadow: 0 0 8px rgba(246, 200, 159, 0.75);
+    }
+    .hub-pill-play {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teks-2);
+      background: rgba(25, 9, 30, 0.48);
+      border: 1px solid var(--garis);
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+    }
+    .hub-pill-play:hover { border-color: var(--peach); color: var(--peach); background: rgba(246, 200, 159, 0.10); }
+    .hub-mega {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
       color: var(--krem);
     }
-    .hub-sub {
+    .hub-tagline {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.5vw, 18px);
+      font-weight: 700;
+      background: var(--grad-terang);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hub-lead {
       margin: 10px 0 0;
       font-size: 14.5px;
       line-height: 1.55;
       color: var(--teks-2);
-      max-width: 50ch;
+      max-width: 56ch;
     }
-    .hub-chips {
+    .hub-cta-center {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
-    }
-    .hub-chip {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--peach);
-      background: rgba(246, 200, 159, 0.10);
-      border: 1px solid rgba(246, 200, 159, 0.22);
-      border-radius: 999px;
-      padding: 4px 11px;
-    }
-    .hub-cta {
-      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
     }
+    .hub-cta-center .aksi, .hub-cta-center .aksi2 { padding: 11px 20px; border-radius: 12px; font-size: 14px; }
 
-    .hub-organ-card {
+    /* Giant Interactive Liver-on-Chip Stage Card */
+    .loc-wrap { display: grid; gap: 10px; }
+    .loc-stage-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       width: 100%;
-      min-height: 248px;
-      padding: 18px 16px 38px;
-      border-radius: 22px;
-      border: 1px solid var(--garis-terang);
-      background: rgba(25, 9, 30, 0.52);
-      cursor: pointer;
+      height: 452px;
+      border-radius: 24px;
       overflow: hidden;
-      font: inherit;
-      color: var(--krem);
-      box-shadow: inset 0 0 0 1px rgba(246, 200, 159, 0.08), 0 18px 40px -22px rgba(7, 1, 10, 0.72);
-      transition: transform 280ms var(--ease-smooth), border-color 240ms ease, box-shadow 280ms ease;
+      border: 1px solid var(--garis-terang);
+      background: #15071B;
+      box-shadow: 0 26px 64px rgba(5, 1, 9, 0.62);
     }
-    .hub-organ-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--peach);
-      box-shadow: inset 0 0 0 1px rgba(246, 200, 159, 0.18), 0 24px 48px -22px rgba(7, 1, 10, 0.84);
-    }
-    .hub-organ-glow {
+    #hub-chip-canvas {
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(280px 180px at 50% 45%, rgba(246, 200, 159, 0.18), transparent 72%),
-        radial-gradient(240px 130px at 50% 85%, rgba(179, 92, 110, 0.20), transparent 75%);
-    }
-    .hub-organ-tag {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--peach);
-      opacity: 0.85;
-    }
-    .hub-organ-slot {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      display: flex;
-      justify-content: center;
+      height: 100%;
+      display: block;
+      cursor: pointer;
     }
-    .hub-organ-slot .artifact-stage { height: 186px; max-width: 280px; }
-    .hub-organ-slot svg.liver-svg { max-width: 260px; }
-    .hub-organ-slot .artifact-body {
-      animation: hubOrganFloat 6.8s ease-in-out infinite;
-      transition: transform 320ms var(--ease-smooth);
-    }
-    .hub-organ-card:hover .hub-organ-slot .artifact-body {
-      animation-play-state: paused;
-      transform: scale(1.045) translateY(-3px);
-    }
-    @keyframes hubOrganFloat {
-      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
-      50% { transform: translateY(-6px) rotate(0.8deg); }
-    }
-    .hub-organ-hint {
+
+    .loc-mode-bar {
       position: absolute;
-      bottom: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
+      top: 16px;
+      left: 16px;
+      z-index: 4;
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(25, 9, 30, 0.78);
+      border: 1px solid var(--garis-terang);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .loc-mode-btn {
+      font: inherit;
       font-size: 12px;
       font-weight: 600;
-      color: var(--peach);
-      background: rgba(60, 30, 66, 0.72);
-      border: 1px solid rgba(246, 200, 159, 0.24);
-      padding: 4px 12px;
+      color: var(--teks-2);
+      background: transparent;
+      border: 0;
       border-radius: 999px;
-      transition: background 200ms ease, border-color 200ms ease;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
     }
-    .hub-organ-hint svg { width: 13px; height: 13px; flex: none; }
-    .hub-organ-card:hover .hub-organ-hint {
-      background: rgba(246, 200, 159, 0.22);
-      border-color: var(--peach);
+    .loc-mode-btn:hover { color: var(--krem); }
+    .loc-mode-btn[aria-pressed="true"] {
+      background: var(--peach);
+      color: var(--ungu);
+      font-weight: 700;
+    }
+
+    .loc-hud-card {
+      position: absolute;
+      top: 62px;
+      left: 16px;
+      z-index: 4;
+      width: 264px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(25, 9, 30, 0.74);
+      border: 1px solid var(--garis);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: none;
+    }
+    .loc-hud-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: var(--peach);
+    }
+    .loc-hud-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--krem);
+      margin-top: 4px;
+    }
+    .loc-hud-desc {
+      margin: 6px 0 0;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--teks-2);
+    }
+    .loc-hud-desc b { color: var(--peach); font-weight: 600; }
+
+    .loc-zoom-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ungu);
+      background: var(--grad-terang);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(179, 92, 110, 0.44);
+      transition: transform 200ms var(--ease-smooth), filter 200ms ease;
+    }
+    .loc-zoom-btn:hover { transform: translateX(-50%) translateY(-2px); filter: brightness(1.06); }
+    .loc-zoom-btn svg { width: 15px; height: 15px; flex: none; }
+
+    .loc-legend {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 4;
+      display: grid;
+      gap: 5px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(25, 9, 30, 0.76);
+      border: 1px solid var(--garis);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11.5px;
+      color: var(--teks-2);
+      pointer-events: none;
+    }
+    .loc-legend > div { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .ll-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .ll-a { background: #F6C89F; }
+    .ll-b { background: #B35C6E; }
+    .ll-line { width: 11px; height: 2px; border-radius: 2px; background: #DF9489; flex: none; }
+
+    .loc-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--teks-3);
+    }
+
+    /* Tolok Ukur: 3 Kartu Metrik Beraksen Atas */
+    .ov-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ov-link {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--peach);
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .ov-link:hover { opacity: 0.85; transform: translateX(2px); }
+
+    .ov-metrics3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ov-mcard {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--kaca);
+      border: 1px solid var(--garis);
+      box-shadow: var(--bayang-lembut);
+    }
+    .ov-mcard::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+    }
+    .ov-m1::before { background: linear-gradient(90deg, #F6C89F, rgba(246, 200, 159, 0.15)); }
+    .ov-m2::before { background: linear-gradient(90deg, #DF9489, rgba(223, 148, 137, 0.15)); }
+    .ov-m3::before { background: linear-gradient(90deg, #B35C6E, rgba(179, 92, 110, 0.15)); }
+    .ov-mk { font-size: 12.5px; color: var(--teks-2); }
+    .ov-mv {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--krem);
+      line-height: 1.15;
+      margin: 6px 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ov-mdot { width: 8px; height: 8px; border-radius: 50%; background: var(--peach); display: inline-block; }
+    .ov-m3 .ov-mdot { background: var(--rose); }
+    .ov-ms { margin: 0; font-size: 13px; line-height: 1.5; color: var(--teks-2); }
+
+    @media (max-width: 960px) {
+      .loc-stage-card { height: 410px; }
+      .loc-hud-card { width: 224px; padding: 11px 13px; }
+      .ov-metrics3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .loc-stage-card { height: 390px; }
+      .loc-hud-card, .loc-legend { display: none; }
+      .loc-zoom-btn { font-size: 12.5px; padding: 9px 16px; }
     }
 
     /* ---- Editorial Overview Sections (Cara Kerja, Model Inti, Jelajahi, Guardrails) ---- */
@@ -2687,43 +2850,25 @@
     html.light .seg { background: rgba(60, 30, 66, 0.06); border-color: rgba(60, 30, 66, 0.14); }
     html.light .seg-btn[aria-pressed="true"] { background: #FFFFFF; color: #3C1E42; box-shadow: 0 2px 6px rgba(60, 30, 66, 0.10); }
 
-    /* Beranda Hub, Koverflow & Mikroskop Zoom-In (Terang) */
+    /* Beranda Flagship Stage, Koverflow & Mikroskop Zoom-In (Terang) */
     html.light { --fc-surf: #FFFFFF; --fc-inv: #FFF9F4; }
-    html.light .hub-hero {
-      background:
-        radial-gradient(520px 320px at 86% 50%, rgba(246, 200, 159, 0.34), transparent 68%),
-        rgba(255, 250, 246, 0.90);
-    }
-    html.light .hub-chip {
-      color: #8C2F46;
-      background: rgba(179, 92, 110, 0.10);
-      border-color: rgba(179, 92, 110, 0.24);
-    }
-    html.light .hub-organ-card {
-      background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
-      border-color: rgba(179, 92, 110, 0.32);
-      box-shadow: 0 18px 42px -24px rgba(60, 30, 66, 0.24);
-    }
-    html.light .hub-organ-card:hover {
-      border-color: #8C2F46;
-      box-shadow: 0 22px 48px -22px rgba(60, 30, 66, 0.30);
-    }
-    html.light .hub-organ-glow {
-      background:
-        radial-gradient(280px 180px at 50% 45%, rgba(246, 200, 159, 0.42), transparent 72%),
-        radial-gradient(240px 130px at 50% 85%, rgba(179, 92, 110, 0.14), transparent 75%);
-    }
-    html.light .hub-organ-tag { color: #8C2F46; }
-    html.light .hub-organ-hint {
-      background: rgba(255, 250, 246, 0.92);
-      border-color: rgba(179, 92, 110, 0.32);
-      color: #3C1E42;
-    }
-    html.light .hub-organ-card:hover .hub-organ-hint {
-      background: #3C1E42;
-      border-color: #3C1E42;
-      color: #FBEFE4;
-    }
+    html.light .hub-pill-id { background: rgba(255, 250, 246, 0.90); border-color: rgba(179, 92, 110, 0.28); color: #8C2F46; }
+    html.light .hp-dot { background: #B35C6E; box-shadow: 0 0 8px rgba(179, 92, 110, 0.45); }
+    html.light .hub-pill-play { background: rgba(255, 250, 246, 0.88); color: #4E2A48; border-color: rgba(60, 30, 66, 0.16); }
+    html.light .hub-pill-play:hover { border-color: #8C2F46; color: #8C2F46; background: rgba(246, 200, 159, 0.26); }
+    html.light .loc-stage-card { background: #F6EAE0; border-color: rgba(179, 92, 110, 0.30); box-shadow: 0 22px 54px rgba(60, 30, 66, 0.13); }
+    html.light .loc-mode-bar { background: rgba(255, 250, 246, 0.90); border-color: rgba(60, 30, 66, 0.16); }
+    html.light .loc-mode-btn[aria-pressed="true"] { background: #3C1E42; color: #FBEFE4; }
+    html.light .loc-hud-card,
+    html.light .loc-legend { background: rgba(255, 250, 246, 0.86); border-color: rgba(60, 30, 66, 0.14); }
+    html.light .loc-hud-desc b { color: #8C2F46; }
+    html.light .loc-zoom-btn { color: #FFF9F4; box-shadow: 0 10px 26px rgba(140, 47, 70, 0.28); }
+    html.light .ll-a { background: #C47840; }
+    html.light .ll-b { background: #8C2F46; }
+    html.light .ll-line { background: #B35C6E; }
+    html.light .ov-m1::before { background: linear-gradient(90deg, #C98A55, rgba(201, 138, 85, 0.15)); }
+    html.light .ov-m2::before { background: linear-gradient(90deg, #B35C6E, rgba(179, 92, 110, 0.15)); }
+    html.light .ov-m3::before { background: linear-gradient(90deg, #3C1E42, rgba(60, 30, 66, 0.15)); }
     html.light .ck-tabs { background: rgba(60, 30, 66, 0.045); }
     html.light .ck-tab { border-right-color: rgba(60, 30, 66, 0.08); }
     html.light .ck-tab:hover { background: rgba(179, 92, 110, 0.06); }
@@ -3218,33 +3363,79 @@
       <section class="layer-view active" id="layer-beranda" role="tabpanel" aria-labelledby="tab-beranda">
         <div class="hub-v">
 
-          <!-- Hero Organ Hati Umum (ketuk untuk masuk ke Ontogeni Fetal -> Dewasa) -->
-          <div class="hub-hero">
-            <div class="hub-hero-copy">
-              <div class="eyebrow">Platform verifikasi organoid hati</div>
-              <h2 class="hub-title">Hati anak bukan hati dewasa yang diperkecil</h2>
-              <p class="hub-sub">Verifikasi kematangan organoid hati neonatal secara objektif &mdash; dari anatomi fase usia, pola 5 enzim serentak, hingga jembatan farmakokinetik.</p>
-              <div class="hub-chips" aria-label="Ringkasan kapabilitas">
-                <span class="hub-chip">5 Fase Ontogeni</span>
-                <span class="hub-chip">Mikroskop 5 Tingkat</span>
-                <span class="hub-chip">Model <i>well-stirred</i></span>
+          <!-- 0. FLAGSHIP HEADER & LIVE INTERACTIVE LIVER-ON-CHIP STAGE -->
+          <div class="hub-masthead">
+            <div class="hub-badges">
+              <span class="hub-pill-id"><span class="hp-dot" aria-hidden="true"></span>HEALTHON PHARMANOVA ITB &middot; 2026/2027</span>
+              <button type="button" class="hub-pill-play" id="btn-replay-intro">&#9654; Putar animasi pembuka</button>
+            </div>
+            <h2 class="hub-mega">NeoHepatica</h2>
+            <div class="hub-tagline">Verifikasi Kematangan Organoid Hati Neonatal</div>
+            <p class="hub-lead">Mengukur arah lima enzim serentak dan rasio glukuronida : sulfat berbasis model <i>well-stirred</i> sebelum bets dirilis.</p>
+            <div class="hub-cta-center">
+              <button type="button" class="aksi" data-goto="ringkasan">Buka verifikasi &rarr;</button>
+              <button type="button" class="aksi2" data-goto="ontogeni">Lihat ontogeni hati</button>
+            </div>
+          </div>
+
+          <div class="loc-wrap">
+            <div class="loc-stage-card" id="loc-stage" role="region" aria-label="Simulasi interaktif Liver-on-Chip NeoHepatica">
+              <canvas id="hub-chip-canvas" aria-hidden="true"></canvas>
+
+              <!-- Kontrol mode tampilan kiri atas -->
+              <div class="loc-mode-bar" role="group" aria-label="Mode tampilan Liver-on-Chip">
+                <button type="button" class="loc-mode-btn" data-loc-mode="chip" aria-pressed="true">Organ-on-Chip</button>
+                <button type="button" class="loc-mode-btn" data-loc-mode="enzim" aria-pressed="false">Profil Enzim</button>
               </div>
-              <div class="hub-cta">
-                <button type="button" class="aksi" data-goto="ontogeni">Jelajahi Ontogeni Hati &rarr;</button>
-                <button type="button" class="aksi2" data-goto="ringkasan">Buka Verifikasi Bets</button>
+
+              <!-- Kartu informasi melayang kiri atas -->
+              <div class="loc-hud-card" id="loc-hud-card">
+                <div class="loc-hud-eyebrow">LIVER-ON-CHIP &middot; SIMULASI</div>
+                <div class="loc-hud-title" id="loc-hud-title">Perfusi Organoid Neonatal</div>
+                <p class="loc-hud-desc" id="loc-hud-desc">Perfusat <b>Set A</b> (pediatrik) dan <b>Set B</b> (dewasa) mengalir ke ruang kultur hati. Gerakkan kursor untuk paralaks, atau ketuk tombol di bawah untuk 5 fase usia.</p>
+              </div>
+
+              <!-- Tombol CTA melayang bawah tengah -->
+              <button type="button" class="loc-zoom-btn" data-goto="ontogeni">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>
+                Eksplorasi Fase Hati (Fetal &rarr; Dewasa)
+              </button>
+
+              <!-- Legenda kanan bawah -->
+              <div class="loc-legend" aria-hidden="true">
+                <div><span class="ll-dot ll-a"></span>Perfusat Set A (Pediatrik &middot; 0&ndash;28 hr)</div>
+                <div><span class="ll-dot ll-b"></span>Kontrol Set B (Dewasa isogenik)</div>
+                <div><span class="ll-line"></span>Jalur sensor 5 enzim &middot; G:S 0,34</div>
               </div>
             </div>
-
-            <button type="button" class="hub-organ-card" data-goto="ontogeni" aria-label="Buka eksplorasi rinci fase hati dari fetal sampai dewasa">
-              <span class="hub-organ-glow" aria-hidden="true"></span>
-              <span class="hub-organ-tag">Model Anatomi Hati</span>
-              <div class="hub-organ-slot" id="hub-organ-slot"></div>
-              <span class="hub-organ-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>
-                Ketuk organ untuk rincian Fetal &rarr; Dewasa
-              </span>
-            </button>
+            <div class="loc-caption">Underprepared Overcaffeinated &middot; Healthon Pharmanova ITB 2026/2027</div>
           </div>
+
+          <!-- 0.5. TOLOK UKUR: 3 Kartu Metrik Inti (seperti Bukti Uji) -->
+          <section class="ov-sec" aria-labelledby="ov-tolok-judul">
+            <span class="ov-pill">TOLOK UKUR</span>
+            <div class="ov-head-row">
+              <h3 class="ov-h" id="ov-tolok-judul">Terkalibrasi pada jangkar ontogeni</h3>
+              <button type="button" class="ov-link" data-goto="ringkasan">Lihat hasil verifikasi &rarr;</button>
+            </div>
+            <div class="ov-metrics3">
+              <article class="ov-mcard ov-m1">
+                <div class="ov-mk">Jendela rilis rasio G:S</div>
+                <div class="ov-mv">0,28&ndash;0,45<span class="ov-mdot"></span></div>
+                <p class="ov-ms">Jangkar neonatus 0,34 (Miller dkk., 1976) vs dewasa 1,80</p>
+              </article>
+              <article class="ov-mcard ov-m2">
+                <div class="ov-mk">Panel pola serentak</div>
+                <div class="ov-mv">5 enzim<span class="ov-mdot"></span></div>
+                <p class="ov-ms">CYP3A7 naik, CYP3A4/5&middot;CYP1A2&middot;UGT turun, SULT terjaga</p>
+              </article>
+              <article class="ov-mcard ov-m3">
+                <div class="ov-mk">Target fase neonatal</div>
+                <div class="ov-mv">0&ndash;28 hari<span class="ov-mdot"></span></div>
+                <p class="ov-ms">Skala organoid hati neonatus (&plusmn;115 g pada berat 3,4 kg)</p>
+              </article>
+            </div>
+          </section>
 
           <!-- 1. CARA KERJA: Interactive 4-Langkah Showcase -->
           <section class="ov-sec" aria-labelledby="ov-cara-judul">
@@ -6526,9 +6717,500 @@
         if (ct && ct.dataset.ck !== undefined) renderCaraKerja(+ct.dataset.ck);
       });
 
+      /* ---------- Kanvas Interaktif Liver-on-Chip Beranda (60fps hidup otomatis) ---------- */
+      var hubChipInited = false;
+      function initHubChip() {
+        if (hubChipInited) return;
+        var cvs = document.getElementById("hub-chip-canvas");
+        var stage = document.getElementById("loc-stage");
+        if (!cvs || !stage) return;
+        var ctx = cvs.getContext("2d");
+        if (!ctx) return;
+        hubChipInited = true;
+
+        var mode = "chip";
+        var zoomT = 0, zoomTarget = 0;
+        var mx = 0, my = 0, tx = 0, ty = 0;
+        var W = 0, H = 0, dpr = 1;
+
+        function ukur() {
+          var rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width;
+          H = rect.height;
+          cvs.width = Math.round(W * dpr);
+          cvs.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        ukur();
+        window.addEventListener("resize", ukur);
+
+        stage.addEventListener("pointermove", function (e) {
+          var r = stage.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+        stage.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
+
+        cvs.addEventListener("click", function (e) {
+          var r = cvs.getBoundingClientRect();
+          var dx = (e.clientX - r.left) - r.width * 0.52;
+          var dy = (e.clientY - r.top) - r.height * 0.48;
+          if (Math.hypot(dx, dy) < 120) setLayer("ontogeni");
+        });
+
+        document.querySelectorAll(".loc-mode-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            mode = btn.dataset.locMode === "enzim" ? "enzim" : "chip";
+            zoomTarget = mode === "enzim" ? 1 : 0;
+            document.querySelectorAll(".loc-mode-btn").forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            var ttl = $("loc-hud-title"), dsc = $("loc-hud-desc");
+            if (mode === "enzim") {
+              ttl.textContent = "Pola 5 Enzim Neonatal";
+              dsc.innerHTML = "<b>CYP3A7</b> mendominasi fase neonatus, sementara <b>CYP3A4/5</b>, <b>CYP1A2</b>, dan <b>UGT</b> rendah serta <b>SULT</b> terjaga.";
+            } else {
+              ttl.textContent = "Perfusi Organoid Neonatal";
+              dsc.innerHTML = "Perfusat <b>Set A</b> (pediatrik) dan <b>Set B</b> (dewasa) mengalir ke ruang kultur hati. Gerakkan kursor untuk paralaks, atau ketuk tombol di bawah untuk 5 fase usia.";
+            }
+          });
+        });
+
+        var replayBtn = document.getElementById("btn-replay-intro");
+        if (replayBtn) {
+          replayBtn.addEventListener("click", function () {
+            jalankanOpening();
+          });
+        }
+
+        function bezPt(x0, y0, c1x, c1y, c2x, c2y, x1, y1, u) {
+          var m = 1 - u;
+          return {
+            x: m*m*m*x0 + 3*m*m*u*c1x + 3*m*u*u*c2x + u*u*u*x1,
+            y: m*m*m*y0 + 3*m*m*u*c1y + 3*m*u*u*c2y + u*u*u*y1
+          };
+        }
+
+        function rrect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        var SALURAN = [
+          { x0: -195, y0: -42, c1x: -115, c1y: -42, c2x: -102, c2y: -12, x1: -56, y1: -8, set: "A" },
+          { x0: -195, y0: 42, c1x: -115, c1y: 42, c2x: -102, c2y: 12, x1: -56, y1: 8, set: "A" },
+          { x0: 195, y0: -38, c1x: 118, c1y: -38, c2x: 100, c2y: -10, x1: 56, y1: -6, set: "B" },
+          { x0: 56, y0: 8, c1x: 102, c1y: 10, c2x: 118, c2y: 40, x1: 195, y1: 40, set: "O" }
+        ];
+
+        var DROPLETS = [];
+        for (var di = 0; di < 28; di++) {
+          DROPLETS.push({
+            ch: di % SALURAN.length,
+            ph: (di * 0.137) % 1,
+            sp: 0.20 + (di % 5) * 0.038,
+            rad: 2.2 + (di % 3) * 0.85
+          });
+        }
+
+        var ENZ_NODES = [
+          { nama: "CYP3A7", val: "+8,0×", ang: -2.35, r: 108, up: true },
+          { nama: "CYP3A4/5", val: "0,25×", ang: -0.78, r: 112, up: false },
+          { nama: "CYP1A2", val: "0,04×", ang: 0.16, r: 118, up: false },
+          { nama: "UGT", val: "0,19×", ang: 1.05, r: 108, up: false },
+          { nama: "SULT", val: "1,00×", ang: 2.38, r: 110, up: true }
+        ];
+
+        var TRACES = [
+          { pts: [[-195, -42], [-228, -42], [-252, -74], [-282, -74]], label: "SET A · PEDIATRIK", set: "A", anc: "right" },
+          { pts: [[-195, 42], [-238, 42], [-266, 76], [-324, 76]], label: "PERFUSAT 0–28 HR", set: "A", anc: "right" },
+          { pts: [[195, -38], [238, -38], [266, -74], [326, -74]], label: "SET B · DEWASA", set: "B", anc: "left" },
+          { pts: [[195, 40], [238, 40], [266, 76], [326, 76]], label: "SENSOR G:S · 0,34", set: "O", anc: "left" }
+        ];
+
+        function drawLiverOrganoid(sec, tr) {
+          ctx.save();
+          var breath = 1 + Math.sin(sec * 1.45) * 0.022;
+          ctx.scale(breath, breath);
+
+          /* Kandung empedu lembut di bawah lobus kanan */
+          ctx.beginPath();
+          ctx.moveTo(-8, 17);
+          ctx.bezierCurveTo(-12, 26, -15, 34, -10, 38);
+          ctx.bezierCurveTo(-5, 41, 1, 36, 2, 28);
+          ctx.bezierCurveTo(3, 22, 0, 17, -8, 17);
+          ctx.fillStyle = tr ? "#A26B64" : "#8B635E";
+          ctx.fill();
+
+          /* Vena kava superior kecil di atas */
+          ctx.beginPath();
+          ctx.rect(-2, -41, 8, 13);
+          ctx.fillStyle = tr ? "#7A3B5E" : "#9E536D";
+          ctx.fill();
+
+          /* Lobus kiri hati */
+          ctx.beginPath();
+          ctx.moveTo(2, -26);
+          ctx.bezierCurveTo(18, -24, 34, -22, 46, -14);
+          ctx.bezierCurveTo(53, -9, 46, 0, 32, 5);
+          ctx.bezierCurveTo(18, 9, 8, 12, -1, 16);
+          ctx.closePath();
+          var gL = ctx.createLinearGradient(-4, -26, 48, 12);
+          gL.addColorStop(0, tr ? "#E39B84" : "#F3B998");
+          gL.addColorStop(0.55, "#B35C6E");
+          gL.addColorStop(1, "#5C2752");
+          ctx.fillStyle = gL;
+          ctx.fill();
+          ctx.strokeStyle = tr ? "rgba(255,248,242,0.58)" : "rgba(251,239,228,0.48)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          /* Lobus kanan hati */
+          ctx.beginPath();
+          ctx.moveTo(3, -27);
+          ctx.bezierCurveTo(-14, -34, -36, -28, -46, -10);
+          ctx.bezierCurveTo(-53, 5, -47, 26, -32, 33);
+          ctx.bezierCurveTo(-20, 38, -8, 28, -1, 16);
+          ctx.closePath();
+          var gR = ctx.createLinearGradient(-46, -28, 6, 36);
+          gR.addColorStop(0, tr ? "#F1BC9B" : "#F6C89F");
+          gR.addColorStop(0.45, "#C76B78");
+          gR.addColorStop(1, "#4A2050");
+          ctx.fillStyle = gR;
+          ctx.fill();
+          ctx.strokeStyle = tr ? "rgba(255,248,242,0.65)" : "rgba(251,239,228,0.55)";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+
+          /* Kilau permukaan kubah lobus kanan */
+          ctx.beginPath();
+          ctx.moveTo(-36, -12);
+          ctx.quadraticCurveTo(-22, -25, -5, -21);
+          ctx.strokeStyle = "rgba(255, 248, 240, 0.55)";
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          /* Ligamen falsiformis */
+          ctx.beginPath();
+          ctx.moveTo(2, -26);
+          ctx.quadraticCurveTo(3, -5, -1, 16);
+          ctx.strokeStyle = "rgba(251, 239, 228, 0.72)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          /* Percabangan vaskular porta berdenyut halus */
+          var vPulse = 0.36 + 0.34 * (0.5 + 0.5 * Math.sin(sec * 2.4));
+          ctx.strokeStyle = "rgba(246, 200, 159, " + vPulse.toFixed(2) + ")";
+          ctx.lineWidth = 1.4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-2, 10); ctx.quadraticCurveTo(-18, 2, -34, 8);
+          ctx.moveTo(-14, 4); ctx.quadraticCurveTo(-24, -8, -32, -14);
+          ctx.moveTo(-20, 6); ctx.quadraticCurveTo(-26, 16, -34, 22);
+          ctx.moveTo(0, 6); ctx.quadraticCurveTo(16, -2, 32, -8);
+          ctx.moveTo(14, 0); ctx.quadraticCurveTo(22, -10, 30, -14);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function renderFrame(now) {
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!W || !H) ukur();
+          if (!W || !H) {
+            if (!reduced) requestAnimationFrame(renderFrame);
+            return;
+          }
+
+          /* Hemat CPU saat tab Beranda tidak aktif */
+          var berandaEl = document.getElementById("layer-beranda");
+          if (berandaEl && !berandaEl.classList.contains("active")) {
+            setTimeout(function () { requestAnimationFrame(renderFrame); }, 250);
+            return;
+          }
+
+          var sec = now / 1000;
+          mx += (tx - mx) * 0.06;
+          my += (ty - my) * 0.06;
+          zoomT += (zoomTarget - zoomT) * 0.075;
+
+          var tr = isLight();
+          var cx = W * 0.54 + mx * 14;
+          var cy = H * 0.48 + my * 10;
+          var scBase = Math.min(W / 860, H / 410, 1.12);
+          var sc = scBase * (1 + zoomT * 0.34);
+
+          /* 1. Latar panggung optik & kisi mikro-chip */
+          ctx.fillStyle = tr ? "#F6EAE0" : "#15071B";
+          ctx.fillRect(0, 0, W, H);
+
+          var bgGlow = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.max(W, H) * 0.42);
+          if (tr) {
+            bgGlow.addColorStop(0, "rgba(246, 200, 159, 0.52)");
+            bgGlow.addColorStop(0.45, "rgba(179, 92, 110, 0.14)");
+            bgGlow.addColorStop(1, "rgba(246, 234, 224, 0)");
+          } else {
+            bgGlow.addColorStop(0, "rgba(179, 92, 110, 0.30)");
+            bgGlow.addColorStop(0.42, "rgba(60, 30, 66, 0.28)");
+            bgGlow.addColorStop(1, "rgba(21, 7, 27, 0)");
+          }
+          ctx.fillStyle = bgGlow;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Kisi tipis */
+          var gStep = 28;
+          ctx.strokeStyle = tr ? "rgba(60, 30, 66, 0.05)" : "rgba(246, 200, 159, 0.045)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var gx = (cx % gStep); gx < W; gx += gStep) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+          for (var gy = (cy % gStep); gy < H; gy += gStep) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(sc, sc);
+
+          var cPeach = tr ? "196, 120, 64" : "246, 200, 159";
+          var cRose = tr ? "140, 47, 70" : "179, 92, 110";
+
+          /* 2. Jalur sirkuit luar dengan ujung bulat (memudar lembut saat zoom ke profil enzim) */
+          var chipAlpha = 1 - zoomT * 0.68;
+          if (chipAlpha > 0.05) {
+            ctx.save();
+            ctx.globalAlpha = chipAlpha;
+
+            TRACES.forEach(function (trc, ti) {
+              var col = trc.set === "B" ? cRose : cPeach;
+              ctx.beginPath();
+              ctx.moveTo(trc.pts[0][0], trc.pts[0][1]);
+              for (var k = 1; k < trc.pts.length; k++) ctx.lineTo(trc.pts[k][0], trc.pts[k][1]);
+              ctx.strokeStyle = "rgba(" + col + ", " + (tr ? "0.42" : "0.34") + ")";
+              ctx.lineWidth = 1.6;
+              ctx.lineJoin = "round";
+              ctx.stroke();
+
+              /* Pulsa berjalan sepanjang trace luar */
+              var pu = (sec * 0.36 + ti * 0.27) % 1;
+              var segI = Math.min(2, Math.floor(pu * 3));
+              var segLoc = (pu * 3) - segI;
+              var px = trc.pts[segI][0] + (trc.pts[segI + 1][0] - trc.pts[segI][0]) * segLoc;
+              var py = trc.pts[segI][1] + (trc.pts[segI + 1][1] - trc.pts[segI][1]) * segLoc;
+              var pg = ctx.createRadialGradient(px, py, 0, px, py, 9);
+              pg.addColorStop(0, "rgba(" + col + ", 0.92)");
+              pg.addColorStop(1, "rgba(" + col + ", 0)");
+              ctx.fillStyle = pg;
+              ctx.fillRect(px - 9, py - 9, 18, 18);
+
+              /* Ujung bulat (terminal node pad) */
+              var ep = trc.pts[trc.pts.length - 1];
+              ctx.beginPath();
+              ctx.arc(ep[0], ep[1], 6, 0, Math.PI * 2);
+              ctx.fillStyle = tr ? "#F6EAE0" : "#15071B";
+              ctx.fill();
+              ctx.strokeStyle = "rgba(" + col + ", 0.9)";
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(ep[0], ep[1], 2.5, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(" + col + ", 0.95)";
+              ctx.fill();
+
+              /* Label bersih di atas/bawah simpul bulat tanpa menimpa jalur */
+              ctx.font = '600 9px "IBM Plex Mono", monospace';
+              ctx.fillStyle = tr ? "rgba(60, 30, 66, 0.76)" : "rgba(251, 239, 228, 0.72)";
+              ctx.textAlign = trc.anc === "right" ? "left" : "right";
+              ctx.fillText(trc.label, ep[0] + (trc.anc === "right" ? -4 : 4), ep[1] + (ep[1] < 0 ? -12 : 18));
+            });
+
+            /* 3. Badan Keping Mikrofluidik PDMS/Kaca */
+            rrect(-222, -104, 444, 208, 28);
+            ctx.fillStyle = tr ? "rgba(255, 250, 246, 0.76)" : "rgba(42, 16, 48, 0.44)";
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = tr ? "rgba(179, 92, 110, 0.40)" : "rgba(246, 200, 159, 0.36)";
+            ctx.stroke();
+
+            /* Bingkai dalam tipis keping */
+            rrect(-212, -94, 424, 188, 21);
+            ctx.strokeStyle = tr ? "rgba(60, 30, 66, 0.08)" : "rgba(246, 200, 159, 0.10)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            /* Saluran mikrofluidik S-curve */
+            SALURAN.forEach(function (ch) {
+              var col = ch.set === "B" ? cRose : cPeach;
+              ctx.beginPath();
+              ctx.moveTo(ch.x0, ch.y0);
+              ctx.bezierCurveTo(ch.c1x, ch.c1y, ch.c2x, ch.c2y, ch.x1, ch.y1);
+              ctx.strokeStyle = "rgba(" + col + ", " + (tr ? "0.26" : "0.22") + ")";
+              ctx.lineWidth = 7;
+              ctx.lineCap = "round";
+              ctx.stroke();
+
+              ctx.strokeStyle = "rgba(" + col + ", " + (tr ? "0.52" : "0.42") + ")";
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+
+              /* Port inlet / outlet bulat */
+              var portX = ch.set === "O" ? ch.x1 : ch.x0;
+              var portY = ch.set === "O" ? ch.y1 : ch.y0;
+              ctx.beginPath();
+              ctx.arc(portX, portY, 7.5, 0, Math.PI * 2);
+              ctx.fillStyle = tr ? "#FFF9F4" : "#19091E";
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = "rgba(" + col + ", 0.9)";
+              ctx.stroke();
+            });
+
+            /* Tetesan perfusat mengalir terus-menerus sepanjang saluran */
+            for (var i = 0; i < DROPLETS.length; i++) {
+              var dr = DROPLETS[i];
+              var ch = SALURAN[dr.ch];
+              var u = (sec * dr.sp + dr.ph) % 1;
+              var pt = bezPt(ch.x0, ch.y0, ch.c1x, ch.c1y, ch.c2x, ch.c2y, ch.x1, ch.y1, u);
+              var col = ch.set === "B" ? cRose : cPeach;
+              var dg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, dr.rad * 3.4);
+              dg.addColorStop(0, "rgba(" + col + ", 0.95)");
+              dg.addColorStop(1, "rgba(" + col + ", 0)");
+              ctx.fillStyle = dg;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, dr.rad * 3.4, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, dr.rad * 0.85, 0, Math.PI * 2);
+              ctx.fillStyle = tr ? "#FFF9F4" : "#FFF3E8";
+              ctx.fill();
+            }
+
+            ctx.restore();
+          }
+
+          /* 4. Ruang Kultur Organoid Pusat & Halo Atmosfer */
+          var halo = ctx.createRadialGradient(0, 0, 48, 0, 0, 128);
+          halo.addColorStop(0, "rgba(" + cPeach + ", " + (tr ? "0.26" : "0.20") + ")");
+          halo.addColorStop(0.55, "rgba(" + cRose + ", " + (tr ? "0.14" : "0.16") + ")");
+          halo.addColorStop(1, "rgba(" + cRose + ", 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, 128, 0, Math.PI * 2);
+          ctx.fill();
+
+          /* Cincin kalibrasi berputar pelan */
+          ctx.save();
+          ctx.rotate(sec * 0.14);
+          ctx.beginPath();
+          ctx.arc(0, 0, 82, 0, Math.PI * 2);
+          ctx.setLineDash([7, 9]);
+          ctx.strokeStyle = "rgba(" + cPeach + ", " + (tr ? "0.42" : "0.34") + ")";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.restore();
+
+          /* Cincin dalam berputar berlawanan arah */
+          ctx.save();
+          ctx.rotate(-sec * 0.10);
+          ctx.beginPath();
+          ctx.arc(0, 0, 72, 0, Math.PI * 2);
+          ctx.setLineDash([2, 8]);
+          ctx.strokeStyle = "rgba(" + cRose + ", " + (tr ? "0.38" : "0.34") + ")";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+          ctx.restore();
+          ctx.setLineDash([]);
+
+          /* Ruang kultur bulat */
+          ctx.beginPath();
+          ctx.arc(0, 0, 62, 0, Math.PI * 2);
+          ctx.fillStyle = tr ? "rgba(255, 250, 246, 0.92)" : "rgba(25, 9, 30, 0.90)";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(" + cPeach + ", " + (tr ? "0.68" : "0.65") + ")";
+          ctx.stroke();
+
+          /* Organoid hati neonatal bercahaya di tengah chamber */
+          drawLiverOrganoid(sec, tr);
+
+          /* 5. Orbit 5 Enzim (samar di mode chip, terang & interaktif di mode Profil Enzim) */
+          var enzAlp = 0.24 + zoomT * 0.76;
+          ctx.save();
+          ctx.globalAlpha = enzAlp;
+          ENZ_NODES.forEach(function (en, ei) {
+            var a = en.ang + Math.sin(sec * 0.45 + ei) * 0.05;
+            var rr = en.r + (1 - zoomT) * 18;
+            var nx = Math.cos(a) * rr;
+            var ny = Math.sin(a) * rr;
+            var sx = Math.cos(a) * 64;
+            var sy = Math.sin(a) * 64;
+            var col = en.up ? cPeach : cRose;
+
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(nx, ny);
+            ctx.strokeStyle = "rgba(" + col + ", 0.42)";
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+
+            /* Titik sinyal bergerak */
+            var su = (sec * 0.45 + ei * 0.21) % 1;
+            var ux = sx + (nx - sx) * su;
+            var uy = sy + (ny - sy) * su;
+            ctx.beginPath();
+            ctx.arc(ux, uy, 2.3, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + col + ", 0.95)";
+            ctx.fill();
+
+            /* Simpul bulat enzim */
+            ctx.beginPath();
+            ctx.arc(nx, ny, 7.5, 0, Math.PI * 2);
+            ctx.fillStyle = tr ? "#FFF9F4" : "#1D0A24";
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = "rgba(" + col + ", 0.95)";
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(nx, ny, 3, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + col + ", 0.95)";
+            ctx.fill();
+
+            /* Label nama & lipat-perubahan saat mode Profil Enzim */
+            if (zoomT > 0.15) {
+              ctx.save();
+              ctx.globalAlpha = Math.min(1, zoomT * 1.25);
+              ctx.font = '700 10px "DM Sans", sans-serif';
+              ctx.fillStyle = tr ? "#2B1231" : "#FBEFE4";
+              var alignRight = nx < 0;
+              ctx.textAlign = alignRight ? "right" : "left";
+              ctx.fillText(en.nama + " · " + en.val, nx + (alignRight ? -13 : 13), ny + 3.5);
+              ctx.restore();
+            }
+          });
+          ctx.restore();
+
+          ctx.restore();
+
+          if (!reduced) requestAnimationFrame(renderFrame);
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
       function renderBeranda() {
-        var hubSlot = $("hub-organ-slot");
-        if (hubSlot) hubSlot.innerHTML = svgHati(HATI_FASE[1], 1, "hub");
+        initHubChip();
         renderCaraKerja(0);
         $("cf-pit").innerHTML = HATI_FASE.map(function (f, i) {
           return '<button type="button" class="cf-kartu" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
