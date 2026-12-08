@@ -931,7 +931,277 @@
     .bib li { margin-bottom: 6px; break-inside: avoid; font-size: 13.5px; color: rgba(251, 239, 228, 0.9); }
 
     /* ================================================================
-       LAYER 00: BERANDA — KOVERFLOW FASE HATI (tenang, satu fokus)
+       LAYER 00: BERANDA — OVERVIEW ORGAN & PETA FITUR NEOHEPATICA
+       ================================================================ */
+    :root { --fc-surf: #230D29; --fc-inv: #3C1E42; }
+    .hub-v {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .hub-hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 28px;
+      border-radius: 24px;
+      background:
+        radial-gradient(520px 320px at 86% 50%, rgba(179, 92, 110, 0.16), transparent 68%),
+        var(--kaca);
+      border: 1px solid var(--garis);
+      box-shadow: var(--bayang-lembut);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hub-hero-copy { min-width: 0; }
+    .hub-title {
+      margin: 2px 0 0;
+      font-size: clamp(24px, 2.5vw, 32px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--krem);
+    }
+    .hub-sub {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--teks-2);
+      max-width: 50ch;
+    }
+    .hub-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .hub-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--peach);
+      background: rgba(246, 200, 159, 0.10);
+      border: 1px solid rgba(246, 200, 159, 0.22);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .hub-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hub-organ-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 248px;
+      padding: 18px 16px 38px;
+      border-radius: 22px;
+      border: 1px solid var(--garis-terang);
+      background: rgba(25, 9, 30, 0.52);
+      cursor: pointer;
+      overflow: hidden;
+      font: inherit;
+      color: var(--krem);
+      box-shadow: inset 0 0 0 1px rgba(246, 200, 159, 0.08), 0 18px 40px -22px rgba(7, 1, 10, 0.72);
+      transition: transform 280ms var(--ease-smooth), border-color 240ms ease, box-shadow 280ms ease;
+    }
+    .hub-organ-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--peach);
+      box-shadow: inset 0 0 0 1px rgba(246, 200, 159, 0.18), 0 24px 48px -22px rgba(7, 1, 10, 0.84);
+    }
+    .hub-organ-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(280px 180px at 50% 45%, rgba(246, 200, 159, 0.18), transparent 72%),
+        radial-gradient(240px 130px at 50% 85%, rgba(179, 92, 110, 0.20), transparent 75%);
+    }
+    .hub-organ-tag {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--peach);
+      opacity: 0.85;
+    }
+    .hub-organ-slot {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .hub-organ-slot .artifact-stage { height: 186px; max-width: 280px; }
+    .hub-organ-slot svg.liver-svg { max-width: 260px; }
+    .hub-organ-slot .artifact-body {
+      animation: hubOrganFloat 6.8s ease-in-out infinite;
+      transition: transform 320ms var(--ease-smooth);
+    }
+    .hub-organ-card:hover .hub-organ-slot .artifact-body {
+      animation-play-state: paused;
+      transform: scale(1.045) translateY(-3px);
+    }
+    @keyframes hubOrganFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
+    }
+    .hub-organ-hint {
+      position: absolute;
+      bottom: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--peach);
+      background: rgba(60, 30, 66, 0.72);
+      border: 1px solid rgba(246, 200, 159, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+    .hub-organ-hint svg { width: 13px; height: 13px; flex: none; }
+    .hub-organ-card:hover .hub-organ-hint {
+      background: rgba(246, 200, 159, 0.22);
+      border-color: var(--peach);
+    }
+
+    .hub-fitur-sec { display: grid; gap: 12px; }
+    .hub-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .hub-sec-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--krem);
+      text-transform: none;
+    }
+    .hub-sec-note { font-size: 12.5px; color: var(--teks-3); }
+
+    .hub-fitur-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fitur-card {
+      text-align: left;
+      font: inherit;
+      color: var(--krem);
+      background: var(--kaca);
+      border: 1px solid var(--garis);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--bayang-lembut);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 240ms var(--ease-smooth), border-color 200ms ease, background 200ms ease, box-shadow 240ms ease;
+    }
+    .fitur-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--garis-terang);
+      background: rgba(60, 30, 66, 0.48);
+      box-shadow: 0 18px 38px rgba(7, 1, 10, 0.46);
+    }
+    .fc-vis {
+      width: 100%;
+      height: 102px;
+      border-radius: 13px;
+      background: rgba(25, 9, 30, 0.48);
+      border: 1px solid rgba(246, 200, 159, 0.10);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .fc-vis svg { width: 100%; height: 100%; display: block; }
+    .fc-body { padding: 0 4px 4px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .fc-top { display: flex; align-items: center; gap: 7px; }
+    .fc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--peach);
+      background: rgba(246, 200, 159, 0.12);
+      border: 1px solid rgba(246, 200, 159, 0.22);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .fc-nm {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--krem);
+      line-height: 1.2;
+    }
+    .fc-arr {
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--peach);
+      opacity: 0.72;
+      transition: transform 200ms var(--ease-smooth), opacity 200ms ease;
+    }
+    .fitur-card:hover .fc-arr { transform: translateX(3px); opacity: 1; }
+    .fc-ket {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--teks-2);
+    }
+
+    @media (max-height: 840px) and (min-width: 1181px) {
+      .hub-v { gap: 14px; }
+      .hub-hero { padding: 16px 24px; gap: 20px; }
+      .hub-title { font-size: 26px; }
+      .hub-sub { font-size: 13.5px; margin-top: 7px; }
+      .hub-chips { margin-top: 10px; }
+      .hub-cta { margin-top: 13px; }
+      .hub-organ-card { min-height: 206px; padding: 14px 14px 34px; }
+      .hub-organ-slot .artifact-stage { height: 156px; max-width: 244px; }
+      .hub-organ-slot svg.liver-svg { max-width: 226px; }
+      .fc-vis { height: 90px; }
+      .fitur-card { padding: 10px; gap: 9px; }
+    }
+    @media (max-width: 1040px) {
+      .hub-hero { grid-template-columns: 1fr; padding: 20px; }
+      .hub-fitur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hub-fitur-grid { grid-template-columns: 1fr; }
+      .hub-organ-hint { font-size: 11px; padding: 4px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hub-organ-slot .artifact-body { animation: none !important; }
+    }
+
+    /* ================================================================
+       LAYER 01: ONTOGENI HATI — KOVERFLOW FASE HATI (tenang, satu fokus)
        ================================================================ */
     .beranda-v {
       max-width: 1060px;
@@ -2190,7 +2460,57 @@
     html.light .seg { background: rgba(60, 30, 66, 0.06); border-color: rgba(60, 30, 66, 0.14); }
     html.light .seg-btn[aria-pressed="true"] { background: #FFFFFF; color: #3C1E42; box-shadow: 0 2px 6px rgba(60, 30, 66, 0.10); }
 
-    /* Beranda Koverflow & Mikroskop Zoom-In (Terang) */
+    /* Beranda Hub, Koverflow & Mikroskop Zoom-In (Terang) */
+    html.light { --fc-surf: #FFFFFF; --fc-inv: #FFF9F4; }
+    html.light .hub-hero {
+      background:
+        radial-gradient(520px 320px at 86% 50%, rgba(246, 200, 159, 0.34), transparent 68%),
+        rgba(255, 250, 246, 0.90);
+    }
+    html.light .hub-chip {
+      color: #8C2F46;
+      background: rgba(179, 92, 110, 0.10);
+      border-color: rgba(179, 92, 110, 0.24);
+    }
+    html.light .hub-organ-card {
+      background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
+      border-color: rgba(179, 92, 110, 0.32);
+      box-shadow: 0 18px 42px -24px rgba(60, 30, 66, 0.24);
+    }
+    html.light .hub-organ-card:hover {
+      border-color: #8C2F46;
+      box-shadow: 0 22px 48px -22px rgba(60, 30, 66, 0.30);
+    }
+    html.light .hub-organ-glow {
+      background:
+        radial-gradient(280px 180px at 50% 45%, rgba(246, 200, 159, 0.42), transparent 72%),
+        radial-gradient(240px 130px at 50% 85%, rgba(179, 92, 110, 0.14), transparent 75%);
+    }
+    html.light .hub-organ-tag { color: #8C2F46; }
+    html.light .hub-organ-hint {
+      background: rgba(255, 250, 246, 0.92);
+      border-color: rgba(179, 92, 110, 0.32);
+      color: #3C1E42;
+    }
+    html.light .hub-organ-card:hover .hub-organ-hint {
+      background: #3C1E42;
+      border-color: #3C1E42;
+      color: #FBEFE4;
+    }
+    html.light .fitur-card:hover {
+      background: rgba(255, 252, 249, 0.98);
+      border-color: rgba(179, 92, 110, 0.38);
+      box-shadow: 0 16px 34px rgba(60, 30, 66, 0.12);
+    }
+    html.light .fc-vis {
+      background: rgba(247, 234, 218, 0.56);
+      border-color: rgba(60, 30, 66, 0.10);
+    }
+    html.light .fc-num {
+      color: #8C2F46;
+      background: rgba(179, 92, 110, 0.12);
+      border-color: rgba(179, 92, 110, 0.26);
+    }
     html.light .cf-kartu.pusat {
       border-color: rgba(179, 92, 110, 0.34);
       background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
@@ -2608,10 +2928,11 @@
 
         <nav class="nav-layers" role="tablist" aria-label="Lapisan halaman">
           <button class="nav-tab" role="tab" id="tab-beranda" data-layer="beranda" aria-selected="true"><span class="tnum">00</span> Beranda</button>
-          <button class="nav-tab" role="tab" id="tab-ringkasan" data-layer="ringkasan" aria-selected="false"><span class="tnum">01</span> Verifikasi</button>
-          <button class="nav-tab" role="tab" id="tab-input" data-layer="input" aria-selected="false"><span class="tnum">02</span> Input dan CoA</button>
-          <button class="nav-tab" role="tab" id="tab-pk" data-layer="pk" aria-selected="false"><span class="tnum">03</span> Jembatan PK</button>
-          <button class="nav-tab" role="tab" id="tab-rujukan" data-layer="rujukan" aria-selected="false"><span class="tnum">04</span> Rujukan</button>
+          <button class="nav-tab" role="tab" id="tab-ontogeni" data-layer="ontogeni" aria-selected="false"><span class="tnum">01</span> Ontogeni</button>
+          <button class="nav-tab" role="tab" id="tab-ringkasan" data-layer="ringkasan" aria-selected="false"><span class="tnum">02</span> Verifikasi</button>
+          <button class="nav-tab" role="tab" id="tab-input" data-layer="input" aria-selected="false"><span class="tnum">03</span> Input &amp; CoA</button>
+          <button class="nav-tab" role="tab" id="tab-pk" data-layer="pk" aria-selected="false"><span class="tnum">04</span> Jembatan PK</button>
+          <button class="nav-tab" role="tab" id="tab-rujukan" data-layer="rujukan" aria-selected="false"><span class="tnum">05</span> Rujukan</button>
         </nav>
 
         <div class="nav-right">
@@ -2657,14 +2978,169 @@
         </button>
       </nav>
 
-      <!-- LAYER 00: BERANDA — LIMA FASE ONTOGENI & MIKROSKOP LIMA TINGKAT -->
+      <!-- LAYER 00: BERANDA — RINGKASAN ORGAN & PETA FITUR NEOHEPATICA -->
       <section class="layer-view active" id="layer-beranda" role="tabpanel" aria-labelledby="tab-beranda">
+        <div class="hub-v">
+
+          <!-- Hero Organ Hati Umum (ketuk untuk masuk ke Ontogeni Fetal -> Dewasa) -->
+          <div class="hub-hero">
+            <div class="hub-hero-copy">
+              <div class="eyebrow">Platform verifikasi organoid hati</div>
+              <h2 class="hub-title">Hati anak bukan hati dewasa yang diperkecil</h2>
+              <p class="hub-sub">Verifikasi kematangan organoid hati neonatal secara objektif &mdash; dari anatomi fase usia, pola 5 enzim serentak, hingga jembatan farmakokinetik.</p>
+              <div class="hub-chips" aria-label="Ringkasan kapabilitas">
+                <span class="hub-chip">5 Fase Ontogeni</span>
+                <span class="hub-chip">Mikroskop 5 Tingkat</span>
+                <span class="hub-chip">Model <i>well-stirred</i></span>
+              </div>
+              <div class="hub-cta">
+                <button type="button" class="aksi" data-goto="ontogeni">Jelajahi Ontogeni Hati &rarr;</button>
+                <button type="button" class="aksi2" data-goto="ringkasan">Buka Verifikasi Bets</button>
+              </div>
+            </div>
+
+            <button type="button" class="hub-organ-card" data-goto="ontogeni" aria-label="Buka eksplorasi rinci fase hati dari fetal sampai dewasa">
+              <span class="hub-organ-glow" aria-hidden="true"></span>
+              <span class="hub-organ-tag">Model Anatomi Hati</span>
+              <div class="hub-organ-slot" id="hub-organ-slot"></div>
+              <span class="hub-organ-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>
+                Ketuk organ untuk rincian Fetal &rarr; Dewasa
+              </span>
+            </button>
+          </div>
+
+          <!-- Ringkasan Visual Fitur NeoHepatica -->
+          <div class="hub-fitur-sec">
+            <div class="hub-sec-head">
+              <div>
+                <div class="eyebrow">Peta ruang kerja</div>
+                <h3 class="hub-sec-title">Fitur utama NeoHepatica</h3>
+              </div>
+              <span class="hub-sec-note">Pilih modul untuk langsung mencoba simulasi</span>
+            </div>
+
+            <div class="hub-fitur-grid">
+              <!-- Kartu 1: Verifikasi Bets -->
+              <button type="button" class="fitur-card" data-goto="ringkasan">
+                <div class="fc-vis" aria-hidden="true">
+                  <svg viewBox="0 0 220 96" fill="none">
+                    <line x1="110" y1="12" x2="110" y2="82" stroke="var(--garis-terang)" stroke-width="1" stroke-dasharray="3 3"/>
+                    <rect x="110" y="16" width="66" height="10" rx="5" fill="var(--peach)" opacity="0.16"/>
+                    <line x1="110" y1="21" x2="162" y2="21" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="162" cy="21" r="4.5" fill="var(--peach)"/>
+                    <rect x="44" y="33" width="66" height="10" rx="5" fill="var(--peach)" opacity="0.14"/>
+                    <line x1="110" y1="38" x2="66" y2="38" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="66" cy="38" r="4.5" fill="var(--peach)"/>
+                    <rect x="34" y="50" width="76" height="10" rx="5" fill="var(--rose)" opacity="0.16"/>
+                    <line x1="110" y1="55" x2="50" y2="55" stroke="var(--rose)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="50" cy="55" r="4.5" fill="var(--rose)"/>
+                    <line x1="110" y1="72" x2="116" y2="72" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="116" cy="72" r="4.5" fill="var(--peach)"/>
+                    <rect x="150" y="64" width="52" height="18" rx="9" fill="var(--peach)" opacity="0.92"/>
+                    <text x="176" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--fc-inv)">LOLOS</text>
+                  </svg>
+                </div>
+                <div class="fc-body">
+                  <div class="fc-top"><span class="fc-num">02</span><span class="fc-nm">Verifikasi Bets</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="fc-ket">Uji 5 arah enzim serentak, penggaris usia G:S, dan gerbang rilis otomatis.</p>
+                </div>
+              </button>
+
+              <!-- Kartu 2: Input & CoA -->
+              <button type="button" class="fitur-card" data-goto="input">
+                <div class="fc-vis" aria-hidden="true">
+                  <svg viewBox="0 0 220 96" fill="none">
+                    <rect x="20" y="14" width="78" height="68" rx="9" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="1.2"/>
+                    <rect x="30" y="25" width="32" height="6" rx="3" fill="var(--peach)" opacity="0.65"/>
+                    <rect x="68" y="25" width="20" height="6" rx="3" fill="var(--krem)" opacity="0.28"/>
+                    <rect x="30" y="39" width="26" height="6" rx="3" fill="var(--krem)" opacity="0.45"/>
+                    <rect x="68" y="39" width="20" height="6" rx="3" fill="var(--peach)" opacity="0.45"/>
+                    <rect x="30" y="53" width="30" height="6" rx="3" fill="var(--krem)" opacity="0.45"/>
+                    <rect x="68" y="53" width="20" height="6" rx="3" fill="var(--rose)" opacity="0.55"/>
+                    <rect x="30" y="67" width="58" height="6" rx="3" fill="var(--peach)" opacity="0.25"/>
+                    <path d="M103 48h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="122" y="10" width="78" height="76" rx="9" fill="#F7EADA" stroke="rgba(60,30,66,0.22)" stroke-width="1.2"/>
+                    <rect x="132" y="20" width="38" height="5" rx="2.5" fill="#3C1E42" opacity="0.82"/>
+                    <rect x="132" y="29" width="24" height="3.5" rx="1.75" fill="#8C2F46" opacity="0.55"/>
+                    <rect x="132" y="38" width="58" height="14" rx="4" fill="#F6C89F" opacity="0.72" stroke="#C98A55" stroke-width="0.9"/>
+                    <text x="161" y="48" text-anchor="middle" font-size="7.5" font-weight="700" fill="#3C1E42">CoA · SIMULASI</text>
+                    <rect x="132" y="59" width="58" height="4" rx="2" fill="#3C1E42" opacity="0.22"/>
+                    <rect x="132" y="68" width="44" height="4" rx="2" fill="#3C1E42" opacity="0.22"/>
+                    <circle cx="182" cy="70" r="6" fill="#B35C6E" opacity="0.24" stroke="#B35C6E" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <div class="fc-body">
+                  <div class="fc-top"><span class="fc-num">03</span><span class="fc-nm">Input &amp; CoA</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="fc-ket">Ubah data ukur Set A/B, uji 3 skenario bets, dan cetak CoA ke PDF.</p>
+                </div>
+              </button>
+
+              <!-- Kartu 3: Jembatan PK -->
+              <button type="button" class="fitur-card" data-goto="pk">
+                <div class="fc-vis" aria-hidden="true">
+                  <svg viewBox="0 0 220 96" fill="none">
+                    <rect x="16" y="16" width="50" height="30" rx="8" fill="var(--fc-surf)" stroke="var(--peach)" stroke-opacity="0.55" stroke-width="1.2"/>
+                    <text x="41" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">Chip</text>
+                    <path d="M71 31h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="90" y="16" width="46" height="30" rx="8" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="1.2"/>
+                    <text x="113" y="34" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--krem)">Skala</text>
+                    <path d="M141 31h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="160" y="16" width="44" height="30" rx="8" fill="var(--peach)" opacity="0.22" stroke="var(--peach)" stroke-width="1.2"/>
+                    <text x="182" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">CLh</text>
+                    <rect x="20" y="58" width="180" height="8" rx="4" fill="var(--garis)"/>
+                    <rect x="20" y="58" width="112" height="8" rx="4" fill="var(--peach)" opacity="0.85"/>
+                    <rect x="20" y="72" width="180" height="8" rx="4" fill="var(--garis)"/>
+                    <rect x="20" y="72" width="158" height="8" rx="4" fill="var(--rose)" opacity="0.72"/>
+                  </svg>
+                </div>
+                <div class="fc-body">
+                  <div class="fc-top"><span class="fc-num">04</span><span class="fc-nm">Jembatan PK</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="fc-ket">Penskalaan klirens chip ke hati utuh, cakupan prediksi, dan uji kepekaan.</p>
+                </div>
+              </button>
+
+              <!-- Kartu 4: Rujukan & Ambang -->
+              <button type="button" class="fitur-card" data-goto="rujukan">
+                <div class="fc-vis" aria-hidden="true">
+                  <svg viewBox="0 0 220 96" fill="none">
+                    <rect x="20" y="44" width="180" height="5" rx="2.5" fill="var(--garis-terang)"/>
+                    <rect x="52" y="34" width="38" height="25" rx="7" fill="var(--peach)" opacity="0.28"/>
+                    <circle cx="34" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="1.6"/>
+                    <circle cx="68" cy="46.5" r="4.5" fill="var(--peach)" stroke="var(--fc-surf)" stroke-width="1.5"/>
+                    <circle cx="108" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="1.6"/>
+                    <circle cx="182" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--rose)" stroke-width="1.8"/>
+                    <path d="M68 31l-5-8h10z" fill="var(--peach)"/>
+                    <text x="68" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">0,34</text>
+                    <text x="108" y="72" text-anchor="middle" font-size="8" fill="var(--teks-2)">0,75</text>
+                    <text x="182" y="72" text-anchor="middle" font-size="8" fill="var(--teks-2)">1,80</text>
+                    <circle cx="30" cy="20" r="3.5" fill="var(--peach)"/>
+                    <rect x="38" y="17.5" width="42" height="5" rx="2.5" fill="var(--krem)" opacity="0.30"/>
+                    <circle cx="96" cy="20" r="3.5" fill="var(--rose)"/>
+                    <rect x="104" y="17.5" width="42" height="5" rx="2.5" fill="var(--krem)" opacity="0.30"/>
+                    <circle cx="162" cy="20" r="3.5" stroke="var(--teks-2)" stroke-width="1.4"/>
+                    <rect x="170" y="17.5" width="28" height="5" rx="2.5" fill="var(--krem)" opacity="0.22"/>
+                  </svg>
+                </div>
+                <div class="fc-body">
+                  <div class="fc-top"><span class="fc-num">05</span><span class="fc-nm">Rujukan &amp; Ambang</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="fc-ket">Ubah ambang kerja secara langsung dan telusuri sumber pustaka primer.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LAYER 01: ONTOGENI HATI — LIMA FASE (FETAL -> DEWASA) & MIKROSKOP LIMA TINGKAT -->
+      <section class="layer-view" id="layer-ontogeni" role="tabpanel" aria-labelledby="tab-ontogeni">
         <div class="beranda-v">
 
           <header class="br-kop">
             <div class="eyebrow">Ontogeni hati manusia</div>
             <h2 class="judul-l">Hati anak bukan hati dewasa yang diperkecil</h2>
-            <p class="ket-l">Pilih fase untuk melihat profil metabolismenya. Ketuk organ di tengah, lalu perbesar bertahap dari organ sampai ke enzim.</p>
+            <p class="ket-l">Geser untuk membandingkan fase dari fetal sampai dewasa. Ketuk organ di tengah untuk memperbesar bertahap sampai ke enzim.</p>
           </header>
 
           <div class="cf" id="cf" tabindex="0" role="group" aria-label="Pemilih fase hati, gunakan tombol panah kiri dan kanan, Enter untuk memperbesar">
@@ -2685,6 +3161,8 @@
           </div>
 
           <nav class="langkah4" aria-label="Alur verifikasi">
+            <button type="button" class="lk" data-goto="beranda"><i>&larr;</i>Beranda</button>
+            <span class="lk-garis" aria-hidden="true"></span>
             <button type="button" class="lk" data-goto="input"><i>1</i>Masukan</button>
             <span class="lk-garis" aria-hidden="true"></span>
             <button type="button" class="lk" data-goto="ringkasan"><i>2</i>Pola</button>
@@ -3784,11 +4262,11 @@
       });
 
       /* ---------- Multi-Layer Navigation ---------- */
-      var LAYERS = ["beranda", "ringkasan", "input", "pk", "rujukan"];
+      var LAYERS = ["beranda", "ontogeni", "ringkasan", "input", "pk", "rujukan"];
       function setLayer(nama, pushHash) {
         if (LAYERS.indexOf(nama) === -1) nama = "beranda";
         S.layer = nama;
-        if (nama !== "beranda" && S.zoomed) closeZoom();
+        if (nama !== "ontogeni" && S.zoomed) closeZoom();
         var sb = $("skenario-bar");
         if (sb) sb.style.display = nama === "input" ? "grid" : "none";
         document.querySelectorAll(".nav-tab").forEach(function (t) {
@@ -3801,6 +4279,7 @@
         document.querySelectorAll(".layer-view").forEach(function (v) {
           v.classList.toggle("active", v.id === "layer-" + nama);
         });
+        if (nama === "ontogeni") posisiKartu();
         if (pushHash !== false && history && history.replaceState) {
           try { history.replaceState(null, "", "#" + nama); } catch (e) {}
         }
@@ -5629,8 +6108,10 @@
         }
       ];
 
-      /* ---------- Koverflow fase ---------- */
+      /* ---------- Beranda ringkas & Koverflow Ontogeni ---------- */
       function renderBeranda() {
+        var hubSlot = $("hub-organ-slot");
+        if (hubSlot) hubSlot.innerHTML = svgHati(HATI_FASE[1], 1, "hub");
         $("cf-pit").innerHTML = HATI_FASE.map(function (f, i) {
           return '<button type="button" class="cf-kartu" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
             '<span class="cf-sinar" aria-hidden="true"></span>' +
@@ -6001,8 +6482,8 @@
       renderPK();
       renderCakupan();
       var hashLayer = (location.hash || "").replace("#", "");
-      if (hashLayer === "beranda-zoom") {
-        setLayer("beranda", false);
+      if (hashLayer === "beranda-zoom" || hashLayer === "ontogeni-zoom") {
+        setLayer("ontogeni", false);
         openZoom(1);
         masukApp("demo", true);
       } else if (LAYERS.indexOf(hashLayer) !== -1) {
