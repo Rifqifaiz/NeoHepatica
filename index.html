@@ -1034,7 +1034,7 @@
     .loc-stage-card {
       position: relative;
       width: 100%;
-      height: 452px;
+      height: 500px;
       border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--garis-terang);
@@ -1050,11 +1050,21 @@
       cursor: pointer;
     }
 
-    .loc-mode-bar {
+    .loc-topbar {
       position: absolute;
       top: 16px;
       left: 16px;
+      right: 16px;
       z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .loc-mode-bar {
+      pointer-events: auto;
       display: inline-flex;
       gap: 3px;
       padding: 3px;
@@ -1083,41 +1093,21 @@
       font-weight: 700;
     }
 
-    .loc-hud-card {
-      position: absolute;
-      top: 62px;
-      left: 16px;
-      z-index: 4;
-      width: 264px;
-      padding: 14px 16px;
-      border-radius: 16px;
+    .loc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       background: rgba(25, 9, 30, 0.74);
       border: 1px solid var(--garis);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      pointer-events: none;
-    }
-    .loc-hud-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      color: var(--peach);
-    }
-    .loc-hud-title {
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--krem);
-      margin-top: 4px;
-    }
-    .loc-hud-desc {
-      margin: 6px 0 0;
-      font-size: 12.2px;
-      line-height: 1.5;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 500;
       color: var(--teks-2);
     }
-    .loc-hud-desc b { color: var(--peach); font-weight: 600; }
+    .loc-status-pill b { color: var(--krem); font-weight: 700; }
 
     .loc-zoom-btn {
       position: absolute;
@@ -1147,13 +1137,14 @@
     .loc-legend {
       position: absolute;
       right: 16px;
-      bottom: 16px;
+      bottom: 18px;
       z-index: 4;
-      display: grid;
-      gap: 5px;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: rgba(25, 9, 30, 0.76);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(25, 9, 30, 0.74);
       border: 1px solid var(--garis);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1161,11 +1152,11 @@
       color: var(--teks-2);
       pointer-events: none;
     }
-    .loc-legend > div { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .loc-legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .ll-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
     .ll-a { background: #F6C89F; }
     .ll-b { background: #B35C6E; }
-    .ll-line { width: 11px; height: 2px; border-radius: 2px; background: #DF9489; flex: none; }
+    .ll-line { width: 10px; height: 2px; border-radius: 2px; background: #DF9489; flex: none; }
 
     .loc-caption {
       text-align: center;
@@ -1235,13 +1226,13 @@
     .ov-ms { margin: 0; font-size: 13px; line-height: 1.5; color: var(--teks-2); }
 
     @media (max-width: 960px) {
-      .loc-stage-card { height: 410px; }
-      .loc-hud-card { width: 224px; padding: 11px 13px; }
+      .loc-stage-card { height: 430px; }
+      .loc-legend { display: none; }
       .ov-metrics3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .loc-stage-card { height: 390px; }
-      .loc-hud-card, .loc-legend { display: none; }
+      .loc-status-pill { display: none; }
       .loc-zoom-btn { font-size: 12.5px; padding: 9px 16px; }
     }
 
@@ -2859,9 +2850,9 @@
     html.light .loc-stage-card { background: #F6EAE0; border-color: rgba(179, 92, 110, 0.30); box-shadow: 0 22px 54px rgba(60, 30, 66, 0.13); }
     html.light .loc-mode-bar { background: rgba(255, 250, 246, 0.90); border-color: rgba(60, 30, 66, 0.16); }
     html.light .loc-mode-btn[aria-pressed="true"] { background: #3C1E42; color: #FBEFE4; }
-    html.light .loc-hud-card,
-    html.light .loc-legend { background: rgba(255, 250, 246, 0.86); border-color: rgba(60, 30, 66, 0.14); }
-    html.light .loc-hud-desc b { color: #8C2F46; }
+    html.light .loc-status-pill,
+    html.light .loc-legend { background: rgba(255, 250, 246, 0.88); border-color: rgba(60, 30, 66, 0.14); color: #5B384F; }
+    html.light .loc-status-pill b { color: #3C1E42; }
     html.light .loc-zoom-btn { color: #FFF9F4; box-shadow: 0 10px 26px rgba(140, 47, 70, 0.28); }
     html.light .ll-a { background: #C47840; }
     html.light .ll-b { background: #8C2F46; }
@@ -3382,17 +3373,13 @@
             <div class="loc-stage-card" id="loc-stage" role="region" aria-label="Simulasi interaktif Liver-on-Chip NeoHepatica">
               <canvas id="hub-chip-canvas" aria-hidden="true"></canvas>
 
-              <!-- Kontrol mode tampilan kiri atas -->
-              <div class="loc-mode-bar" role="group" aria-label="Mode tampilan Liver-on-Chip">
-                <button type="button" class="loc-mode-btn" data-loc-mode="chip" aria-pressed="true">Organ-on-Chip</button>
-                <button type="button" class="loc-mode-btn" data-loc-mode="enzim" aria-pressed="false">Profil Enzim</button>
-              </div>
-
-              <!-- Kartu informasi melayang kiri atas -->
-              <div class="loc-hud-card" id="loc-hud-card">
-                <div class="loc-hud-eyebrow">LIVER-ON-CHIP &middot; SIMULASI</div>
-                <div class="loc-hud-title" id="loc-hud-title">Perfusi Organoid Neonatal</div>
-                <p class="loc-hud-desc" id="loc-hud-desc">Perfusat <b>Set A</b> (pediatrik) dan <b>Set B</b> (dewasa) mengalir ke ruang kultur hati. Gerakkan kursor untuk paralaks, atau ketuk tombol di bawah untuk 5 fase usia.</p>
+              <!-- Baris ringkas di atas (mode + keterangan singkat 1 baris) -->
+              <div class="loc-topbar">
+                <div class="loc-mode-bar" role="group" aria-label="Mode tampilan Liver-on-Chip">
+                  <button type="button" class="loc-mode-btn" data-loc-mode="chip" aria-pressed="true">Organ-on-Chip</button>
+                  <button type="button" class="loc-mode-btn" data-loc-mode="enzim" aria-pressed="false">Profil Enzim</button>
+                </div>
+                <div class="loc-status-pill" id="loc-status-pill"><b>Perfusi Organoid Neonatal</b> &middot; Set A vs Set B &middot; G:S 0,34</div>
               </div>
 
               <!-- Tombol CTA melayang bawah tengah -->
@@ -3401,11 +3388,11 @@
                 Eksplorasi Fase Hati (Fetal &rarr; Dewasa)
               </button>
 
-              <!-- Legenda kanan bawah -->
+              <!-- Legenda 1 baris kanan bawah -->
               <div class="loc-legend" aria-hidden="true">
-                <div><span class="ll-dot ll-a"></span>Perfusat Set A (Pediatrik &middot; 0&ndash;28 hr)</div>
-                <div><span class="ll-dot ll-b"></span>Kontrol Set B (Dewasa isogenik)</div>
-                <div><span class="ll-line"></span>Jalur sensor 5 enzim &middot; G:S 0,34</div>
+                <span><i class="ll-dot ll-a"></i>Set A</span>
+                <span><i class="ll-dot ll-b"></i>Set B</span>
+                <span><i class="ll-line"></i>5 Enzim</span>
               </div>
             </div>
             <div class="loc-caption">Underprepared Overcaffeinated &middot; Healthon Pharmanova ITB 2026/2027</div>
@@ -6755,9 +6742,9 @@
 
         cvs.addEventListener("click", function (e) {
           var r = cvs.getBoundingClientRect();
-          var dx = (e.clientX - r.left) - r.width * 0.52;
-          var dy = (e.clientY - r.top) - r.height * 0.48;
-          if (Math.hypot(dx, dy) < 120) setLayer("ontogeni");
+          var dx = (e.clientX - r.left) - r.width * 0.50;
+          var dy = (e.clientY - r.top) - r.height * 0.49;
+          if (Math.hypot(dx, dy) < 145) setLayer("ontogeni");
         });
 
         document.querySelectorAll(".loc-mode-btn").forEach(function (btn) {
@@ -6767,13 +6754,11 @@
             document.querySelectorAll(".loc-mode-btn").forEach(function (b) {
               b.setAttribute("aria-pressed", String(b === btn));
             });
-            var ttl = $("loc-hud-title"), dsc = $("loc-hud-desc");
-            if (mode === "enzim") {
-              ttl.textContent = "Pola 5 Enzim Neonatal";
-              dsc.innerHTML = "<b>CYP3A7</b> mendominasi fase neonatus, sementara <b>CYP3A4/5</b>, <b>CYP1A2</b>, dan <b>UGT</b> rendah serta <b>SULT</b> terjaga.";
-            } else {
-              ttl.textContent = "Perfusi Organoid Neonatal";
-              dsc.innerHTML = "Perfusat <b>Set A</b> (pediatrik) dan <b>Set B</b> (dewasa) mengalir ke ruang kultur hati. Gerakkan kursor untuk paralaks, atau ketuk tombol di bawah untuk 5 fase usia.";
+            var pill = document.getElementById("loc-status-pill");
+            if (pill) {
+              pill.innerHTML = mode === "enzim"
+                ? "<b>Pola 5 Enzim Neonatal</b> &middot; CYP3A7 +8,0&times; &middot; G:S 0,34"
+                : "<b>Perfusi Organoid Neonatal</b> &middot; Set A vs Set B &middot; G:S 0,34";
             }
           });
         });
@@ -6808,10 +6793,10 @@
         }
 
         var SALURAN = [
-          { x0: -195, y0: -42, c1x: -115, c1y: -42, c2x: -102, c2y: -12, x1: -56, y1: -8, set: "A" },
-          { x0: -195, y0: 42, c1x: -115, c1y: 42, c2x: -102, c2y: 12, x1: -56, y1: 8, set: "A" },
-          { x0: 195, y0: -38, c1x: 118, c1y: -38, c2x: 100, c2y: -10, x1: 56, y1: -6, set: "B" },
-          { x0: 56, y0: 8, c1x: 102, c1y: 10, c2x: 118, c2y: 40, x1: 195, y1: 40, set: "O" }
+          { x0: -206, y0: -46, c1x: -130, c1y: -46, c2x: -118, c2y: -14, x1: -76, y1: -10, set: "A" },
+          { x0: -206, y0: 46, c1x: -130, c1y: 46, c2x: -118, c2y: 14, x1: -76, y1: 10, set: "A" },
+          { x0: 206, y0: -44, c1x: 130, c1y: -44, c2x: 118, c2y: -12, x1: 76, y1: -8, set: "B" },
+          { x0: 76, y0: 10, c1x: 118, c1y: 12, c2x: 130, c2y: 46, x1: 206, y1: 46, set: "O" }
         ];
 
         var DROPLETS = [];
@@ -6820,28 +6805,28 @@
             ch: di % SALURAN.length,
             ph: (di * 0.137) % 1,
             sp: 0.20 + (di % 5) * 0.038,
-            rad: 2.2 + (di % 3) * 0.85
+            rad: 2.3 + (di % 3) * 0.9
           });
         }
 
         var ENZ_NODES = [
-          { nama: "CYP3A7", val: "+8,0×", ang: -2.35, r: 108, up: true },
-          { nama: "CYP3A4/5", val: "0,25×", ang: -0.78, r: 112, up: false },
-          { nama: "CYP1A2", val: "0,04×", ang: 0.16, r: 118, up: false },
-          { nama: "UGT", val: "0,19×", ang: 1.05, r: 108, up: false },
-          { nama: "SULT", val: "1,00×", ang: 2.38, r: 110, up: true }
+          { nama: "CYP3A7", val: "+8,0×", ang: -2.42, r: 124, up: true },
+          { nama: "CYP3A4/5", val: "0,25×", ang: -0.72, r: 126, up: false },
+          { nama: "CYP1A2", val: "0,04×", ang: 0.14, r: 132, up: false },
+          { nama: "UGT", val: "0,19×", ang: 1.02, r: 124, up: false },
+          { nama: "SULT", val: "1,00×", ang: 2.42, r: 124, up: true }
         ];
 
         var TRACES = [
-          { pts: [[-195, -42], [-228, -42], [-252, -74], [-282, -74]], label: "SET A · PEDIATRIK", set: "A", anc: "right" },
-          { pts: [[-195, 42], [-238, 42], [-266, 76], [-324, 76]], label: "PERFUSAT 0–28 HR", set: "A", anc: "right" },
-          { pts: [[195, -38], [238, -38], [266, -74], [326, -74]], label: "SET B · DEWASA", set: "B", anc: "left" },
-          { pts: [[195, 40], [238, 40], [266, 76], [326, 76]], label: "SENSOR G:S · 0,34", set: "O", anc: "left" }
+          { pts: [[-206, -46], [-254, -46], [-284, -78], [-348, -78]], label: "SET A · PEDIATRIK", set: "A", anc: "right" },
+          { pts: [[-206, 46], [-254, 46], [-284, 78], [-348, 78]], label: "PERFUSAT 0–28 HR", set: "A", anc: "right" },
+          { pts: [[206, -44], [254, -44], [284, -78], [348, -78]], label: "SET B · DEWASA", set: "B", anc: "left" },
+          { pts: [[206, 46], [254, 46], [284, 78], [348, 78]], label: "SENSOR G:S · 0,34", set: "O", anc: "left" }
         ];
 
         function drawLiverOrganoid(sec, tr) {
           ctx.save();
-          var breath = 1 + Math.sin(sec * 1.45) * 0.022;
+          var breath = 1.38 * (1 + Math.sin(sec * 1.45) * 0.024);
           ctx.scale(breath, breath);
 
           /* Kandung empedu lembut di bawah lobus kanan */
@@ -6947,10 +6932,10 @@
           zoomT += (zoomTarget - zoomT) * 0.075;
 
           var tr = isLight();
-          var cx = W * 0.54 + mx * 14;
-          var cy = H * 0.48 + my * 10;
-          var scBase = Math.min(W / 860, H / 410, 1.12);
-          var sc = scBase * (1 + zoomT * 0.34);
+          var cx = W * 0.50 + mx * 14;
+          var cy = H * 0.49 + my * 10;
+          var scBase = Math.min(W / 760, H / 355, 1.30);
+          var sc = scBase * (1 + zoomT * 0.24);
 
           /* 1. Latar panggung optik & kisi mikro-chip */
           ctx.fillStyle = tr ? "#F6EAE0" : "#15071B";
@@ -7035,7 +7020,7 @@
             });
 
             /* 3. Badan Keping Mikrofluidik PDMS/Kaca */
-            rrect(-222, -104, 444, 208, 28);
+            rrect(-234, -118, 468, 236, 30);
             ctx.fillStyle = tr ? "rgba(255, 250, 246, 0.76)" : "rgba(42, 16, 48, 0.44)";
             ctx.fill();
             ctx.lineWidth = 1.5;
@@ -7043,7 +7028,7 @@
             ctx.stroke();
 
             /* Bingkai dalam tipis keping */
-            rrect(-212, -94, 424, 188, 21);
+            rrect(-224, -108, 448, 216, 23);
             ctx.strokeStyle = tr ? "rgba(60, 30, 66, 0.08)" : "rgba(246, 200, 159, 0.10)";
             ctx.lineWidth = 1;
             ctx.stroke();
@@ -7100,20 +7085,20 @@
           }
 
           /* 4. Ruang Kultur Organoid Pusat & Halo Atmosfer */
-          var halo = ctx.createRadialGradient(0, 0, 48, 0, 0, 128);
-          halo.addColorStop(0, "rgba(" + cPeach + ", " + (tr ? "0.26" : "0.20") + ")");
-          halo.addColorStop(0.55, "rgba(" + cRose + ", " + (tr ? "0.14" : "0.16") + ")");
+          var halo = ctx.createRadialGradient(0, 0, 62, 0, 0, 162);
+          halo.addColorStop(0, "rgba(" + cPeach + ", " + (tr ? "0.28" : "0.22") + ")");
+          halo.addColorStop(0.55, "rgba(" + cRose + ", " + (tr ? "0.14" : "0.18") + ")");
           halo.addColorStop(1, "rgba(" + cRose + ", 0)");
           ctx.fillStyle = halo;
           ctx.beginPath();
-          ctx.arc(0, 0, 128, 0, Math.PI * 2);
+          ctx.arc(0, 0, 162, 0, Math.PI * 2);
           ctx.fill();
 
           /* Cincin kalibrasi berputar pelan */
           ctx.save();
           ctx.rotate(sec * 0.14);
           ctx.beginPath();
-          ctx.arc(0, 0, 82, 0, Math.PI * 2);
+          ctx.arc(0, 0, 105, 0, Math.PI * 2);
           ctx.setLineDash([7, 9]);
           ctx.strokeStyle = "rgba(" + cPeach + ", " + (tr ? "0.42" : "0.34") + ")";
           ctx.lineWidth = 1.4;
@@ -7124,7 +7109,7 @@
           ctx.save();
           ctx.rotate(-sec * 0.10);
           ctx.beginPath();
-          ctx.arc(0, 0, 72, 0, Math.PI * 2);
+          ctx.arc(0, 0, 94, 0, Math.PI * 2);
           ctx.setLineDash([2, 8]);
           ctx.strokeStyle = "rgba(" + cRose + ", " + (tr ? "0.38" : "0.34") + ")";
           ctx.lineWidth = 1.3;
@@ -7132,13 +7117,13 @@
           ctx.restore();
           ctx.setLineDash([]);
 
-          /* Ruang kultur bulat */
+          /* Ruang kultur bulat (besar & jelas) */
           ctx.beginPath();
-          ctx.arc(0, 0, 62, 0, Math.PI * 2);
+          ctx.arc(0, 0, 82, 0, Math.PI * 2);
           ctx.fillStyle = tr ? "rgba(255, 250, 246, 0.92)" : "rgba(25, 9, 30, 0.90)";
           ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "rgba(" + cPeach + ", " + (tr ? "0.68" : "0.65") + ")";
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "rgba(" + cPeach + ", " + (tr ? "0.68" : "0.68") + ")";
           ctx.stroke();
 
           /* Organoid hati neonatal bercahaya di tengah chamber */
@@ -7150,11 +7135,11 @@
           ctx.globalAlpha = enzAlp;
           ENZ_NODES.forEach(function (en, ei) {
             var a = en.ang + Math.sin(sec * 0.45 + ei) * 0.05;
-            var rr = en.r + (1 - zoomT) * 18;
+            var rr = en.r + (1 - zoomT) * 14;
             var nx = Math.cos(a) * rr;
             var ny = Math.sin(a) * rr;
-            var sx = Math.cos(a) * 64;
-            var sy = Math.sin(a) * 64;
+            var sx = Math.cos(a) * 84;
+            var sy = Math.sin(a) * 84;
             var col = en.up ? cPeach : cRose;
 
             ctx.beginPath();
