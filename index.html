@@ -255,6 +255,13 @@
       justify-content: center;
       background: rgba(21, 7, 25, 0.55);
     }
+    .gate-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .gate-right h2 {
       margin: 0;
       font-size: 28px;
@@ -1947,6 +1954,283 @@
     }
     .kertas-kaki span:first-child { font-weight: 700; color: #8C2F46; letter-spacing: 0.04em; }
 
+    /* ================================================================
+       PENGALIH MODE TAMPILAN (GELAP UTAMA / TERANG OPSIONAL)
+       ================================================================ */
+    .tema-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(60, 30, 66, 0.44);
+      border: 1px solid var(--garis);
+      flex: none;
+    }
+    .tema-btn {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teks-2);
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      line-height: 1.25;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tema-btn svg { width: 12.5px; height: 12.5px; flex: none; }
+    .tema-btn:hover { color: var(--krem); }
+    .tema-btn[aria-pressed="true"] {
+      background: var(--peach);
+      color: var(--ungu);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(7, 1, 10, 0.28);
+    }
+
+    html.light {
+      --peach: #9E4359;
+      --rose: #B35C6E;
+      --ungu: #3C1E42;
+      --krem: #2B1231;
+      --canvas: #FBF4ED;
+      --canvas-2: #F4E8DC;
+      --kaca: rgba(255, 250, 246, 0.88);
+      --kaca-dalam: rgba(247, 234, 218, 0.72);
+      --kaca-hover: rgba(179, 92, 110, 0.09);
+      --garis: rgba(60, 30, 66, 0.13);
+      --garis-terang: rgba(179, 92, 110, 0.34);
+      --teks-2: rgba(53, 24, 47, 0.78);
+      --teks-3: rgba(110, 69, 87, 0.72);
+      --bayang-lembut: 0 10px 28px rgba(60, 30, 66, 0.08);
+      --bayang: 0 22px 54px rgba(60, 30, 66, 0.13);
+      --grad: linear-gradient(135deg, #D28B5B 0%, #B35C6E 50%, #3C1E42 100%);
+      --grad-terang: linear-gradient(135deg, #B35C6E 0%, #8E374C 54%, #3C1E42 100%);
+      --grad-halo: linear-gradient(135deg, rgba(246, 200, 159, 0.34) 0%, rgba(179, 92, 110, 0.16) 55%, rgba(60, 30, 66, 0.07) 100%);
+    }
+    html.light body {
+      color: var(--krem);
+      background:
+        radial-gradient(1150px 780px at 12% -10%, rgba(246, 200, 159, 0.44), transparent 62%),
+        radial-gradient(1000px 720px at 95% 6%, rgba(179, 92, 110, 0.14), transparent 60%),
+        radial-gradient(1000px 800px at 50% 114%, rgba(230, 164, 180, 0.22), transparent 64%),
+        var(--canvas);
+    }
+    html.light :focus-visible { outline-color: #8E374C; }
+
+    html.light .tema-switch { background: rgba(60, 30, 66, 0.07); border-color: rgba(60, 30, 66, 0.16); }
+    html.light .tema-btn[aria-pressed="true"] {
+      background: #3C1E42;
+      color: #FBEFE4;
+      box-shadow: 0 2px 8px rgba(60, 30, 66, 0.18);
+    }
+
+    /* Halaman Pembuka / Gate (Terang) */
+    html.light .gate-waves { opacity: 0.62; }
+    html.light .gate-card {
+      background: rgba(255, 251, 247, 0.92);
+      border-color: rgba(60, 30, 66, 0.14);
+      box-shadow: 0 26px 70px rgba(60, 30, 66, 0.14);
+    }
+    html.light .gate-left {
+      background:
+        radial-gradient(560px 420px at 14% 12%, rgba(246, 200, 159, 0.48), transparent 62%),
+        radial-gradient(520px 420px at 88% 92%, rgba(179, 92, 110, 0.18), transparent 62%),
+        linear-gradient(155deg, #FBF2E8 0%, #F3E1D3 100%);
+      border-right-color: rgba(60, 30, 66, 0.11);
+    }
+    html.light .gate-brand img { filter: drop-shadow(0 4px 10px rgba(60, 30, 66, 0.16)); }
+    html.light .gate-eyebrow { color: #6E4557; border-left-color: #B35C6E; }
+    html.light .gate-eyebrow b { color: #3C1E42; }
+    html.light .gate-hero p { color: rgba(53, 24, 47, 0.80); }
+    html.light .gf-item { color: rgba(53, 24, 47, 0.90); }
+    html.light .gf-ico { background: rgba(179, 92, 110, 0.11); border-color: rgba(179, 92, 110, 0.24); color: #8C2F46; }
+    html.light .gate-ripple-wrap { border-top-color: rgba(60, 30, 66, 0.12); color: rgba(94, 52, 74, 0.80); }
+    html.light .pulse-dot { background: #B35C6E; }
+    html.light .pulse-dot::after { border-color: #B35C6E; }
+    html.light .gate-right { background: rgba(255, 252, 249, 0.94); }
+    html.light .gate-right .sub-login { color: #6E4557; }
+    html.light .field label { color: #35182F; }
+    html.light .gate-input { color: #2B1231; background: rgba(255, 255, 255, 0.88); border-color: rgba(60, 30, 66, 0.18); }
+    html.light .gate-input::placeholder { color: rgba(110, 69, 87, 0.50); }
+    html.light .gate-input:focus { background: #FFFFFF; border-color: #B35C6E; box-shadow: 0 0 0 3px rgba(179, 92, 110, 0.16); }
+    html.light .pw-toggle { color: #6E4557; }
+    html.light .pw-toggle:hover { color: #3C1E42; }
+    html.light .btn-login { color: #FFF9F4; box-shadow: 0 10px 26px rgba(179, 92, 110, 0.26); }
+    html.light .gate-div { color: rgba(110, 69, 87, 0.72); }
+    html.light .gate-div::before, html.light .gate-div::after { background: rgba(60, 30, 66, 0.14); }
+    html.light .btn-demo {
+      color: #3C1E42;
+      background: linear-gradient(135deg, rgba(246, 200, 159, 0.48) 0%, rgba(179, 92, 110, 0.16) 100%);
+      border-color: rgba(179, 92, 110, 0.34);
+    }
+    html.light .btn-demo:hover {
+      border-color: #8C2F46;
+      background: linear-gradient(135deg, rgba(246, 200, 159, 0.68) 0%, rgba(179, 92, 110, 0.24) 100%);
+    }
+    html.light .demo-creds { color: #6E4557; }
+    html.light .demo-creds code { background: rgba(179, 92, 110, 0.12); color: #8C2F46; }
+    html.light .gate-err { color: #7C1D35; background: rgba(179, 92, 110, 0.14); border-color: #B35C6E; }
+    html.light .gate-note { background: rgba(247, 234, 218, 0.68); border-color: rgba(60, 30, 66, 0.12); color: #4E2A48; }
+    @media (max-width: 880px) { html.light .gate-left { border-bottom-color: rgba(60, 30, 66, 0.12); } }
+
+    /* Bilah Atas & Navigasi (Terang) */
+    html.light .topbar { background: rgba(251, 244, 237, 0.90); border-bottom-color: rgba(60, 30, 66, 0.12); }
+    html.light .brand img { filter: drop-shadow(0 3px 8px rgba(60, 30, 66, 0.14)); }
+    html.light .brand .sub { color: #6E4557; opacity: 1; }
+    html.light .nav-layers { background: rgba(60, 30, 66, 0.06); border-color: rgba(60, 30, 66, 0.12); }
+    html.light .nav-tab { color: #5B384F; }
+    html.light .nav-tab:hover { color: #2B1231; background: rgba(179, 92, 110, 0.09); }
+    html.light .nav-tab[aria-selected="true"] {
+      color: #3C1E42;
+      background: #FFFFFF;
+      box-shadow: inset 0 0 0 1px rgba(179, 92, 110, 0.30), 0 2px 6px rgba(60, 30, 66, 0.08);
+    }
+    html.light .sim-tetap { background: #3C1E42; color: #FBEFE4; }
+    html.light .sim-tetap::before { background: #F6C89F; }
+    html.light .pill-status { background: rgba(255, 250, 246, 0.88); border-color: rgba(60, 30, 66, 0.15); color: #5B384F; }
+    html.light .pill-status .dot { background: #B35C6E; box-shadow: 0 0 0 3px rgba(179, 92, 110, 0.18); }
+    html.light .btn-exit { color: #3C1E42; background: rgba(255, 250, 246, 0.88); border-color: rgba(60, 30, 66, 0.16); }
+    html.light .btn-exit:hover { border-color: #B35C6E; background: rgba(179, 92, 110, 0.10); color: #2B1231; }
+
+    /* Panel, Kartu, Tabel & Lencana (Terang) */
+    html.light .panel::before { background: linear-gradient(90deg, transparent, rgba(179, 92, 110, 0.25), transparent); }
+    html.light .wm { color: rgba(179, 92, 110, 0.08); }
+    html.light .no { color: #8C2F46; background: rgba(179, 92, 110, 0.12); border-color: rgba(179, 92, 110, 0.28); }
+    html.light .sub2, html.light .kecil { color: #6E4557; }
+    html.light .lbl-sim { background: #3C1E42; color: #FBEFE4; }
+    html.light .l-pub { color: #8C2F46; }
+    html.light .l-tim { color: #6E4557; }
+    html.light .kartu-sk .kb { background: rgba(179, 92, 110, 0.12); color: #8C2F46; border-color: rgba(60, 30, 66, 0.16); }
+    html.light .kartu-sk .ket { color: #6E4557; }
+    html.light .kartu-sk .pil { border-color: rgba(179, 92, 110, 0.34); color: #8C2F46; }
+    html.light .kartu-sk[aria-pressed="true"] {
+      background: var(--grad-halo);
+      border-color: #B35C6E;
+      box-shadow: 0 10px 26px rgba(60, 30, 66, 0.12), 0 0 0 1px rgba(179, 92, 110, 0.24);
+    }
+    html.light .kartu-sk[aria-pressed="true"] .kb { background: #3C1E42; color: #FBEFE4; border-color: #3C1E42; }
+    html.light .kartu-sk[aria-pressed="true"] .pil { background: rgba(179, 92, 110, 0.14); color: #3C1E42; }
+
+    html.light .sum-row,
+    html.light .meta-chip,
+    html.light .kotak-r,
+    html.light .alasan li,
+    html.light .kartu-info,
+    html.light .mk-f,
+    html.light .mk-fase-ket,
+    html.light .mk-enz,
+    html.light .mk-fase-grup,
+    html.light .ap-kotak,
+    html.light .pk-rasio,
+    html.light .cak-putus,
+    html.light .grup,
+    html.light .ref-pill,
+    html.light .lk,
+    html.light .mk-step {
+      background: rgba(255, 250, 245, 0.80);
+      border-color: rgba(60, 30, 66, 0.13);
+    }
+    html.light .masukan tr.baris-m td {
+      background: rgba(255, 252, 249, 0.88);
+      border-top-color: rgba(60, 30, 66, 0.11);
+      border-bottom-color: rgba(60, 30, 66, 0.11);
+    }
+    html.light .masukan tr.baris-m td:first-child { border-left-color: rgba(60, 30, 66, 0.11); }
+    html.light .masukan tr.baris-m td:last-child { border-right-color: rgba(60, 30, 66, 0.11); }
+    html.light .tb td, html.light .rj-baris { border-color: rgba(60, 30, 66, 0.10); }
+    html.light .sum-row .nm small,
+    html.light .masukan .nm small,
+    html.light .metrik .un { color: #6E4557; }
+    html.light input, html.light select { color: #2B1231; background: #FFFFFF; border-color: rgba(60, 30, 66, 0.20); }
+    html.light pre.coa { background: rgba(247, 234, 218, 0.62); color: #2B1231; border-color: rgba(60, 30, 66, 0.14); }
+    html.light .cap { border-color: #8C2F46; color: #8C2F46; }
+    html.light .metrik { background: linear-gradient(145deg, rgba(246, 200, 159, 0.30), rgba(255, 252, 249, 0.90)); }
+    html.light .st-ok { background: #F6C89F; color: #3C1E42; }
+    html.light .st-no { background: rgba(179, 92, 110, 0.15); color: #8C2F46; border-color: #B35C6E; }
+    html.light .p-LOLOS { background: linear-gradient(135deg, #F6C89F, #E9AE84); color: #3C1E42; box-shadow: inset 0 0 0 1px rgba(179, 92, 110, 0.22); }
+    html.light .p-DITAHAN { background: linear-gradient(135deg, #B35C6E, #8C2F46); color: #FFF9F4; }
+    html.light .p-DITOLAK { background: #3C1E42; color: #FBEFE4; border-color: #E6A4B4; }
+    html.light .tolak { background: rgba(179, 92, 110, 0.10); }
+    html.light .tetap { border-left-color: #B35C6E; background: linear-gradient(90deg, rgba(246, 200, 159, 0.34), transparent); }
+    html.light button.aksi { color: #FFF9F4; box-shadow: 0 6px 18px rgba(140, 47, 70, 0.24); }
+    html.light button.aksi2 { background: rgba(255, 250, 246, 0.90); color: #3C1E42; border-color: rgba(60, 30, 66, 0.20); }
+    html.light button.aksi2:hover { background: rgba(246, 200, 159, 0.30); border-color: #B35C6E; }
+    html.light .tanda-ok { background: rgba(246, 200, 159, 0.48); color: #3C1E42; }
+    html.light .tanda-no { background: rgba(179, 92, 110, 0.16); color: #8C2F46; }
+    html.light .bib li { color: rgba(53, 24, 47, 0.88); }
+    html.light .seg { background: rgba(60, 30, 66, 0.06); border-color: rgba(60, 30, 66, 0.14); }
+    html.light .seg-btn[aria-pressed="true"] { background: #FFFFFF; color: #3C1E42; box-shadow: 0 2px 6px rgba(60, 30, 66, 0.10); }
+
+    /* Beranda Koverflow & Mikroskop Zoom-In (Terang) */
+    html.light .cf-kartu.pusat {
+      border-color: rgba(179, 92, 110, 0.34);
+      background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
+      box-shadow: 0 24px 52px -26px rgba(60, 30, 66, 0.26);
+    }
+    html.light .cf-kartu .cf-sinar {
+      background:
+        radial-gradient(320px 220px at 50% 46%, rgba(246, 200, 159, 0.36), transparent 70%),
+        radial-gradient(280px 150px at 50% 86%, rgba(179, 92, 110, 0.14), transparent 72%);
+    }
+    html.light .cf-nama { color: #6E4557; }
+    html.light .cf-nama b { color: #3C1E42; }
+    html.light .cf-lup { color: #5B384F; }
+    html.light .cf-nav {
+      background: rgba(255, 250, 246, 0.92);
+      color: #3C1E42;
+      border-color: rgba(60, 30, 66, 0.16);
+      box-shadow: 0 4px 14px rgba(60, 30, 66, 0.12);
+    }
+    html.light .cf-nav:hover { background: #FFFFFF; border-color: #B35C6E; }
+    html.light .pedestal-ring { border-color: rgba(179, 92, 110, 0.24); }
+    html.light .pedestal-inner { background: radial-gradient(closest-side, rgba(179, 92, 110, 0.14), transparent 78%); }
+    html.light .artifact-shadow { background: radial-gradient(closest-side, rgba(60, 30, 66, 0.22), transparent); }
+    html.light svg.liver-svg { filter: drop-shadow(0 14px 24px rgba(60, 30, 66, 0.24)); }
+    html.light .lk:hover, html.light .mk-step:hover { border-color: #B35C6E; background: rgba(246, 200, 159, 0.26); color: #2B1231; }
+    html.light .lk i { color: #8C2F46; border-color: rgba(179, 92, 110, 0.36); background: rgba(246, 200, 159, 0.28); }
+    html.light .lk-garis, html.light .mk-garis { background: rgba(179, 92, 110, 0.28); }
+    html.light .mk-fase:hover { background: rgba(179, 92, 110, 0.10); }
+    html.light .mk-fase.kini { color: #FFF9F4; }
+    html.light .mk-step.kini { border-color: #B35C6E; background: rgba(246, 200, 159, 0.32); color: #2B1231; }
+    html.light .mk-step .mk-n { color: #8C2F46; border-color: rgba(179, 92, 110, 0.36); }
+    html.light .mk-step.kini .mk-n { color: #FFF9F4; }
+    html.light .mikro-vp {
+      --peach: #F6C89F;
+      --krem: #FBEFE4;
+      background:
+        radial-gradient(400px 300px at 50% 46%, rgba(246, 200, 159, 0.15), transparent 72%),
+        #230D29;
+      border-color: rgba(60, 30, 66, 0.26);
+      box-shadow: inset 0 0 0 1px rgba(246, 200, 159, 0.12), 0 14px 32px rgba(60, 30, 66, 0.16);
+    }
+    html.light .mikro-vp .mk-hint { background: rgba(45, 19, 51, 0.84); border-color: rgba(246, 200, 159, 0.26); color: #F6C89F; }
+    html.light .mk-zona { background: rgba(246, 200, 159, 0.24); border-color: rgba(179, 92, 110, 0.28); }
+    html.light .mk-zona-x { border-color: rgba(179, 92, 110, 0.34); color: #3C1E42; }
+    html.light .mk-zona-x:hover { background: rgba(179, 92, 110, 0.14); border-color: #8C2F46; }
+    html.light .zd-isi { scrollbar-color: rgba(179, 92, 110, 0.36) transparent; }
+    html.light .zd-isi::-webkit-scrollbar-thumb { background: rgba(179, 92, 110, 0.36); }
+
+    /* Jembatan PK, Cakupan, Rujukan, Laci & Kertas CoA (Terang) */
+    html.light .ap-kotak.akhir { background: linear-gradient(145deg, rgba(246, 200, 159, 0.34), rgba(255, 250, 245, 0.90)); border-color: rgba(179, 92, 110, 0.34); }
+    html.light .ap-panah { color: #8C2F46; opacity: 0.72; }
+    html.light .b2-rel { background: rgba(60, 30, 66, 0.08); }
+    html.light .b2-neo { background: linear-gradient(90deg, #C98A55, #E4AE7F); }
+    html.light .b2-dws { background: linear-gradient(90deg, #B35C6E, #CE8797); }
+    html.light .cak-hati { background: linear-gradient(90deg, #E8B185, #F6C89F); color: #3C1E42; }
+    html.light .cak-lain { background: rgba(179, 92, 110, 0.14); color: #3C1E42; }
+    html.light .grup > summary:hover { background: rgba(179, 92, 110, 0.06); }
+    html.light .drawer-scrim { background: rgba(43, 18, 49, 0.34); }
+    html.light .drawer { background: #FBF4ED; box-shadow: -20px 0 60px rgba(60, 30, 66, 0.18); }
+    html.light .drawer-tutup:hover { background: rgba(179, 92, 110, 0.12); color: #3C1E42; }
+    html.light .kertas { box-shadow: 0 18px 46px rgba(60, 30, 66, 0.14); border: 1px solid rgba(60, 30, 66, 0.14); }
+    html.light footer { color: #6E4557; }
+
     /* ---- Cetak / simpan PDF: hanya kertas CoA ---- */
     @media print {
       @page { margin: 12mm; }
@@ -2120,6 +2404,23 @@
       font-size: 11.5px;
       color: rgba(251, 239, 228, 0.56);
     }
+    html.light #intro-opening { background: #FBF4ED; }
+    html.light .intro-badge {
+      background: rgba(255, 250, 246, 0.90);
+      border-color: rgba(179, 92, 110, 0.30);
+      color: #8C2F46;
+      box-shadow: 0 4px 18px rgba(179, 92, 110, 0.14);
+    }
+    html.light .intro-dot { background: #B35C6E; box-shadow: 0 0 10px rgba(179, 92, 110, 0.55); }
+    html.light .intro-dot::after { background: #B35C6E; }
+    html.light .intro-logo-wrap {
+      background: radial-gradient(closest-side, rgba(246, 200, 159, 0.48), rgba(179, 92, 110, 0.12) 55%, transparent 78%);
+    }
+    html.light .intro-logo-wrap img { filter: drop-shadow(0 8px 22px rgba(60, 30, 66, 0.18)); }
+    html.light .intro-motto { color: #4E2A48; }
+    html.light .intro-btn { color: #FFF9F4; box-shadow: 0 12px 28px rgba(179, 92, 110, 0.26); }
+    html.light .intro-prog { background: rgba(60, 30, 66, 0.14); }
+    html.light .intro-foot { color: #6E4557; }
     @media (prefers-reduced-motion: reduce) {
       #intro-opening, .intro-card, .intro-prog i { transition-duration: 0.01ms !important; }
       .intro-dot { animation: none !important; }
@@ -2211,7 +2512,19 @@
 
       <!-- Kanan: Info Login Akun Demo -->
       <div class="gate-right">
-        <h2>Masuk</h2>
+        <div class="gate-head-row">
+          <h2>Masuk</h2>
+          <div class="tema-switch" role="group" aria-label="Pilih mode tampilan">
+            <button type="button" class="tema-btn" data-tema="dark" aria-pressed="true" title="Mode gelap (tampilan utama)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Gelap</span>
+            </button>
+            <button type="button" class="tema-btn" data-tema="light" aria-pressed="false" title="Aktifkan mode terang">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>
+              <span>Terang</span>
+            </button>
+          </div>
+        </div>
         <div class="sub-login">Untuk peneliti, panel juri, dan verifikasi bets simulasi.</div>
 
         <form id="login-form" novalidate>
@@ -2279,6 +2592,16 @@
         </nav>
 
         <div class="nav-right">
+          <div class="tema-switch" role="group" aria-label="Pilih mode tampilan">
+            <button type="button" class="tema-btn" data-tema="dark" aria-pressed="true" title="Mode gelap (tampilan utama)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Gelap</span>
+            </button>
+            <button type="button" class="tema-btn" data-tema="light" aria-pressed="false" title="Aktifkan mode terang">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>
+              <span>Terang</span>
+            </button>
+          </div>
           <span class="sim-tetap">SIMULASI</span>
           <span class="pill-status"><span class="dot"></span> <span id="pill-user">demo</span> &middot; <span id="pill-bets">NH-SIM-001</span> &middot; <span id="pill-put">LOLOS</span></span>
           <button type="button" class="btn-exit" id="btn-exit" title="Kembali ke halaman pembuka">
@@ -2859,6 +3182,31 @@
       var _kosong = { innerHTML: "", textContent: "", value: "", style: {}, classList: { add: function () {}, remove: function () {}, toggle: function () {} }, setAttribute: function () {}, addEventListener: function () {}, appendChild: function () {}, focus: function () {} };
       function $(id) { return document.getElementById(id) || _kosong; }
       var C = { peach: "#F6C89F", rose: "#B35C6E", ungu: "#3C1E42", krem: "#FBEFE4", lembut: "#E6A4B4", canvasRing: "#1F0C25" };
+      function isLight() { return document.documentElement.classList.contains("light"); }
+      function svgPal() {
+        if (!isLight()) {
+          return {
+            peach: C.peach, soft: "#E6A4B4", ungu: C.ungu, krem: C.krem, sub: C.peach,
+            canvasRing: C.canvasRing, gridMinor: "rgba(246,200,159,.10)", gridMajor: "rgba(251,239,228,.34)",
+            midLabel: "rgba(251,239,228,.6)", band: "rgba(246,200,159,.055)", rail: "rgba(246,200,159,.14)",
+            win: "rgba(246,200,159,.16)", badgeOk: "rgba(246,200,159,.18)", badgeNo: "rgba(230,164,180,.16)",
+            badgeOkInk: C.peach, failStroke: "#E6A4B4", failBg: "rgba(230,164,180,.18)",
+            failTxt: C.krem, passFill: C.peach, passTxt: C.ungu, ptFill: C.krem
+          };
+        }
+        return {
+          peach: "#8C2F46", soft: "#B35C6E", ungu: "#FBEFE4", krem: "#2B1231", sub: "#6E4557",
+          canvasRing: "#FBF4ED", gridMinor: "rgba(60,30,66,.10)", gridMajor: "rgba(60,30,66,.34)",
+          midLabel: "rgba(60,30,66,.68)", band: "rgba(179,92,110,.08)", rail: "rgba(60,30,66,.14)",
+          win: "rgba(246,200,159,.52)", badgeOk: "rgba(246,200,159,.48)", badgeNo: "rgba(179,92,110,.16)",
+          badgeOkInk: "#3C1E42", failStroke: "#B35C6E", failBg: "rgba(179,92,110,.15)",
+          failTxt: "#8C2F46", passFill: "#3C1E42", passTxt: "#FBEFE4", ptFill: "#8C2F46"
+        };
+      }
+      var _brandEl = document.querySelector(".brand img");
+      var _kopEl = document.querySelector(".kop-logo");
+      var LOGO_DARK = _brandEl ? _brandEl.src : "";
+      var LOGO_LIGHT = _kopEl ? _kopEl.src : LOGO_DARK;
 
       function f(x, d) {
         if (!isFinite(x)) return "–";
@@ -2897,7 +3245,8 @@
         lens: 0,
         zona: null,
         enz: null,
-        unlocked: false
+        unlocked: false,
+        tema: "dark"
       };
 
       /* ---------- Opening Login Gate ---------- */
@@ -3005,6 +3354,7 @@
 
         function gambarChip(cx, cy, sc, alp, perfU, glowA) {
           if (alp <= 0.01) return;
+          var tr = isLight();
           ctx.save();
           ctx.translate(cx, cy);
           ctx.scale(sc, sc);
@@ -3013,20 +3363,20 @@
           var cw = 248, ch = 118, r = 20;
           /* Badan keping mikrofluidik kaca/PDMS */
           kotakBulat(-cw / 2, -ch / 2, cw, ch, r);
-          ctx.fillStyle = "rgba(42, 16, 48, 0.62)";
+          ctx.fillStyle = tr ? "rgba(255, 250, 245, 0.90)" : "rgba(42, 16, 48, 0.62)";
           ctx.fill();
           ctx.lineWidth = 1.4;
-          ctx.strokeStyle = "rgba(246, 200, 159, 0.46)";
+          ctx.strokeStyle = tr ? "rgba(179, 92, 110, 0.50)" : "rgba(246, 200, 159, 0.46)";
           ctx.stroke();
 
           /* Label tipis chip di bawah keping saat fase perfusi */
           ctx.font = '600 10.5px "IBM Plex Mono", monospace';
           ctx.textAlign = "center";
-          ctx.fillStyle = "rgba(246, 200, 159, 0.72)";
+          ctx.fillStyle = tr ? "rgba(140, 47, 70, 0.78)" : "rgba(246, 200, 159, 0.72)";
           ctx.fillText("LIVER-ON-CHIP PERFUSION", 0, ch / 2 + 24);
 
           /* Tanda sudut kalibrasi keping */
-          ctx.strokeStyle = "rgba(179, 92, 110, 0.45)";
+          ctx.strokeStyle = tr ? "rgba(179, 92, 110, 0.42)" : "rgba(179, 92, 110, 0.45)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(-cw / 2 + 12, -ch / 2 + 10); ctx.lineTo(-cw / 2 + 24, -ch / 2 + 10);
@@ -3034,23 +3384,25 @@
           ctx.stroke();
 
           /* Saluran mikrofluidik kiri (Set A) & kanan (Set B) ke ruang kultur organoid */
+          var cA = tr ? "198, 124, 68" : "246, 200, 159";
+          var cB = tr ? "140, 47, 70" : "179, 92, 110";
           var jalur = [
-            { x0: -102, y0: -24, x1: 0, y1: 0, col: "246, 200, 159" },
-            { x0: -102, y0: 24, x1: 0, y1: 0, col: "246, 200, 159" },
-            { x0: 102, y0: 0, x1: 0, y1: 0, col: "179, 92, 110" }
+            { x0: -102, y0: -24, x1: 0, y1: 0, col: cA },
+            { x0: -102, y0: 24, x1: 0, y1: 0, col: cA },
+            { x0: 102, y0: 0, x1: 0, y1: 0, col: cB }
           ];
           jalur.forEach(function (j) {
             ctx.beginPath();
             ctx.moveTo(j.x0, j.y0);
             ctx.bezierCurveTo((j.x0 + j.x1) * 0.5, j.y0, (j.x0 + j.x1) * 0.5, j.y1, j.x1, j.y1);
-            ctx.strokeStyle = "rgba(" + j.col + ", 0.25)";
+            ctx.strokeStyle = "rgba(" + j.col + ", " + (tr ? "0.32" : "0.25") + ")";
             ctx.lineWidth = 3;
             ctx.stroke();
 
             /* Port inlet/outlet */
             ctx.beginPath();
             ctx.arc(j.x0, j.y0, 5.5, 0, Math.PI * 2);
-            ctx.fillStyle = "#19091E";
+            ctx.fillStyle = tr ? "#FBF4ED" : "#19091E";
             ctx.fill();
             ctx.lineWidth = 1.6;
             ctx.strokeStyle = "rgba(" + j.col + ", 0.85)";
@@ -3088,10 +3440,10 @@
           /* Ruang kultur hepatosit pusat chip */
           ctx.beginPath();
           ctx.arc(0, 0, 27, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(25, 9, 30, 0.88)";
+          ctx.fillStyle = tr ? "rgba(251, 244, 237, 0.96)" : "rgba(25, 9, 30, 0.88)";
           ctx.fill();
           ctx.lineWidth = 1.6;
-          ctx.strokeStyle = "rgba(246, 200, 159, " + (0.45 + 0.5 * glowA) + ")";
+          ctx.strokeStyle = "rgba(" + (tr ? "140, 47, 70" : "246, 200, 159") + ", " + (0.45 + 0.5 * glowA) + ")";
           ctx.stroke();
 
           /* Siluet mini organoid hati bercahaya di tengah chamber */
@@ -3101,7 +3453,7 @@
           ctx.bezierCurveTo(9, -8, 16, -9, 15, -2);
           ctx.bezierCurveTo(14, 3, 5, 5, 1, 7);
           ctx.bezierCurveTo(-4, 11, -12, 11, -14, 4);
-          ctx.fillStyle = "rgba(246, 200, 159, " + (0.28 + 0.65 * glowA) + ")";
+          ctx.fillStyle = "rgba(" + (tr ? "179, 92, 110" : "246, 200, 159") + ", " + (0.28 + 0.65 * glowA) + ")";
           ctx.fill();
           ctx.restore();
         }
@@ -3124,14 +3476,15 @@
           var t = now - t0;
           if (W !== window.innerWidth || H !== window.innerHeight) ukur();
           var cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.56;
+          var tr = isLight();
 
-          ctx.fillStyle = "#19091E";
+          ctx.fillStyle = tr ? "#FBF4ED" : "#19091E";
           ctx.fillRect(0, 0, W, H);
 
           /* Pendar latar halus */
           var bgG = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.45);
-          bgG.addColorStop(0, "rgba(179, 92, 110, 0.18)");
-          bgG.addColorStop(1, "rgba(25, 9, 30, 0)");
+          bgG.addColorStop(0, tr ? "rgba(246, 200, 159, 0.34)" : "rgba(179, 92, 110, 0.18)");
+          bgG.addColorStop(1, tr ? "rgba(251, 244, 237, 0)" : "rgba(25, 9, 30, 0)");
           ctx.fillStyle = bgG;
           ctx.fillRect(0, 0, W, H);
 
@@ -3152,7 +3505,7 @@
             var fl = Math.max(0, 1 - dt / 880);
             if (fl > 0) {
               var fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 165);
-              fg.addColorStop(0, "rgba(246, 200, 159, " + (0.42 * fl) + ")");
+              fg.addColorStop(0, "rgba(" + (tr ? "246, 200, 159" : "246, 200, 159") + ", " + ((tr ? 0.55 : 0.42) * fl) + ")");
               fg.addColorStop(0.55, "rgba(179, 92, 110, " + (0.20 * fl) + ")");
               fg.addColorStop(1, "rgba(60, 30, 66, 0)");
               ctx.fillStyle = fg;
@@ -3165,8 +3518,8 @@
               if (rt <= 0 || rt >= RIPPLE_DUR) continue;
               var pr = rt / RIPPLE_DUR;
               var rad = 14 + easeOut3(pr) * maxR;
-              var alp = Math.pow(1 - pr, 1.65) * 0.78;
-              gambarRiak(cx, cy, rad, alp, n % 2 === 0 ? "246, 200, 159" : "179, 92, 110");
+              var alp = Math.pow(1 - pr, 1.65) * (tr ? 0.62 : 0.78);
+              gambarRiak(cx, cy, rad, alp, n % 2 === 0 ? (tr ? "198, 124, 68" : "246, 200, 159") : (tr ? "140, 47, 70" : "179, 92, 110"));
             }
 
             /* Partikel bio-fluoresen lembut */
@@ -3177,7 +3530,9 @@
               if (pa <= 0) continue;
               var px = cx + pt.vx * sec;
               var py = cy + pt.vy * sec + 180 * sec * sec;
-              ctx.fillStyle = pt.rose ? "rgba(179, 92, 110, " + pa + ")" : "rgba(246, 200, 159, " + pa + ")";
+              ctx.fillStyle = pt.rose
+                ? "rgba(" + (tr ? "140, 47, 70" : "179, 92, 110") + ", " + pa + ")"
+                : "rgba(" + (tr ? "198, 124, 68" : "246, 200, 159") + ", " + pa + ")";
               ctx.beginPath();
               ctx.arc(px, py, pt.r * (0.55 + 0.45 * pa), 0, Math.PI * 2);
               ctx.fill();
@@ -3266,6 +3621,32 @@
       });
 
       $("btn-exit").addEventListener("click", keluarKePembuka);
+
+      function setTema(mode) {
+        var m = mode === "light" ? "light" : "dark";
+        S.tema = m;
+        document.documentElement.classList.toggle("light", m === "light");
+        document.documentElement.classList.toggle("dark", m !== "light");
+        document.querySelectorAll(".tema-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.tema === m));
+        });
+        var logoSrc = m === "light" ? LOGO_LIGHT : LOGO_DARK;
+        if (logoSrc) {
+          [".gate-brand img", ".brand img", "#intro-logo-img"].forEach(function (sel) {
+            var el = document.querySelector(sel);
+            if (el) el.src = logoSrc;
+          });
+        }
+        renderAnalisis();
+        renderPK();
+        renderCakupan();
+        $("pm-svg").innerHTML = svgPmini();
+        gerakPmini();
+      }
+      document.addEventListener("click", function (e) {
+        var tb = e.target && e.target.closest ? e.target.closest(".tema-btn") : null;
+        if (tb && tb.dataset.tema) setTema(tb.dataset.tema);
+      });
 
       /* ---------- Multi-Layer Navigation ---------- */
       var LAYERS = ["beranda", "ringkasan", "input", "pk", "rujukan"];
@@ -3369,6 +3750,7 @@
       /* ---------- Modul 1: Panel Pola (Sumbu Log) ---------- */
       /* ---------- Panel pola: lollipop pada sumbu log ---------- */
       function svgPola(pola, t) {
+        var P = svgPal();
         var W = 980, rowH = 56, top = 34, H = top + rowH * 5 + 34;
         var x0 = 186, x1 = W - 128;
         var lmin = -3, lmax = 2;
@@ -3382,15 +3764,15 @@
         /* Sumbu: garis tipis, tanpa arsir */
         [0.001, 0.01, 0.1, 1, 10, 100].forEach(function (v) {
           var x = X(v), ut = v === 1;
-          s += '<line x1="' + x + '" x2="' + x + '" y1="' + (top - 10) + '" y2="' + (H - 28) + '" stroke="' + (ut ? "rgba(251,239,228,.34)" : "rgba(246,200,159,.10)") + '" stroke-width="1"/>';
-          s += '<text x="' + x + '" y="' + (H - 10) + '" fill="' + C.peach + '" font-size="12.5" opacity=".7" text-anchor="middle">' + f(v, v < 1 ? String(v).length - 2 : 0) + "×</text>";
+          s += '<line x1="' + x + '" x2="' + x + '" y1="' + (top - 10) + '" y2="' + (H - 28) + '" stroke="' + (ut ? P.gridMajor : P.gridMinor) + '" stroke-width="1"/>';
+          s += '<text x="' + x + '" y="' + (H - 10) + '" fill="' + P.sub + '" font-size="12.5" opacity=".78" text-anchor="middle">' + f(v, v < 1 ? String(v).length - 2 : 0) + "×</text>";
         });
-        s += '<text x="' + xOne + '" y="' + (top - 17) + '" fill="rgba(251,239,228,.6)" font-size="12" text-anchor="middle">setara dewasa</text>';
+        s += '<text x="' + xOne + '" y="' + (top - 17) + '" fill="' + P.midLabel + '" font-size="12" text-anchor="middle">setara dewasa</text>';
 
         pola.daftar.forEach(function (d, i) {
           var cy = top + i * rowH + rowH / 2;
           var xv = X(d.nilai);
-          var warna = d.ok ? C.peach : "#E6A4B4";
+          var warna = d.ok ? P.peach : P.soft;
 
           /* pita syarat: isian sangat tipis, tanpa pola garis */
           var a, b;
@@ -3398,27 +3780,27 @@
           else if (d.arah === "turun") { a = x0; b = X(t.turun); }
           else { a = X(t.sulLo); b = X(t.sulHi); }
           if (b < a) { var tm = a; a = b; b = tm; }
-          s += '<rect x="' + a + '" y="' + (cy - 15) + '" width="' + Math.max(b - a, 2) + '" height="30" rx="8" fill="rgba(246,200,159,.055)"/>';
+          s += '<rect x="' + a + '" y="' + (cy - 15) + '" width="' + Math.max(b - a, 2) + '" height="30" rx="8" fill="' + P.band + '"/>';
 
           /* nama penanda */
-          s += '<text x="0" y="' + (cy - 2) + '" fill="' + C.krem + '" font-size="16.5" font-weight="600">' + esc(d.label) + "</text>";
-          s += '<text x="0" y="' + (cy + 15) + '" fill="' + C.peach + '" font-size="12" opacity=".72">' + esc(d.arah + " " + d.syarat) + "</text>";
+          s += '<text x="0" y="' + (cy - 2) + '" fill="' + P.krem + '" font-size="16.5" font-weight="600">' + esc(d.label) + "</text>";
+          s += '<text x="0" y="' + (cy + 15) + '" fill="' + P.sub + '" font-size="12" opacity=".78">' + esc(d.arah + " " + d.syarat) + "</text>";
 
           /* batang lollipop dari garis setara dewasa ke nilai */
           s += '<line x1="' + xOne + '" y1="' + cy + '" x2="' + xv + '" y2="' + cy + '" stroke="' + warna + '" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>';
           s += '<circle cx="' + xv + '" cy="' + cy + '" r="8" fill="' + warna + '"/>';
-          if (!d.ok) s += '<circle cx="' + xv + '" cy="' + cy + '" r="8" fill="none" stroke="' + C.canvasRing + '" stroke-width="2.5"/>';
+          if (!d.ok) s += '<circle cx="' + xv + '" cy="' + cy + '" r="8" fill="none" stroke="' + P.canvasRing + '" stroke-width="2.5"/>';
 
           /* nilai */
           var kanan = xv >= xOne;
-          s += '<text x="' + (xv + (kanan ? 15 : -15)) + '" y="' + (cy + 5) + '" fill="' + C.krem + '" font-size="15" font-weight="700" text-anchor="' + (kanan ? "start" : "end") + '">' + f(d.nilai) + "×</text>";
+          s += '<text x="' + (xv + (kanan ? 15 : -15)) + '" y="' + (cy + 5) + '" fill="' + P.krem + '" font-size="15" font-weight="700" text-anchor="' + (kanan ? "start" : "end") + '">' + f(d.nilai) + "×</text>";
 
           /* status: ikon saja, tenang */
           s += '<g transform="translate(' + (x1 + 42) + "," + (cy - 11) + ')">' +
-            '<circle cx="11" cy="11" r="11" fill="' + (d.ok ? "rgba(246,200,159,.18)" : "rgba(230,164,180,.16)") + '"/>' +
+            '<circle cx="11" cy="11" r="11" fill="' + (d.ok ? P.badgeOk : P.badgeNo) + '"/>' +
             (d.ok
-              ? '<path d="M6 11.5l3.4 3.4 6.6-6.8" fill="none" stroke="' + C.peach + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-              : '<path d="M7.4 7.4l7.2 7.2M14.6 7.4l-7.2 7.2" stroke="#E6A4B4" stroke-width="2.4" stroke-linecap="round"/>') +
+              ? '<path d="M6 11.5l3.4 3.4 6.6-6.8" fill="none" stroke="' + P.badgeOkInk + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+              : '<path d="M7.4 7.4l7.2 7.2M14.6 7.4l-7.2 7.2" stroke="' + P.failStroke + '" stroke-width="2.4" stroke-linecap="round"/>') +
             "</g>";
         });
         return s + "</svg>";
@@ -3436,29 +3818,30 @@
       ];
 
       function svgPenggaris(r2, t, pos) {
+        var P = svgPal();
         var W = 980, H = 128, x0 = 34, x1 = W - 34, ay = 56;
         function X(v) { return x0 + Math.max(0, Math.min(v, 2)) / 2 * (x1 - x0); }
         var xLo = X(Math.min(t.jLo, t.jHi)), xHi = X(Math.max(t.jLo, t.jHi));
         var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" class="svg-ruler" role="img" aria-label="Penggaris usia metabolik, rasio bets ' + f(r2, 2) + '">';
 
         /* rel tipis */
-        s += '<rect x="' + x0 + '" y="' + (ay - 3) + '" width="' + (x1 - x0) + '" height="6" rx="3" fill="rgba(246,200,159,.14)"/>';
+        s += '<rect x="' + x0 + '" y="' + (ay - 3) + '" width="' + (x1 - x0) + '" height="6" rx="3" fill="' + P.rail + '"/>';
         /* jendela rilis: isian lembut, tanpa arsir */
-        s += '<rect x="' + xLo + '" y="' + (ay - 13) + '" width="' + Math.max(xHi - xLo, 2) + '" height="26" rx="8" fill="rgba(246,200,159,.16)"/>';
-        s += '<text x="' + ((xLo + xHi) / 2) + '" y="' + (ay - 20) + '" fill="' + C.peach + '" font-size="11.5" text-anchor="middle" opacity=".82">jendela rilis</text>';
+        s += '<rect x="' + xLo + '" y="' + (ay - 13) + '" width="' + Math.max(xHi - xLo, 2) + '" height="26" rx="8" fill="' + P.win + '"/>';
+        s += '<text x="' + ((xLo + xHi) / 2) + '" y="' + (ay - 20) + '" fill="' + P.sub + '" font-size="11.5" text-anchor="middle" opacity=".84">jendela rilis</text>';
 
         TITIK.forEach(function (p, i) {
           var x = X(p.v);
           s += '<g class="tk' + (p.utama ? " tk-utama" : "") + '" tabindex="0" role="img" aria-label="Titik rujukan ' + esc(p.l) + ", " + esc(p.s) + '">';
           s += '<circle cx="' + x + '" cy="' + ay + '" r="14" fill="transparent"/>';
-          s += '<circle cx="' + x + '" cy="' + ay + '" r="4.5" fill="' + C.canvasRing + '" stroke="' + C.krem + '" stroke-width="2"/>';
+          s += '<circle cx="' + x + '" cy="' + ay + '" r="4.5" fill="' + P.canvasRing + '" stroke="' + P.krem + '" stroke-width="2"/>';
           /* label tetap hanya untuk titik utama */
           if (p.utama) {
-            s += '<text x="' + x + '" y="' + (ay + 26) + '" fill="' + C.krem + '" font-size="12.5" text-anchor="middle" opacity=".88">' + esc(p.l) + "</text>";
+            s += '<text x="' + x + '" y="' + (ay + 26) + '" fill="' + P.krem + '" font-size="12.5" text-anchor="middle" opacity=".88">' + esc(p.l) + "</text>";
           }
           /* keterangan penuh saat disorot/difokus */
           var ty = p.utama ? ay + 44 : ay + 26;
-          s += '<text class="tk-hover" x="' + x + '" y="' + ty + '" fill="' + C.peach + '" font-size="11.5" text-anchor="' + (i === 0 ? "start" : (i === TITIK.length - 1 ? "end" : "middle")) + '">' +
+          s += '<text class="tk-hover" x="' + x + '" y="' + ty + '" fill="' + P.sub + '" font-size="11.5" text-anchor="' + (i === 0 ? "start" : (i === TITIK.length - 1 ? "end" : "middle")) + '">' +
             esc(p.utama ? p.s : p.l + " · " + p.s) + "</text>";
           s += "</g>";
         });
@@ -3469,9 +3852,9 @@
         var boxX = anc === "end" ? -104 : (anc === "start" ? -4 : -52);
         var txtX = anc === "end" ? -52 : (anc === "start" ? 48 : 0);
         s += '<g style="transform:translateX(' + bx + 'px);transition:transform 340ms cubic-bezier(.22,.9,.25,1)">' +
-          '<path d="M0 ' + (ay - 6) + " L-6 " + (ay - 16) + " L6 " + (ay - 16) + ' Z" fill="' + (dlm ? C.peach : C.lembut) + '"/>' +
-          '<rect x="' + boxX + '" y="' + (ay - 41) + '" width="104" height="25" rx="12.5" fill="' + (dlm ? C.peach : "rgba(230,164,180,.18)") + '"' + (dlm ? "" : ' stroke="' + C.lembut + '" stroke-width="1.5"') + "/>" +
-          '<text x="' + txtX + '" y="' + (ay - 24) + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + (dlm ? C.ungu : C.krem) + '">' + esc(lbl) + "</text></g>";
+          '<path d="M0 ' + (ay - 6) + " L-6 " + (ay - 16) + " L6 " + (ay - 16) + ' Z" fill="' + (dlm ? P.passFill : P.soft) + '"/>' +
+          '<rect x="' + boxX + '" y="' + (ay - 41) + '" width="104" height="25" rx="12.5" fill="' + (dlm ? P.passFill : P.failBg) + '"' + (dlm ? "" : ' stroke="' + P.soft + '" stroke-width="1.5"') + "/>" +
+          '<text x="' + txtX + '" y="' + (ay - 24) + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + (dlm ? P.passTxt : P.failTxt) + '">' + esc(lbl) + "</text></g>";
 
         return s + "</svg>";
       }
@@ -3697,11 +4080,12 @@
             : 'Sekitar 86% kafein diekskresikan utuh lewat ginjal. <span class="lencana l-asm">belum terverifikasi</span>') +
           "</span></div>";
 
+        var P = svgPal();
         s += '<div class="cak-putus"><span class="ikon" style="background:' +
-          (ok ? "rgba(246,200,159,.18)" : "rgba(230,164,180,.16)") + '">' +
+          (ok ? P.badgeOk : P.badgeNo) + '">' +
           (ok
-            ? '<svg viewBox="0 0 24 24" fill="none" stroke="' + C.peach + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
-            : '<svg viewBox="0 0 24 24" fill="none" stroke="#E6A4B4" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>') +
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="' + P.badgeOkInk + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="' + P.failStroke + '" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>') +
           "</span><span><span class=\"judul\">" +
           (ok ? "Prediksi diizinkan" : "Prediksi klirens total ditolak") + "</span>" +
           '<span class="isi">' +
@@ -3731,6 +4115,7 @@
       });
 
       function renderSens() {
+        var P = svgPal();
         var K = NH.kepekaan(S.pk.neo, 99, 139, 8);
         var W = 980, H = 330, x0 = 86, x1 = W - 30, y0 = 24, y1 = H - 62;
         var vs = K.titik.map(function (p) { return p.clh; });
@@ -3741,21 +4126,21 @@
 
         var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Kepekaan klirens neonatus terhadap hepatoselularitas">';
         [mn, (mn + mx) / 2, mx].forEach(function (v) {
-          s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(246,200,159,.12)"/>';
-          s += '<text x="' + (x0 - 10) + '" y="' + (Y(v) + 4) + '" font-size="12.5" fill="' + C.peach + '" opacity=".7" text-anchor="end">' + f(v, 1) + "</text>";
+          s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + P.gridMinor + '"/>';
+          s += '<text x="' + (x0 - 10) + '" y="' + (Y(v) + 4) + '" font-size="12.5" fill="' + P.sub + '" opacity=".78" text-anchor="end">' + f(v, 1) + "</text>";
         });
         [99, 109, 119, 129, 139].forEach(function (h) {
-          s += '<text x="' + X(h) + '" y="' + (y1 + 22) + '" font-size="12.5" fill="' + C.peach + '" opacity=".7" text-anchor="middle">' + h + "</text>";
+          s += '<text x="' + X(h) + '" y="' + (y1 + 22) + '" font-size="12.5" fill="' + P.sub + '" opacity=".78" text-anchor="middle">' + h + "</text>";
         });
-        s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 10) + '" font-size="12.5" fill="' + C.peach + '" opacity=".72" text-anchor="middle">hepatoselularitas (10⁶ sel per gram hati)</text>';
-        s += '<text x="20" y="' + ((y0 + y1) / 2) + '" font-size="12.5" fill="' + C.peach + '" opacity=".72" text-anchor="middle" transform="rotate(-90 20 ' + ((y0 + y1) / 2) + ')">CLh neonatus (mL/menit/kg)</text>';
-        s += '<polyline fill="none" stroke="' + C.peach + '" stroke-width="2.5" points="' + K.titik.map(function (p) { return X(p.hpgl) + "," + Y(p.clh); }).join(" ") + '"/>';
+        s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 10) + '" font-size="12.5" fill="' + P.sub + '" opacity=".78" text-anchor="middle">hepatoselularitas (10⁶ sel per gram hati)</text>';
+        s += '<text x="20" y="' + ((y0 + y1) / 2) + '" font-size="12.5" fill="' + P.sub + '" opacity=".78" text-anchor="middle" transform="rotate(-90 20 ' + ((y0 + y1) / 2) + ')">CLh neonatus (mL/menit/kg)</text>';
+        s += '<polyline fill="none" stroke="' + P.peach + '" stroke-width="2.5" points="' + K.titik.map(function (p) { return X(p.hpgl) + "," + Y(p.clh); }).join(" ") + '"/>';
         K.titik.forEach(function (p) {
-          s += '<circle cx="' + X(p.hpgl) + '" cy="' + Y(p.clh) + '" r="4.5" fill="' + C.krem + '"/>';
+          s += '<circle cx="' + X(p.hpgl) + '" cy="' + Y(p.clh) + '" r="4.5" fill="' + P.ptFill + '"/>';
         });
         var a = K.titik[0], b = K.titik[K.titik.length - 1];
-        s += '<text x="' + (X(a.hpgl) + 6) + '" y="' + (Y(a.clh) - 8) + '" font-size="14.5" font-weight="700" fill="' + C.krem + '">' + f(a.clh, 2) + "</text>";
-        s += '<text x="' + (X(b.hpgl) - 6) + '" y="' + (Y(b.clh) + 18) + '" font-size="14.5" font-weight="700" fill="' + C.krem + '" text-anchor="end">' + f(b.clh, 2) + "</text>";
+        s += '<text x="' + (X(a.hpgl) + 6) + '" y="' + (Y(a.clh) - 8) + '" font-size="14.5" font-weight="700" fill="' + P.krem + '">' + f(a.clh, 2) + "</text>";
+        s += '<text x="' + (X(b.hpgl) - 6) + '" y="' + (Y(b.clh) + 18) + '" font-size="14.5" font-weight="700" fill="' + P.krem + '" text-anchor="end">' + f(b.clh, 2) + "</text>";
         $("svg-sens").innerHTML = s + "</svg>";
         $("sens-kal").textContent = "Dari 99 ke 139 juta sel per gram hati, CLh neonatus bergeser " +
           (K.persen >= 0 ? "+" : "") + f(K.persen, 1) + "% \u2014 teredam oleh aliran darah hati Q.";
@@ -5172,19 +5557,20 @@
 
       /* Penggaris mini: titik rujukan fase pada sumbu rasio G:S */
       function svgPmini() {
+        var P = svgPal();
         var W = 780, H = 62, x0 = 28, x1 = W - 28, ay = 30;
         function X(v) { return x0 + Math.max(0, Math.min(v, 2)) / 2 * (x1 - x0); }
         var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Penggaris usia metabolik mini">';
-        s += '<rect x="' + x0 + '" y="' + (ay - 2) + '" width="' + (x1 - x0) + '" height="4" rx="2" fill="rgba(246,200,159,.14)"/>';
-        s += '<rect x="' + X(S.t.jLo) + '" y="' + (ay - 9) + '" width="' + Math.max(X(S.t.jHi) - X(S.t.jLo), 2) + '" height="18" rx="7" fill="rgba(246,200,159,.16)"/>';
+        s += '<rect x="' + x0 + '" y="' + (ay - 2) + '" width="' + (x1 - x0) + '" height="4" rx="2" fill="' + P.rail + '"/>';
+        s += '<rect x="' + X(S.t.jLo) + '" y="' + (ay - 9) + '" width="' + Math.max(X(S.t.jHi) - X(S.t.jLo), 2) + '" height="18" rx="7" fill="' + P.win + '"/>';
         HATI_FASE.forEach(function (fa) {
           if (fa.posisi === null) return;
           var x = X(fa.posisi);
-          s += '<circle cx="' + x + '" cy="' + ay + '" r="4" fill="' + C.canvasRing + '" stroke="' + C.krem + '" stroke-width="1.8"/>';
-          s += '<text x="' + x + '" y="' + (ay + 22) + '" fill="' + C.krem + '" font-size="12" text-anchor="middle" opacity=".82">' + f(fa.posisi, 2) + "</text>";
+          s += '<circle cx="' + x + '" cy="' + ay + '" r="4" fill="' + P.canvasRing + '" stroke="' + P.krem + '" stroke-width="1.8"/>';
+          s += '<text x="' + x + '" y="' + (ay + 22) + '" fill="' + P.krem + '" font-size="12" text-anchor="middle" opacity=".82">' + f(fa.posisi, 2) + "</text>";
         });
         s += '<g id="pm-tanda" style="transition:transform 340ms cubic-bezier(.22,.9,.25,1)">' +
-          '<path d="M0 ' + (ay - 8) + " L-6 " + (ay - 18) + " L6 " + (ay - 18) + ' Z" fill="' + C.peach + '"/></g>';
+          '<path d="M0 ' + (ay - 8) + " L-6 " + (ay - 18) + " L6 " + (ay - 18) + ' Z" fill="' + P.peach + '"/></g>';
         return s + "</svg>";
       }
 
