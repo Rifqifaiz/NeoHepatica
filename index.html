@@ -1582,107 +1582,283 @@
     }
 
     /* ================================================================
-       LAYER 01: ONTOGENI HATI — KOVERFLOW FASE HATI (tenang, satu fokus)
+       LAYER 01: ONTOGENI HATI — KOVERFLOW FASE HATI (halus & pembeda fase)
        ================================================================ */
     .beranda-v {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      gap: 30px;
+      gap: 20px;
       justify-items: center;
+      overflow-x: clip;
     }
     .br-kop { text-align: center; max-width: 740px; }
     .br-kop .judul-l { margin-top: 2px; }
     .br-kop .ket-l { margin-top: 8px; }
 
-    /* Koverflow */
+    /* Koverflow 3D GPU-accelerated */
     .cf {
       position: relative;
       width: 100%;
-      height: 322px;
+      height: 318px;
       touch-action: pan-y;
       user-select: none;
+      -webkit-user-select: none;
+      overflow-x: clip;
+      overflow-y: visible;
     }
     .cf-pit {
       position: absolute;
       inset: 0;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      perspective: 1350px;
+      perspective-origin: 50% 48%;
+      overflow-x: clip;
+      overflow-y: visible;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
       -webkit-mask-repeat: no-repeat;
       mask-repeat: no-repeat;
     }
     .cf-kartu {
       position: absolute;
       left: 50%;
-      top: 8px;
-      width: 436px;
-      margin-left: -218px;
-      height: 296px;
+      top: 10px;
+      width: 496px;
+      margin-left: -248px;
+      height: 298px;
       border-radius: 28px;
-      border: 1px solid transparent;
-      background: transparent;
-      filter: blur(0.9px) saturate(0.78);
+      border: 1px solid rgba(246, 200, 159, 0.12);
+      background: #1B0A22;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
       padding: 0;
-      transition: transform 340ms var(--ease-smooth), opacity 320ms ease, filter 320ms ease, box-shadow 320ms ease, border-color 320ms ease, background 320ms ease;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      transition:
+        transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 520ms ease,
+        border-color 460ms ease,
+        background 460ms ease;
       will-change: transform, opacity;
     }
-    .cf-kartu.jauh { filter: blur(2px) saturate(0.6); }
+    .cf.dragging .cf-kartu {
+      transition: none !important;
+      cursor: grabbing;
+    }
     .cf-kartu .cf-sinar {
       position: absolute;
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 340ms ease;
+      transition: opacity 480ms ease;
       background:
-        radial-gradient(320px 220px at 50% 46%, rgba(246, 200, 159, 0.20), transparent 70%),
-        radial-gradient(280px 150px at 50% 86%, rgba(179, 92, 110, 0.22), transparent 72%);
+        radial-gradient(310px 210px at 66% 48%, rgba(246, 200, 159, 0.22), transparent 70%),
+        radial-gradient(240px 160px at 20% 56%, rgba(179, 92, 110, 0.18), transparent 72%);
     }
     .cf-kartu.pusat {
       cursor: zoom-in;
       border-color: var(--garis-terang);
-      background: rgba(32, 14, 38, 0.44);
-      filter: none;
-      box-shadow: 0 26px 60px -28px rgba(10, 3, 14, 0.78);
+      background: linear-gradient(155deg, #2D1336 0%, #1C0A24 100%);
+      box-shadow: 0 28px 64px -26px rgba(10, 3, 14, 0.88), inset 0 1px 0 rgba(246, 200, 159, 0.18);
+    }
+    .cf-kartu.pusat.is-target-card {
+      border-color: rgba(246, 200, 159, 0.44);
+      box-shadow: 0 28px 66px -24px rgba(10, 3, 14, 0.86), 0 0 0 1px rgba(246, 200, 159, 0.16), inset 0 1px 0 rgba(246, 200, 159, 0.24);
     }
     .cf-kartu.pusat .cf-sinar { opacity: 1; }
     .cf-kartu .liver-svg { transition: none; }
-    .cf-kartu .artifact-stage { height: 232px; max-width: 320px; }
-    .cf-nama {
+
+    /* Header lencana fase di atas kartu (tidak bertabrakan dengan teks bawah) */
+    .cf-head {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 12px;
-      text-align: center;
-      font-size: 11.5px;
-      line-height: 1.35;
-      color: rgba(251, 239, 228, 0.72);
-      opacity: 0;
-      transition: opacity 300ms ease;
+      top: 13px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 4;
+      pointer-events: none;
     }
-    .cf-nama b { display: block; font-size: 13px; font-weight: 600; color: rgba(251, 239, 228, 0.94); }
-    .cf-kartu:not(.pusat) .cf-nama { opacity: 1; }
-    .cf-kartu.jauh .cf-nama { opacity: 0; }
-    .cf-lup {
-      position: absolute;
-      left: 50%;
-      bottom: 12px;
-      transform: translateX(-50%);
+    .cf-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
-      color: rgba(251, 239, 228, 0.76);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(251, 239, 228, 0.88);
+      background: rgba(20, 7, 25, 0.56);
+      border: 1px solid rgba(246, 200, 159, 0.20);
+      transition: background 320ms ease, border-color 320ms ease, opacity 320ms ease;
+    }
+    .cf-badge i {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--peach);
+      opacity: 0.9;
+    }
+    .cf-badge.is-target {
+      background: rgba(246, 200, 159, 0.16);
+      border-color: rgba(246, 200, 159, 0.48);
+      color: var(--krem);
+    }
+    .cf-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--peach);
+      box-shadow: 0 0 8px rgba(246, 200, 159, 0.85);
+    }
+    .cf-enz-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(246, 200, 159, 0.86);
+      background: rgba(20, 7, 25, 0.44);
+      border: 1px solid rgba(246, 200, 159, 0.16);
       opacity: 0;
-      transition: opacity 300ms ease;
+      transform: translateY(-3px);
+      transition: opacity 320ms ease, transform 320ms var(--ease-smooth);
+    }
+    .cf-kartu.pusat .cf-enz-chip { opacity: 1; transform: translateY(0); }
+
+    /* Isi 2 kolom: siluet fase perkembangan (kiri) + spesimen hati (kanan) */
+    .cf-isi {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      align-items: center;
+      gap: 4px;
+      padding: 44px 16px 34px 14px;
       pointer-events: none;
     }
-    .cf-lup svg { width: 14px; height: 14px; }
-    .cf-kartu.pusat:hover .cf-lup, .cf-kartu.pusat:focus-visible .cf-lup { opacity: 1; }
+    .cf-sosok {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding-right: 8px;
+      border-right: 1px dashed rgba(246, 200, 159, 0.16);
+      opacity: 0.72;
+      transition: opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cf-kartu.pusat .cf-sosok { opacity: 1; }
+    .cf-sosok-svg {
+      width: 108px;
+      height: 136px;
+      overflow: visible;
+      display: block;
+    }
+    .cf-sosok-cap {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(246, 200, 159, 0.82);
+      white-space: nowrap;
+    }
+    .ss-axis { stroke: rgba(246, 200, 159, 0.22); stroke-width: 1; }
+    .ss-base { stroke: rgba(246, 200, 159, 0.18); stroke-width: 1; stroke-dasharray: 2 3; }
+    .ss-ref { stroke: rgba(246, 200, 159, 0.34); stroke-width: 1; stroke-dasharray: 2.5 2.5; }
+    .ss-sac { fill: rgba(246, 200, 159, 0.06); stroke: rgba(246, 200, 159, 0.36); stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .ss-target-aura { fill: rgba(246, 200, 159, 0.08); stroke: rgba(246, 200, 159, 0.24); stroke-width: 1; }
+    .ss-body {
+      fill: rgba(251, 239, 228, 0.14);
+      stroke: rgba(246, 200, 159, 0.74);
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ss-detail {
+      fill: none;
+      stroke: rgba(251, 239, 228, 0.38);
+      stroke-width: 1.15;
+      stroke-linecap: round;
+    }
+    .ss-liver-halo { fill: rgba(246, 200, 159, 0.28); }
+    .cf-kartu.pusat .ss-liver-halo { animation: nhPulseHalo 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .ss-liver { fill: #E17B87; stroke: #F6C89F; stroke-width: 1.05; }
+    .ss-call { stroke: rgba(246, 200, 159, 0.34); stroke-width: 1; stroke-dasharray: 2.5 3; }
+    @keyframes nhPulseHalo {
+      0%, 100% { opacity: 0.32; transform: scale(0.95); }
+      50% { opacity: 0.72; transform: scale(1.22); }
+    }
+
+    .cf-organ {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .cf-kartu .artifact-stage { height: 212px; max-width: 316px; }
+    .cf-kartu svg.liver-svg { max-width: 292px; }
+
+    /* Label bawah kartu samping vs petunjuk pembesar kartu pusat (zona terpisah, tanpa tabrakan) */
+    .cf-nama {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: rgba(251, 239, 228, 0.76);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 240ms ease, transform 280ms var(--ease-smooth);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .cf-nama b { font-weight: 600; color: rgba(251, 239, 228, 0.96); margin-right: 5px; }
+    .cf-kartu:not(.pusat) .cf-nama { opacity: 0.94; transform: translateY(0); }
+    .cf-kartu.jauh .cf-nama { opacity: 0; transform: translateY(6px); }
+
+    .cf-lup {
+      position: absolute;
+      left: 50%;
+      bottom: 9px;
+      transform: translate(-50%, 6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(20, 7, 25, 0.46);
+      border: 1px solid rgba(246, 200, 159, 0.16);
+      font-size: 11.5px;
+      color: rgba(251, 239, 228, 0.78);
+      opacity: 0;
+      transition: opacity 280ms ease, transform 320ms var(--ease-smooth), border-color 220ms ease, color 220ms ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 4;
+    }
+    .cf-lup svg { width: 13px; height: 13px; }
+    .cf-kartu.pusat .cf-lup { opacity: 0.76; transform: translate(-50%, 0); }
+    .cf-kartu.pusat:hover .cf-lup, .cf-kartu.pusat:focus-visible .cf-lup {
+      opacity: 1;
+      border-color: rgba(246, 200, 159, 0.42);
+      color: var(--peach);
+    }
 
     .cf-nav {
       position: absolute;
@@ -1693,27 +1869,128 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid var(--garis);
-      background: rgba(28, 11, 34, 0.72);
+      background: rgba(28, 11, 34, 0.78);
       color: var(--krem);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease, transform 0.22s var(--ease-smooth);
     }
-    .cf-nav:hover { background: rgba(60, 30, 66, 0.9); border-color: var(--garis-terang); }
+    .cf-nav:hover { background: rgba(60, 30, 66, 0.92); border-color: var(--garis-terang); transform: scale(1.06); }
+    .cf-nav:active { transform: scale(0.96); }
     .cf-nav:disabled { opacity: 0.22; pointer-events: none; }
     .cf-nav svg { width: 18px; height: 18px; }
-    .cf-nav.prev { left: 0; }
-    .cf-nav.next { right: 0; }
+    .cf-nav.prev { left: 2px; }
+    .cf-nav.next { right: 2px; }
 
-    /* Keterangan fase: silih-pudar */
+    /* Bilah pemilih 5 fase dengan kapsul geser halus */
+    .cf-pills {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(28, 11, 34, 0.62);
+      border: 1px solid var(--garis);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cf-pills::-webkit-scrollbar { display: none; }
+    .cf-pill-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(179, 92, 110, 0.42), rgba(246, 200, 159, 0.20));
+      border: 1px solid rgba(246, 200, 159, 0.38);
+      pointer-events: none;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, width;
+      z-index: 0;
+    }
+    .cf-pill-thumb.no-anim { transition: none !important; }
+    .cf-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--teks-2);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: color 260ms ease;
+    }
+    .cf-pill:hover { color: var(--krem); }
+    .cf-pill.aktif { color: var(--krem); font-weight: 600; }
+    .cf-pill-n {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--peach);
+      opacity: 0.72;
+    }
+    .cf-pill.aktif .cf-pill-n { opacity: 1; }
+    .cf-pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--peach);
+      box-shadow: 0 0 6px rgba(246, 200, 159, 0.8);
+    }
+
+    /* Keterangan fase: transisi geser-silang searah, tinggi stabil tanpa lompat/tabrakan */
     .cf-info {
+      position: relative;
       width: 100%;
       max-width: 780px;
+      min-height: 174px;
       text-align: center;
-      transition: opacity 260ms ease;
+      overflow: hidden;
     }
-    .cf-info.pudar { opacity: 0; }
+    .cf-pane {
+      position: relative;
+      width: 100%;
+      will-change: transform, opacity;
+      transition:
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cf-pane.is-enter {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cf-pane.is-active {
+      position: relative;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .cf-pane.is-leaving {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        transform 240ms cubic-bezier(0.4, 0, 0.8, 1),
+        opacity 180ms ease;
+    }
     .cf-info h3 {
       font-family: var(--font-display);
       font-size: 22px;
@@ -1722,13 +1999,13 @@
       color: var(--krem);
     }
     .cf-info .cf-usia { font-size: 13px; color: var(--teks-2); margin-top: 3px; }
-    .cf-info .cf-kal { font-size: 15px; color: var(--teks-2); margin: 12px auto 0; max-width: 740px; line-height: 1.6; }
+    .cf-info .cf-kal { font-size: 15px; color: var(--teks-2); margin: 11px auto 0; max-width: 740px; line-height: 1.58; }
     .cf-angka {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px 34px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
     .cf-a { min-width: 150px; }
     .cf-a .k { font-size: 12.5px; color: var(--teks-3); }
@@ -1744,7 +2021,15 @@
 
     /* Penggaris mini */
     .pm { width: 100%; max-width: 780px; }
-    .pm-ket { text-align: center; font-size: 12.5px; color: var(--teks-3); margin-top: 2px; }
+    .pm-ket {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--teks-3);
+      margin-top: 2px;
+      min-height: 1.5em;
+      transition: opacity 220ms ease, transform 260ms var(--ease-smooth);
+    }
+    .pm-ket.pudar { opacity: 0; transform: translateY(3px); }
 
     /* Empat langkah */
     .langkah4 {
@@ -1791,14 +2076,23 @@
       #svg-pola, #svg-gg, #svg-sens { max-width: 820px; margin: 0 auto; }
       .alur-pk { margin: 2px 0 18px; }
       .bar2 { gap: 12px; margin-bottom: 16px; }
-      .beranda-v { gap: 10px; }
+      .beranda-v { gap: 11px; }
       .br-kop .judul-l { font-size: 23px; }
       .br-kop .ket-l { margin-top: 5px; }
-      .cf { height: 176px; }
-      .cf-kartu { height: 168px; top: 4px; width: 352px; margin-left: -176px; }
-      .cf-kartu .artifact-stage { height: 142px; max-width: 220px; }
-      .cf-kartu svg.liver-svg { max-width: 226px; }
-      .cf-nama { bottom: 8px; font-size: 12px; }
+      .cf { height: 232px; }
+      .cf-kartu { height: 220px; top: 6px; width: 452px; margin-left: -226px; border-radius: 24px; }
+      .cf-head { top: 10px; left: 13px; right: 13px; }
+      .cf-badge { padding: 3px 9px; font-size: 10.5px; }
+      .cf-enz-chip { padding: 3px 8px; font-size: 10px; }
+      .cf-isi { grid-template-columns: 106px 1fr; padding: 36px 14px 28px 12px; }
+      .cf-sosok-svg { width: 88px; height: 112px; }
+      .cf-sosok-cap { font-size: 9.5px; margin-top: 2px; }
+      .cf-kartu .artifact-stage { height: 156px; max-width: 266px; }
+      .cf-kartu svg.liver-svg { max-width: 242px; }
+      .cf-nama { bottom: 7px; font-size: 11px; }
+      .cf-lup { bottom: 6px; font-size: 11px; padding: 2px 9px; }
+      .cf-pill { padding: 5px 12px; font-size: 12px; }
+      .cf-info { min-height: 152px; }
       .cf-info h3 { font-size: 19px; }
       .cf-info .cf-kal { margin-top: 7px; font-size: 14px; }
       .cf-angka { margin-top: 11px; gap: 8px 30px; }
@@ -1809,9 +2103,11 @@
       .lk { padding: 7px 14px 7px 9px; font-size: 13px; }
     }
     @media (max-width: 980px) {
-      .cf { height: 290px; }
-      .cf-kartu { width: 330px; margin-left: -165px; height: 258px; }
-      .cf-kartu .artifact-stage { height: 196px; max-width: 272px; }
+      .cf { height: 274px; }
+      .cf-kartu { width: 382px; margin-left: -191px; height: 256px; }
+      .cf-isi { grid-template-columns: 98px 1fr; padding: 40px 12px 30px 12px; }
+      .cf-sosok-svg { width: 84px; height: 116px; }
+      .cf-kartu .artifact-stage { height: 178px; max-width: 244px; }
     }
 
     .artifact-stage {
@@ -2188,9 +2484,19 @@
       .gate-right { padding: 28px; }
     }
     @media (max-width: 520px) {
-      .cf { height: 244px; }
-      .cf-kartu { width: 280px; margin-left: -140px; height: 224px; }
-      .cf-kartu .artifact-stage { height: 172px; max-width: 230px; }
+      .cf { height: 238px; }
+      .cf-kartu { width: 312px; margin-left: -156px; height: 222px; border-radius: 22px; }
+      .cf-isi { grid-template-columns: 82px 1fr; padding: 36px 10px 26px 10px; gap: 4px; }
+      .cf-sosok { padding-right: 6px; }
+      .cf-sosok-svg { width: 70px; height: 96px; }
+      .cf-sosok-cap { font-size: 9px; }
+      .cf-enz-chip { display: none; }
+      .cf-kartu .artifact-stage { height: 148px; max-width: 196px; }
+      .cf-pill { padding: 5px 10px; font-size: 11.5px; }
+      .cf-pill-n { display: none; }
+      .cf-nav { width: 34px; height: 34px; margin-top: -17px; }
+      .cf-nav svg { width: 15px; height: 15px; }
+      .cf-info { min-height: 208px; }
     }
     @media (max-height: 840px) and (min-width: 1181px) {
       .topbar-inner { padding: 7px 24px; }
@@ -2885,19 +3191,76 @@
     html.light .ov-ban-btn:hover { background: #3C1E42; color: #FBEFE4; border-color: #3C1E42; }
     html.light .ov-card3:hover { border-color: rgba(179, 92, 110, 0.40); box-shadow: 0 18px 36px rgba(60, 30, 66, 0.13); }
     html.light .ov-g-ico { background: rgba(179, 92, 110, 0.10); border-color: rgba(179, 92, 110, 0.22); color: #8C2F46; }
+    html.light .cf-kartu {
+      border-color: rgba(60, 30, 66, 0.11);
+      background: #FBF3EB;
+    }
     html.light .cf-kartu.pusat {
-      border-color: rgba(179, 92, 110, 0.34);
-      background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
-      box-shadow: 0 24px 52px -26px rgba(60, 30, 66, 0.26);
+      border-color: rgba(179, 92, 110, 0.36);
+      background: linear-gradient(160deg, #FFFBF7 0%, #F7EBDD 100%);
+      box-shadow: 0 24px 52px -24px rgba(60, 30, 66, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    html.light .cf-kartu.pusat.is-target-card {
+      border-color: rgba(179, 92, 110, 0.52);
+      box-shadow: 0 24px 56px -22px rgba(140, 47, 70, 0.26), 0 0 0 1px rgba(179, 92, 110, 0.16);
     }
     html.light .cf-kartu .cf-sinar {
       background:
-        radial-gradient(320px 220px at 50% 46%, rgba(246, 200, 159, 0.36), transparent 70%),
-        radial-gradient(280px 150px at 50% 86%, rgba(179, 92, 110, 0.14), transparent 72%);
+        radial-gradient(310px 210px at 66% 48%, rgba(246, 200, 159, 0.38), transparent 70%),
+        radial-gradient(240px 160px at 20% 56%, rgba(179, 92, 110, 0.12), transparent 72%);
     }
+    html.light .cf-badge {
+      background: rgba(255, 250, 246, 0.88);
+      border-color: rgba(60, 30, 66, 0.14);
+      color: #3C1E42;
+    }
+    html.light .cf-badge i { color: #8C2F46; }
+    html.light .cf-badge.is-target {
+      background: rgba(179, 92, 110, 0.13);
+      border-color: rgba(179, 92, 110, 0.38);
+      color: #5E1F34;
+    }
+    html.light .cf-badge-dot { background: #B35C6E; box-shadow: 0 0 6px rgba(179, 92, 110, 0.55); }
+    html.light .cf-enz-chip {
+      background: rgba(255, 250, 246, 0.86);
+      border-color: rgba(179, 92, 110, 0.22);
+      color: #8C2F46;
+    }
+    html.light .cf-sosok { border-right-color: rgba(60, 30, 66, 0.14); }
+    html.light .cf-sosok-cap { color: #7B364B; }
+    html.light .ss-axis { stroke: rgba(60, 30, 66, 0.20); }
+    html.light .ss-base { stroke: rgba(60, 30, 66, 0.18); }
+    html.light .ss-ref { stroke: rgba(140, 47, 70, 0.34); }
+    html.light .ss-sac { fill: rgba(179, 92, 110, 0.05); stroke: rgba(140, 47, 70, 0.36); }
+    html.light .ss-target-aura { fill: rgba(246, 200, 159, 0.22); stroke: rgba(179, 92, 110, 0.28); }
+    html.light .ss-body { fill: rgba(60, 30, 66, 0.09); stroke: rgba(94, 42, 74, 0.78); }
+    html.light .ss-detail { stroke: rgba(60, 30, 66, 0.28); }
+    html.light .ss-liver-halo { fill: rgba(179, 92, 110, 0.24); }
+    html.light .ss-liver { fill: #B35C6E; stroke: #6D263C; }
+    html.light .ss-call { stroke: rgba(140, 47, 70, 0.34); }
     html.light .cf-nama { color: #6E4557; }
     html.light .cf-nama b { color: #3C1E42; }
-    html.light .cf-lup { color: #5B384F; }
+    html.light .cf-lup {
+      background: rgba(255, 250, 246, 0.88);
+      border-color: rgba(60, 30, 66, 0.14);
+      color: #5B384F;
+    }
+    html.light .cf-kartu.pusat:hover .cf-lup, html.light .cf-kartu.pusat:focus-visible .cf-lup {
+      border-color: rgba(179, 92, 110, 0.44);
+      color: #8C2F46;
+    }
+    html.light .cf-pills {
+      background: rgba(255, 250, 246, 0.84);
+      border-color: rgba(60, 30, 66, 0.14);
+    }
+    html.light .cf-pill-thumb {
+      background: linear-gradient(135deg, rgba(179, 92, 110, 0.18), rgba(246, 200, 159, 0.34));
+      border-color: rgba(179, 92, 110, 0.36);
+    }
+    html.light .cf-pill { color: #6E4557; }
+    html.light .cf-pill:hover, html.light .cf-pill.aktif { color: #3C1E42; }
+    html.light .cf-pill-n { color: #8C2F46; }
+    html.light .cf-pill-dot { background: #B35C6E; box-shadow: 0 0 6px rgba(179, 92, 110, 0.5); }
     html.light .cf-nav {
       background: rgba(255, 250, 246, 0.92);
       color: #3C1E42;
@@ -3139,8 +3502,9 @@
     html.light .intro-prog { background: rgba(60, 30, 66, 0.14); }
     html.light .intro-foot { color: #6E4557; }
     @media (prefers-reduced-motion: reduce) {
-      #intro-opening, .intro-card, .intro-prog i { transition-duration: 0.01ms !important; }
-      .intro-dot { animation: none !important; }
+      #intro-opening, .intro-card, .intro-prog i,
+      .cf-kartu, .cf-pill-thumb, .cf-pane, .pm-ket { transition-duration: 0.01ms !important; }
+      .intro-dot, .cf-kartu.pusat .ss-liver-halo { animation: none !important; }
     }
   </style>
 </head>
@@ -3617,6 +3981,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
+
+          <div class="cf-pills" id="cf-pills" role="tablist" aria-label="Pilih fase ontogeni hati"></div>
 
           <div class="cf-info" id="cf-info" aria-live="polite"></div>
 
@@ -4742,7 +5108,12 @@
         document.querySelectorAll(".layer-view").forEach(function (v) {
           v.classList.toggle("active", v.id === "layer-" + nama);
         });
-        if (nama === "ontogeni") posisiKartu();
+        if (nama === "ontogeni") {
+          requestAnimationFrame(function () {
+            posisiKartu();
+            updatePillThumb(true);
+          });
+        }
         if (pushHash !== false && history && history.replaceState) {
           try { history.replaceState(null, "", "#" + nama); } catch (e) {}
         }
@@ -7192,70 +7563,271 @@
         requestAnimationFrame(renderFrame);
       }
 
+      /* Metadata pembeda visual tiap fase ontogeni & siluet perkembangan manusia */
+      var FASE_META = {
+        fetal:    { no: "01", pendek: "Fetal",    usia: "< 32 mgg",  chip: "CYP3A7 \u2191\u2191",   target: false },
+        neonatus: { no: "02", pendek: "Neonatus", usia: "0\u201328 hr", chip: "Target \u00b7 G:S 0,34", target: true  },
+        bayi:     { no: "03", pendek: "Bayi",     usia: "1\u201312 bln", chip: "CYP3A4 ~50%",      target: false },
+        anak:     { no: "04", pendek: "Anak",     usia: "3\u20139 th",   chip: "G:S 0,75",         target: false },
+        dewasa:   { no: "05", pendek: "Dewasa",   usia: "\u2265 18 th",  chip: "Acuan \u00b7 1,80", target: false }
+      };
+
+      function svgSosok(id) {
+        var skala = '<g aria-hidden="true">' +
+          '<line x1="12" y1="14" x2="12" y2="122" class="ss-axis"/>' +
+          '<line x1="9" y1="14" x2="15" y2="14" class="ss-axis"/>' +
+          '<line x1="10" y1="50" x2="14" y2="50" class="ss-axis"/>' +
+          '<line x1="10" y1="86" x2="14" y2="86" class="ss-axis"/>' +
+          '<line x1="9" y1="122" x2="15" y2="122" class="ss-axis"/>' +
+          '<line x1="18" y1="122" x2="104" y2="122" class="ss-base"/>' +
+          '</g>';
+        var isi = "";
+        if (id === "fetal") {
+          isi =
+            '<ellipse cx="60" cy="68" rx="33" ry="41" class="ss-sac"/>' +
+            '<circle cx="52" cy="46" r="12.2" class="ss-body"/>' +
+            '<path d="M61 55 C74 59 79 73 74 87 C70 97 56 101 48 93 C43 88 45 79 51 77 C48 72 48 64 53 58 Z" class="ss-body"/>' +
+            '<path d="M51 62 C44 65 42 58 46 54" class="ss-detail"/>' +
+            '<path d="M53 81 C43 84 40 94 46 103" class="ss-detail" stroke-dasharray="2 2"/>' +
+            '<circle cx="59" cy="70" r="8" class="ss-liver-halo"/>' +
+            '<path d="M54 71 C54 67 60 66 64 68 C65 70 61 73 56 73 Z" class="ss-liver"/>' +
+            '<line x1="65" y1="69" x2="110" y2="69" class="ss-call"/>';
+        } else if (id === "neonatus") {
+          isi =
+            '<ellipse cx="60" cy="77" rx="29" ry="37" class="ss-target-aura"/>' +
+            '<line x1="12" y1="36" x2="48" y2="36" class="ss-ref"/>' +
+            '<circle cx="60" cy="49" r="12.6" class="ss-body"/>' +
+            '<path d="M46 64 C42 78 44 102 52 115 C55 120 65 120 68 115 C76 102 78 78 74 64 C69 60 51 60 46 64 Z" class="ss-body"/>' +
+            '<path d="M46 72 Q60 82 74 69" class="ss-detail"/>' +
+            '<path d="M46 87 Q60 95 73 84" class="ss-detail"/>' +
+            '<circle cx="57" cy="76" r="8.5" class="ss-liver-halo"/>' +
+            '<path d="M52 77 C52 73 58 72 62 74 C63 76 59 79 54 79 Z" class="ss-liver"/>' +
+            '<line x1="63" y1="75" x2="110" y2="75" class="ss-call"/>';
+        } else if (id === "bayi") {
+          isi =
+            '<line x1="12" y1="39" x2="48" y2="39" class="ss-ref"/>' +
+            '<rect x="37" y="68" width="10.5" height="22" rx="5.2" transform="rotate(24 42 79)" class="ss-body"/>' +
+            '<rect x="72.5" y="68" width="10.5" height="22" rx="5.2" transform="rotate(-24 78 79)" class="ss-body"/>' +
+            '<rect x="36" y="102" width="22" height="11.5" rx="5.7" transform="rotate(-14 47 108)" class="ss-body"/>' +
+            '<rect x="62" y="102" width="22" height="11.5" rx="5.7" transform="rotate(14 73 108)" class="ss-body"/>' +
+            '<path d="M48 66 C45 75 45 94 48 103 C51 108 69 108 72 103 C75 94 75 75 72 66 C67 63 53 63 48 66 Z" class="ss-body"/>' +
+            '<circle cx="60" cy="51" r="11.8" class="ss-body"/>' +
+            '<circle cx="57" cy="80" r="7.5" class="ss-liver-halo"/>' +
+            '<path d="M53 81 C53 77.5 58 76.5 62 78.5 C63 80.5 59 83 54.5 83 Z" class="ss-liver"/>' +
+            '<line x1="63" y1="79" x2="110" y2="79" class="ss-call"/>';
+        } else if (id === "anak") {
+          isi =
+            '<line x1="12" y1="37" x2="49" y2="37" class="ss-ref"/>' +
+            '<rect x="40" y="60" width="8.5" height="25" rx="4.2" transform="rotate(14 44 72)" class="ss-body"/>' +
+            '<rect x="71.5" y="60" width="8.5" height="25" rx="4.2" transform="rotate(-14 76 72)" class="ss-body"/>' +
+            '<rect x="50.5" y="86" width="8.5" height="35" rx="4.2" class="ss-body"/>' +
+            '<rect x="61" y="86" width="8.5" height="35" rx="4.2" class="ss-body"/>' +
+            '<path d="M49 58 C47.5 67 48.5 81 50.5 89 L69.5 89 C71.5 81 72.5 67 71 58 C66.5 55.5 53.5 55.5 49 58 Z" class="ss-body"/>' +
+            '<circle cx="60" cy="46.5" r="9.2" class="ss-body"/>' +
+            '<circle cx="57" cy="73" r="7" class="ss-liver-halo"/>' +
+            '<path d="M53 74 C53 71 58 70 61.5 72 C62 74 58.5 76 54.5 76 Z" class="ss-liver"/>' +
+            '<line x1="63" y1="73" x2="110" y2="73" class="ss-call"/>';
+        } else {
+          isi =
+            '<line x1="12" y1="14" x2="49" y2="14" class="ss-ref"/>' +
+            '<rect x="38" y="36" width="8.5" height="37" rx="4.2" transform="rotate(7 42 54)" class="ss-body"/>' +
+            '<rect x="73.5" y="36" width="8.5" height="37" rx="4.2" transform="rotate(-7 78 54)" class="ss-body"/>' +
+            '<rect x="50" y="72" width="9.2" height="49" rx="4.6" class="ss-body"/>' +
+            '<rect x="60.8" y="72" width="9.2" height="49" rx="4.6" class="ss-body"/>' +
+            '<path d="M45 34 C43.5 44 46 62 49.5 74 L70.5 74 C74 62 76.5 44 75 34 C70 30.5 50 30.5 45 34 Z" class="ss-body"/>' +
+            '<circle cx="60" cy="21.8" r="7.8" class="ss-body"/>' +
+            '<circle cx="57" cy="54" r="6.8" class="ss-liver-halo"/>' +
+            '<path d="M53 55 C53 52 58 51 61.5 53 C62 55 58.5 57 54.5 57 Z" class="ss-liver"/>' +
+            '<line x1="63" y1="54" x2="110" y2="54" class="ss-call"/>';
+        }
+        return '<svg class="cf-sosok-svg" viewBox="0 0 112 136" aria-hidden="true">' + skala + isi + "</svg>";
+      }
+
       function renderBeranda() {
         initHubChip();
         renderCaraKerja(0);
         $("cf-pit").innerHTML = HATI_FASE.map(function (f, i) {
-          return '<button type="button" class="cf-kartu" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
+          var m = FASE_META[f.id] || { no: "0" + (i + 1), pendek: f.nama.replace(/^Hati /, ""), usia: f.usia, chip: "", target: false };
+          return '<button type="button" class="cf-kartu' + (m.target ? " is-target-card" : "") + '" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
             '<span class="cf-sinar" aria-hidden="true"></span>' +
-            svgHati(f, i, "cf") +
-            '<span class="cf-nama"><b>' + esc(f.nama.replace(/^Hati /, "")) + "</b>" + esc(f.usia.split(" \u00b7 ")[0]) + "</span>" +
+            '<span class="cf-head" aria-hidden="true">' +
+              '<span class="cf-badge' + (m.target ? " is-target" : "") + '">' +
+                (m.target ? '<span class="cf-badge-dot"></span>' : '<i>' + esc(m.no) + '</i>') +
+                '<span>' + esc(m.pendek) + '</span>' +
+              '</span>' +
+              '<span class="cf-enz-chip">' + esc(m.chip) + '</span>' +
+            '</span>' +
+            '<span class="cf-isi" aria-hidden="true">' +
+              '<span class="cf-sosok">' +
+                svgSosok(f.id) +
+                '<span class="cf-sosok-cap">' + esc(m.usia) + '</span>' +
+              '</span>' +
+              '<span class="cf-organ">' + svgHati(f, i, "cf") + '</span>' +
+            '</span>' +
+            '<span class="cf-nama"><b>' + esc(m.pendek) + '</b>' + esc(m.usia) + '</span>' +
             '<span class="cf-lup" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>' +
-            "Ketuk untuk memperbesar</span>" +
-            "</button>";
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round"/></svg>' +
+              'Ketuk untuk mikroskop 5 tingkat</span>' +
+            '</button>';
         }).join("");
+
+        var pills = $("cf-pills");
+        if (pills) {
+          pills.innerHTML = '<span class="cf-pill-thumb no-anim" id="cf-pill-thumb" aria-hidden="true"></span>' +
+            HATI_FASE.map(function (f, i) {
+              var m = FASE_META[f.id] || { no: "0" + (i + 1), pendek: f.nama, target: false };
+              return '<button type="button" class="cf-pill' + (i === S.stage ? " aktif" : "") + '" role="tab" data-stage="' + i + '" aria-selected="' + (i === S.stage ? "true" : "false") + '">' +
+                '<span class="cf-pill-n">' + esc(m.no) + '</span>' +
+                '<span>' + esc(m.pendek) + '</span>' +
+                (m.target ? '<span class="cf-pill-dot" aria-hidden="true" title="Fase target rilis"></span>' : '') +
+                '</button>';
+            }).join("");
+        }
+
         $("pm-svg").innerHTML = svgPmini();
         posisiKartu();
-        renderInfoFase(true);
+        updatePillThumb(true);
+        renderInfoFase(true, 1);
       }
 
-      function posisiKartu() {
+      function cfCardWidth() {
+        var pit = $("cf-pit");
+        if (pit && pit.children[0] && pit.children[0].offsetWidth > 0) return pit.children[0].offsetWidth;
+        if (window.innerWidth <= 520) return 312;
+        if (window.innerWidth <= 980) return 382;
+        return window.innerHeight <= 860 ? 452 : 496;
+      }
+
+      function updatePillThumb(instant) {
+        var pills = $("cf-pills");
+        var thumb = $("cf-pill-thumb");
+        if (!pills || !thumb) return;
+        var btns = pills.querySelectorAll(".cf-pill");
+        for (var i = 0; i < btns.length; i++) {
+          var aktif = i === S.stage;
+          btns[i].classList.toggle("aktif", aktif);
+          btns[i].setAttribute("aria-selected", aktif ? "true" : "false");
+        }
+        var target = btns[S.stage];
+        if (!target || target.offsetWidth === 0) return;
+        if (instant) thumb.classList.add("no-anim");
+        thumb.style.width = target.offsetWidth + "px";
+        thumb.style.transform = "translate3d(" + target.offsetLeft + "px, 0, 0)";
+        if (instant) {
+          void thumb.offsetWidth;
+          thumb.classList.remove("no-anim");
+        }
+      }
+
+      function posisiKartu(dragFrac) {
         var kartu = $("cf-pit").children;
-        var lebar = window.innerWidth < 980 ? 330 : 436;
+        var lebar = cfCardWidth();
+        var fr = typeof dragFrac === "number" ? dragFrac : 0;
+        var step1 = lebar * 0.79;
+        var step2 = lebar * 0.34;
         for (var i = 0; i < kartu.length; i++) {
-          var d = i - S.stage, ad = Math.abs(d), el = kartu[i];
-          var geser, skala, opak, z;
-          if (ad === 0) { geser = 0; skala = 1; opak = 1; z = 40; }
-          else if (ad === 1) { geser = d * lebar * 0.68; skala = 0.72; opak = 0.55; z = 30; }
-          else { geser = (d < 0 ? -1 : 1) * lebar * (0.68 + (ad - 1) * 0.22); skala = 0.56; opak = 0.2; z = 20 - ad; }
-          el.style.transform = "translateX(" + Math.round(geser) + "px) scale(" + skala + ")";
-          el.style.opacity = opak;
-          el.style.zIndex = z;
-          el.classList.toggle("pusat", ad === 0);
-          el.classList.toggle("jauh", ad >= 2);
-          el.setAttribute("aria-current", ad === 0 ? "true" : "false");
-          el.tabIndex = ad === 0 ? 0 : -1;
+          var d = (i - S.stage) + fr;
+          var ad = Math.abs(d);
+          var sgn = d < 0 ? -1 : 1;
+          var geser, skala, opak, rotY, zPos, yPos, zIdx;
+          if (ad <= 1) {
+            geser = d * step1;
+            skala = 1 - ad * 0.21;
+            opak = 1 - ad * 0.48;
+            rotY = -d * 13;
+            zPos = -ad * 76;
+            yPos = ad * 5;
+            zIdx = Math.round(44 - ad * 14);
+          } else {
+            var extra = ad - 1;
+            geser = sgn * (step1 + extra * step2);
+            skala = Math.max(0.56, 0.79 - extra * 0.14);
+            opak = Math.max(0.08, 0.52 - extra * 0.36);
+            rotY = -sgn * Math.min(22, 13 + extra * 7);
+            zPos = -(76 + extra * 64);
+            yPos = 5 + extra * 5;
+            zIdx = Math.max(10, Math.round(30 - extra * 10));
+          }
+          var el = kartu[i];
+          el.style.transform =
+            "translate3d(" + geser.toFixed(1) + "px, " + yPos.toFixed(1) + "px, " + zPos.toFixed(1) + "px) " +
+            "scale(" + skala.toFixed(3) + ") rotateY(" + rotY.toFixed(2) + "deg)";
+          el.style.opacity = opak.toFixed(3);
+          el.style.zIndex = zIdx;
+          var isCenter = (i === S.stage && Math.abs(fr) < 0.35);
+          el.classList.toggle("pusat", isCenter);
+          el.classList.toggle("jauh", ad >= 1.65);
+          el.setAttribute("aria-current", i === S.stage ? "true" : "false");
+          el.tabIndex = i === S.stage ? 0 : -1;
         }
         $("cf-prev").disabled = S.stage <= 0;
         $("cf-next").disabled = S.stage >= HATI_FASE.length - 1;
+        updatePillThumb(false);
       }
 
-      var jedaInfo = null;
-      function renderInfoFase(langsung) {
+      var jedaInfo = null, jedaClean = null, jedaPm = null;
+      function buildInfoHTML(f) {
+        return "<h3>" + esc(f.nama) + "</h3>" +
+          '<div class="cf-usia">' + esc(f.usia) + "</div>" +
+          '<p class="cf-kal">' + esc(f.kalimat) + "</p>" +
+          '<div class="cf-angka">' +
+          f.angka.map(function (a) {
+            return '<div class="cf-a"><div class="k">' + esc(a.k) + "</div>" +
+              '<div class="v' + (a.kecil ? " kecilkan" : "") + '">' + esc(a.v) +
+              (a.sat ? ' <span style="font-size:13px;font-weight:500;color:var(--teks-2)">' + esc(a.sat) + "</span>" : "") +
+              "</div>" +
+              '<div class="lencana ' + (a.src === "pub" ? "l-pub" : a.src === "tim" ? "l-tim" : "l-asm") + '">' +
+              (a.src === "pub" ? "terpublikasi" : a.src === "tim" ? "usulan tim" : "asumsi") + "</div></div>";
+          }).join("") +
+          "</div>";
+      }
+
+      function renderInfoFase(langsung, arah) {
         var box = $("cf-info");
-        function tulis() {
-          var f = HATI_FASE[S.stage];
-          box.innerHTML = "<h3>" + esc(f.nama) + "</h3>" +
-            '<div class="cf-usia">' + esc(f.usia) + "</div>" +
-            '<p class="cf-kal">' + esc(f.kalimat) + "</p>" +
-            '<div class="cf-angka">' +
-            f.angka.map(function (a) {
-              return '<div class="cf-a"><div class="k">' + esc(a.k) + "</div>" +
-                '<div class="v' + (a.kecil ? " kecilkan" : "") + '">' + esc(a.v) +
-                (a.sat ? ' <span style="font-size:13px;font-weight:500;color:var(--teks-2)">' + esc(a.sat) + "</span>" : "") +
-                "</div>" +
-                '<div class="lencana ' + (a.src === "pub" ? "l-pub" : a.src === "tim" ? "l-tim" : "l-asm") + '">' +
-                (a.src === "pub" ? "terpublikasi" : a.src === "tim" ? "usulan tim" : "asumsi") + "</div></div>";
-            }).join("") +
-            "</div>";
-          gerakPmini();
-          box.classList.remove("pudar");
+        var f = HATI_FASE[S.stage];
+        var dir = arah === -1 ? -1 : 1;
+        if (jedaInfo) { clearTimeout(jedaInfo); jedaInfo = null; }
+        if (jedaClean) { clearTimeout(jedaClean); jedaClean = null; }
+
+        if (langsung || kurangGerak) {
+          box.innerHTML = '<div class="cf-pane is-active">' + buildInfoHTML(f) + "</div>";
+          gerakPmini(true);
+          return;
         }
-        if (langsung) { tulis(); return; }
-        box.classList.add("pudar");
-        if (jedaInfo) clearTimeout(jedaInfo);
-        jedaInfo = setTimeout(tulis, 180);
+
+        // Bersihkan semua pane non-aktif (baik yang sedang keluar maupun yang batal masuk saat klik cepat)
+        var nonAktif = box.querySelectorAll(".cf-pane:not(.is-active)");
+        for (var k = 0; k < nonAktif.length; k++) nonAktif[k].remove();
+
+        var aktif = box.querySelector(".cf-pane.is-active");
+        if (aktif) {
+          aktif.classList.remove("is-active");
+          aktif.classList.add("is-leaving");
+          aktif.style.transform = "translate3d(" + (-dir * 26) + "px, 0, 0)";
+        }
+
+        var baru = document.createElement("div");
+        baru.className = "cf-pane is-enter";
+        baru.style.transform = "translate3d(" + (dir * 26) + "px, 0, 0)";
+        baru.innerHTML = buildInfoHTML(f);
+        box.appendChild(baru);
+
+        // Jeda 75ms agar teks lama nyaris lenyap sebelum teks baru masuk -> tanpa tabrakan huruf
+        jedaInfo = setTimeout(function () {
+          jedaInfo = null;
+          baru.classList.remove("is-enter");
+          baru.classList.add("is-active");
+          baru.style.transform = "translate3d(0, 0, 0)";
+          jedaClean = setTimeout(function () {
+            jedaClean = null;
+            var sisa = box.querySelectorAll(".cf-pane");
+            for (var j = 0; j < sisa.length; j++) {
+              if (sisa[j] !== baru) sisa[j].remove();
+            }
+          }, 360);
+        }, 75);
+
+        gerakPmini(false);
       }
 
       /* Penggaris mini: titik rujukan fase pada sumbu rasio G:S */
@@ -7272,12 +7844,12 @@
           s += '<circle cx="' + x + '" cy="' + ay + '" r="4" fill="' + P.canvasRing + '" stroke="' + P.krem + '" stroke-width="1.8"/>';
           s += '<text x="' + x + '" y="' + (ay + 22) + '" fill="' + P.krem + '" font-size="12" text-anchor="middle" opacity=".82">' + f(fa.posisi, 2) + "</text>";
         });
-        s += '<g id="pm-tanda" style="transition:transform 340ms cubic-bezier(.22,.9,.25,1)">' +
+        s += '<g id="pm-tanda" style="transition:transform 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease">' +
           '<path d="M0 ' + (ay - 8) + " L-6 " + (ay - 18) + " L6 " + (ay - 18) + ' Z" fill="' + P.peach + '"/></g>';
         return s + "</svg>";
       }
 
-      function gerakPmini() {
+      function gerakPmini(langsung) {
         var fa = HATI_FASE[S.stage], g = document.getElementById("pm-tanda");
         var W = 780, x0 = 28, x1 = W - 28;
         if (g) {
@@ -7287,17 +7859,30 @@
             g.style.transform = "translateX(" + (x0 + fa.posisi / 2 * (x1 - x0)) + "px)";
           }
         }
-        $("pm-ket").textContent = fa.posisi === null
+        var ket = $("pm-ket");
+        var teks = fa.posisi === null
           ? fa.nama + " tidak punya titik rujukan pada penggaris rasio glukuronida : sulfat."
           : fa.nama + " berada pada rasio " + f(fa.posisi, 2) + " \u00b7 jendela rilis " + f(S.t.jLo, 2) + "\u2013" + f(S.t.jHi, 2) + ".";
+        if (langsung || kurangGerak) {
+          ket.classList.remove("pudar");
+          ket.textContent = teks;
+          return;
+        }
+        if (jedaPm) clearTimeout(jedaPm);
+        ket.classList.add("pudar");
+        jedaPm = setTimeout(function () {
+          ket.textContent = teks;
+          ket.classList.remove("pudar");
+        }, 140);
       }
 
       function setStage(idx) {
         var baru = Math.max(0, Math.min(HATI_FASE.length - 1, idx));
         if (baru === S.stage && !S.zoomed) { posisiKartu(); return; }
+        var arah = baru >= S.stage ? 1 : -1;
         S.stage = baru;
         posisiKartu();
-        renderInfoFase(false);
+        renderInfoFase(false, arah);
         if (S.zoomed) renderMikro("");
       }
 
@@ -7472,12 +8057,13 @@
         if (pilih || e.key === "ArrowRight" || e.key === "+") { mikroKe(S.lens + 1); e.preventDefault(); }
         else if (e.key === "ArrowLeft" || e.key === "-") { mikroKe(S.lens - 1); e.preventDefault(); }
       });
-      /* Geser, tarik, gulir, dan papan tombol pada koverflow */
+      /* Geser, tarik 1:1 tanpa lag, gulir trackpad desktop, dan papan tombol pada koverflow */
       var dragStartX = null, dragDelta = 0, wasDragged = false;
       var cfEl = $("cf");
 
       cfEl.addEventListener("pointerdown", function (e) {
         if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (e.target.closest(".cf-nav")) return;
         dragStartX = e.clientX;
         dragDelta = 0;
         wasDragged = false;
@@ -7485,40 +8071,57 @@
       window.addEventListener("pointermove", function (e) {
         if (dragStartX === null) return;
         dragDelta = e.clientX - dragStartX;
-        if (Math.abs(dragDelta) > 8) wasDragged = true;
-        var kartu = $("cf-pit").children, bias = Math.max(-80, Math.min(80, dragDelta * 0.35));
-        for (var i = 0; i < kartu.length; i++) {
-          var el = kartu[i], t = el.style.transform;
-          el.style.transform = t.replace(/translateX\([^)]*\)/, "translateX(" + Math.round(geserDasar(i) + bias) + "px)");
+        if (Math.abs(dragDelta) > 6) {
+          wasDragged = true;
+          cfEl.classList.add("dragging");
         }
+        if (!wasDragged) return;
+        var stepPx = cfCardWidth() * 0.79;
+        var frac = dragDelta / stepPx;
+        // Efek karet halus di ujung awal (Fetal) dan akhir (Dewasa)
+        if ((S.stage === 0 && frac > 0) || (S.stage === HATI_FASE.length - 1 && frac < 0)) {
+          frac *= 0.28;
+        }
+        frac = Math.max(-0.92, Math.min(0.92, frac));
+        posisiKartu(frac);
       });
-      function geserDasar(i) {
-        var d = i - S.stage, ad = Math.abs(d);
-        var lebar = window.innerWidth < 980 ? 330 : 436;
-        return ad === 0 ? 0 : (ad === 1 ? d * lebar * 0.68 : (d < 0 ? -1 : 1) * lebar * (0.68 + (ad - 1) * 0.22));
-      }
       function finishDrag() {
         if (dragStartX === null) return;
         var d = dragDelta;
         dragStartX = null;
         dragDelta = 0;
-        if (d < -48) setStage(S.stage + 1);
-        else if (d > 48) setStage(S.stage - 1);
-        else posisiKartu();
+        cfEl.classList.remove("dragging");
+        if (d < -46) setStage(S.stage + 1);
+        else if (d > 46) setStage(S.stage - 1);
+        else posisiKartu(0);
       }
       window.addEventListener("pointerup", finishDrag);
       window.addEventListener("pointercancel", finishDrag);
 
-      var gulirJeda = 0;
+      var gulirJeda = 0, gulirAcc = 0, gulirReset = null;
       cfEl.addEventListener("wheel", function (e) {
-        var utama = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        if (Math.abs(utama) < 6) return;
-        var kini = Date.now();
-        if (kini - gulirJeda < 420) { e.preventDefault(); return; }
-        gulirJeda = kini;
+        var hor = Math.abs(e.deltaX) >= Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2;
+        var utama = hor ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!utama) return;
         e.preventDefault();
-        setStage(S.stage + (utama > 0 ? 1 : -1));
+        var kini = Date.now();
+        if (kini - gulirJeda < 520) return;
+        gulirAcc += utama;
+        if (gulirReset) clearTimeout(gulirReset);
+        gulirReset = setTimeout(function () { gulirAcc = 0; }, 160);
+        if (Math.abs(gulirAcc) < 34) return;
+        var langkah = gulirAcc > 0 ? 1 : -1;
+        gulirAcc = 0;
+        gulirJeda = kini;
+        setStage(S.stage + langkah);
       }, { passive: false });
+
+      window.addEventListener("resize", function () {
+        if (S.layer === "ontogeni") {
+          posisiKartu(0);
+          updatePillThumb(true);
+        }
+      });
 
       cfEl.addEventListener("keydown", function (e) {
         if (e.key === "ArrowRight") { setStage(S.stage + 1); e.preventDefault(); }
