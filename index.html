@@ -1082,118 +1082,345 @@
       border-color: var(--peach);
     }
 
-    .hub-fitur-sec { display: grid; gap: 12px; }
-    .hub-sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 0 2px;
-    }
-    .hub-sec-title {
-      margin: 0;
-      font-size: 18px;
+    /* ---- Editorial Overview Sections (Cara Kerja, Model Inti, Jelajahi, Guardrails) ---- */
+    .ov-sec { display: grid; gap: 14px; margin-top: 8px; }
+    .ov-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-display);
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #B35C6E 0%, #8C2F46 100%);
+      color: #FFF7F0;
+      box-shadow: 0 4px 14px rgba(179, 92, 110, 0.30);
+    }
+    .ov-h {
+      margin: -4px 0 2px;
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.2vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--krem);
       text-transform: none;
     }
-    .hub-sec-note { font-size: 12.5px; color: var(--teks-3); }
 
-    .hub-fitur-grid {
+    /* 1. Cara Kerja: Tabbed Interactive Showcase */
+    .ck-box {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--kaca);
+      border: 1px solid var(--garis);
+      box-shadow: var(--bayang-lembut);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .ck-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      border-bottom: 1px solid var(--garis);
+      background: rgba(25, 9, 30, 0.36);
     }
-    .fitur-card {
+    .ck-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 15px 18px;
+      border: 0;
+      border-right: 1px solid rgba(246, 200, 159, 0.08);
+      background: transparent;
+      color: var(--teks-2);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .ck-tab:last-child { border-right: 0; }
+    .ck-tab:hover { background: rgba(246, 200, 159, 0.06); color: var(--krem); }
+    .ck-tab[aria-selected="true"] {
+      background: rgba(60, 30, 66, 0.54);
+      color: var(--krem);
+    }
+    .ck-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2.5px;
+      background: var(--grad-terang);
+    }
+    .ck-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: rgba(246, 200, 159, 0.09);
+      border: 1px solid rgba(246, 200, 159, 0.16);
+      color: var(--teks-2);
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .ck-ico svg { width: 17px; height: 17px; }
+    .ck-tab[aria-selected="true"] .ck-ico {
+      background: rgba(179, 92, 110, 0.28);
+      border-color: rgba(246, 200, 159, 0.38);
+      color: var(--peach);
+    }
+    .ck-t { display: flex; flex-direction: column; min-width: 0; }
+    .ck-step { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--teks-3); line-height: 1.2; }
+    .ck-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: inherit; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ck-tab[aria-selected="true"] .ck-name { color: var(--peach); }
+
+    .ck-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 278px;
+      align-items: stretch;
+    }
+    .ck-vis {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 22px 24px;
+      background-color: rgba(20, 7, 25, 0.62);
+      background-image:
+        linear-gradient(rgba(246, 200, 159, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(246, 200, 159, 0.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-right: 1px solid var(--garis);
+      overflow: hidden;
+    }
+    .ck-vis svg { width: 100%; max-width: 390px; height: auto; display: block; animation: layerIn 260ms var(--ease-smooth) both; }
+    .ck-info {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px;
+      animation: layerIn 240ms var(--ease-smooth) both;
+    }
+    .ck-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--peach);
+    }
+    .ck-tanya {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--krem);
+    }
+    .ck-list {
+      list-style: none;
+      margin: 2px 0 4px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    .ck-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--teks-2);
+    }
+    .ck-chk {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      flex: none;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      background: rgba(246, 200, 159, 0.16);
+      color: var(--peach);
+    }
+    .ck-chk svg { width: 11px; height: 11px; }
+    .ck-btn { margin-top: 6px; padding: 10px 18px; }
+
+    /* 2. Banner Model Inti */
+    .ov-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px 30px;
+      border-radius: 22px;
+      background:
+        radial-gradient(480px 240px at 90% 50%, rgba(179, 92, 110, 0.30), transparent 72%),
+        linear-gradient(115deg, rgba(46, 18, 54, 0.72) 0%, rgba(74, 29, 64, 0.56) 100%);
+      border: 1px solid var(--garis-terang);
+      box-shadow: var(--bayang-lembut);
+    }
+    .ov-ban-left { flex: 1 1 480px; min-width: 0; }
+    .ov-ban-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--peach);
+      margin-bottom: 6px;
+    }
+    .ov-ban-formula {
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 700;
+      color: var(--krem);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .ov-ban-sub {
+      margin: 7px 0 0;
+      font-size: 13.5px;
+      color: var(--teks-2);
+      line-height: 1.5;
+      max-width: 66ch;
+    }
+    .ov-ban-btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--krem);
+      background: rgba(25, 9, 30, 0.45);
+      border: 1px solid var(--garis-terang);
+      border-radius: 12px;
+      padding: 11px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms var(--ease-smooth);
+    }
+    .ov-ban-btn:hover { background: rgba(246, 200, 159, 0.16); border-color: var(--peach); transform: translateY(-1px); }
+
+    /* 3. Jelajahi: 3 Kartu Visual Besar */
+    .ov-grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ov-card3 {
       text-align: left;
       font: inherit;
       color: var(--krem);
       background: var(--kaca);
       border: 1px solid var(--garis);
-      border-radius: 20px;
-      padding: 12px;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       cursor: pointer;
       box-shadow: var(--bayang-lembut);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 240ms var(--ease-smooth), border-color 200ms ease, background 200ms ease, box-shadow 240ms ease;
+      transition: transform 240ms var(--ease-smooth), border-color 200ms ease, box-shadow 240ms ease;
     }
-    .fitur-card:hover {
-      transform: translateY(-3px);
+    .ov-card3:hover {
+      transform: translateY(-4px);
       border-color: var(--garis-terang);
-      background: rgba(60, 30, 66, 0.48);
-      box-shadow: 0 18px 38px rgba(7, 1, 10, 0.46);
+      box-shadow: 0 22px 44px rgba(7, 1, 10, 0.50);
     }
-    .fc-vis {
+    .ov-c3-vis {
       width: 100%;
-      height: 102px;
-      border-radius: 13px;
-      background: rgba(25, 9, 30, 0.48);
-      border: 1px solid rgba(246, 200, 159, 0.10);
+      height: 174px;
+      background-color: rgba(20, 7, 25, 0.64);
+      background-image:
+        linear-gradient(rgba(246, 200, 159, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(246, 200, 159, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-bottom: 1px solid var(--garis);
       display: grid;
       place-items: center;
-      padding: 6px;
-      overflow: hidden;
+      padding: 8px 10px;
     }
-    .fc-vis svg { width: 100%; height: 100%; display: block; }
-    .fc-body { padding: 0 4px 4px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .fc-top { display: flex; align-items: center; gap: 7px; }
-    .fc-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--peach);
-      background: rgba(246, 200, 159, 0.12);
-      border: 1px solid rgba(246, 200, 159, 0.22);
-      padding: 1px 6px;
-      border-radius: 6px;
+    .ov-c3-vis svg { width: 100%; height: 100%; display: block; }
+    .ov-c3-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
     }
-    .fc-nm {
+    .ov-c3-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       font-family: var(--font-display);
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--krem);
-      line-height: 1.2;
     }
-    .fc-arr {
-      margin-left: auto;
-      font-size: 14px;
-      color: var(--peach);
-      opacity: 0.72;
-      transition: transform 200ms var(--ease-smooth), opacity 200ms ease;
+    .ov-c3-arr { color: var(--peach); opacity: 0.78; transition: transform 200ms var(--ease-smooth), opacity 200ms ease; }
+    .ov-card3:hover .ov-c3-arr { transform: translateX(4px); opacity: 1; }
+    .ov-c3-ket { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--teks-2); }
+
+    /* 4. Guardrails: 4 Kartu Prinsip Bawah */
+    .ov-guardrails {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
     }
-    .fitur-card:hover .fc-arr { transform: translateX(3px); opacity: 1; }
-    .fc-ket {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.48;
+    .ov-guard {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--kaca);
+      border: 1px solid var(--garis);
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--teks-2);
     }
+    .ov-g-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: rgba(246, 200, 159, 0.10);
+      border: 1px solid rgba(246, 200, 159, 0.18);
+      color: var(--peach);
+    }
+    .ov-g-ico svg { width: 17px; height: 17px; }
 
     @media (max-height: 840px) and (min-width: 1181px) {
-      .hub-v { gap: 14px; }
-      .hub-hero { padding: 16px 24px; gap: 20px; }
-      .hub-title { font-size: 26px; }
-      .hub-sub { font-size: 13.5px; margin-top: 7px; }
-      .hub-chips { margin-top: 10px; }
-      .hub-cta { margin-top: 13px; }
-      .hub-organ-card { min-height: 206px; padding: 14px 14px 34px; }
-      .hub-organ-slot .artifact-stage { height: 156px; max-width: 244px; }
-      .hub-organ-slot svg.liver-svg { max-width: 226px; }
-      .fc-vis { height: 90px; }
-      .fitur-card { padding: 10px; gap: 9px; }
+      .hub-v { gap: 20px; }
+      .hub-hero { padding: 18px 26px; gap: 22px; }
+      .hub-title { font-size: 27px; }
+      .hub-sub { font-size: 14px; margin-top: 8px; }
+      .hub-chips { margin-top: 11px; }
+      .hub-cta { margin-top: 14px; }
+      .hub-organ-card { min-height: 218px; padding: 14px 14px 36px; }
+      .hub-organ-slot .artifact-stage { height: 164px; max-width: 250px; }
+      .hub-organ-slot svg.liver-svg { max-width: 234px; }
     }
     @media (max-width: 1040px) {
       .hub-hero { grid-template-columns: 1fr; padding: 20px; }
-      .hub-fitur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ck-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ck-stage { grid-template-columns: 1fr; }
+      .ck-vis { border-right: 0; border-bottom: 1px solid var(--garis); }
+      .ov-grid3 { grid-template-columns: 1fr; }
+      .ov-guardrails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .hub-fitur-grid { grid-template-columns: 1fr; }
+      .ck-tabs { grid-template-columns: 1fr; }
+      .ck-info { padding: 22px 20px; }
+      .ov-banner { padding: 20px; }
+      .ov-guardrails { grid-template-columns: 1fr; }
       .hub-organ-hint { font-size: 11px; padding: 4px 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2497,20 +2724,31 @@
       border-color: #3C1E42;
       color: #FBEFE4;
     }
-    html.light .fitur-card:hover {
-      background: rgba(255, 252, 249, 0.98);
-      border-color: rgba(179, 92, 110, 0.38);
-      box-shadow: 0 16px 34px rgba(60, 30, 66, 0.12);
+    html.light .ck-tabs { background: rgba(60, 30, 66, 0.045); }
+    html.light .ck-tab { border-right-color: rgba(60, 30, 66, 0.08); }
+    html.light .ck-tab:hover { background: rgba(179, 92, 110, 0.06); }
+    html.light .ck-tab[aria-selected="true"] { background: #FFFFFF; }
+    html.light .ck-ico { background: rgba(179, 92, 110, 0.10); border-color: rgba(179, 92, 110, 0.22); color: #6E4557; }
+    html.light .ck-tab[aria-selected="true"] .ck-ico { background: #3C1E42; border-color: #3C1E42; color: #FBEFE4; }
+    html.light .ck-tab[aria-selected="true"] .ck-name { color: #8C2F46; }
+    html.light .ck-vis,
+    html.light .ov-c3-vis {
+      background-color: rgba(247, 234, 218, 0.62);
+      background-image:
+        linear-gradient(rgba(60, 30, 66, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(60, 30, 66, 0.055) 1px, transparent 1px);
     }
-    html.light .fc-vis {
-      background: rgba(247, 234, 218, 0.56);
-      border-color: rgba(60, 30, 66, 0.10);
+    html.light .ck-chk { background: rgba(179, 92, 110, 0.14); color: #8C2F46; }
+    html.light .ov-banner {
+      background:
+        radial-gradient(480px 240px at 90% 50%, rgba(179, 92, 110, 0.18), transparent 72%),
+        linear-gradient(115deg, #FBF2E8 0%, #F3DFD0 100%);
+      border-color: rgba(179, 92, 110, 0.28);
     }
-    html.light .fc-num {
-      color: #8C2F46;
-      background: rgba(179, 92, 110, 0.12);
-      border-color: rgba(179, 92, 110, 0.26);
-    }
+    html.light .ov-ban-btn { background: #FFFFFF; color: #3C1E42; border-color: rgba(60, 30, 66, 0.20); }
+    html.light .ov-ban-btn:hover { background: #3C1E42; color: #FBEFE4; border-color: #3C1E42; }
+    html.light .ov-card3:hover { border-color: rgba(179, 92, 110, 0.40); box-shadow: 0 18px 36px rgba(60, 30, 66, 0.13); }
+    html.light .ov-g-ico { background: rgba(179, 92, 110, 0.10); border-color: rgba(179, 92, 110, 0.22); color: #8C2F46; }
     html.light .cf-kartu.pusat {
       border-color: rgba(179, 92, 110, 0.34);
       background: linear-gradient(160deg, rgba(255, 251, 247, 0.96), rgba(247, 234, 218, 0.88));
@@ -3010,123 +3248,174 @@
             </button>
           </div>
 
-          <!-- Ringkasan Visual Fitur NeoHepatica -->
-          <div class="hub-fitur-sec">
-            <div class="hub-sec-head">
-              <div>
-                <div class="eyebrow">Peta ruang kerja</div>
-                <h3 class="hub-sec-title">Fitur utama NeoHepatica</h3>
+          <!-- 1. CARA KERJA: Interactive 4-Langkah Showcase -->
+          <section class="ov-sec" aria-labelledby="ov-cara-judul">
+            <span class="ov-pill">CARA KERJA</span>
+            <h3 class="ov-h" id="ov-cara-judul">Empat modul, satu alur verifikasi</h3>
+
+            <div class="ck-box">
+              <div class="ck-tabs" role="tablist" aria-label="Empat langkah alur NeoHepatica">
+                <button type="button" class="ck-tab" role="tab" data-ck="0" aria-selected="true">
+                  <span class="ck-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 14c-.6-4.5 2.8-8.2 7.2-7.8 3.2.3 6.2.5 7.1 2.4.7 1.5-1.2 3.8-4.2 4.6-2.2.6-3.7 2.2-5.9 3.6-2.2 1.4-3.9-.3-4.2-2.8z" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ck-t">
+                    <span class="ck-step">LANGKAH 1</span>
+                    <span class="ck-name">ONTOGENI</span>
+                  </span>
+                </button>
+                <button type="button" class="ck-tab" role="tab" data-ck="1" aria-selected="false">
+                  <span class="ck-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ck-t">
+                    <span class="ck-step">LANGKAH 2</span>
+                    <span class="ck-name">VERIFIKASI</span>
+                  </span>
+                </button>
+                <button type="button" class="ck-tab" role="tab" data-ck="2" aria-selected="false">
+                  <span class="ck-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ck-t">
+                    <span class="ck-step">LANGKAH 3</span>
+                    <span class="ck-name">INPUT &amp; COA</span>
+                  </span>
+                </button>
+                <button type="button" class="ck-tab" role="tab" data-ck="3" aria-selected="false">
+                  <span class="ck-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ck-t">
+                    <span class="ck-step">LANGKAH 4</span>
+                    <span class="ck-name">JEMBATAN PK</span>
+                  </span>
+                </button>
               </div>
-              <span class="hub-sec-note">Pilih modul untuk langsung mencoba simulasi</span>
+
+              <div class="ck-stage" id="ck-stage">
+                <div class="ck-vis" id="ck-vis" aria-hidden="true"></div>
+                <div class="ck-info" id="ck-info" aria-live="polite"></div>
+              </div>
             </div>
+          </section>
 
-            <div class="hub-fitur-grid">
-              <!-- Kartu 1: Verifikasi Bets -->
-              <button type="button" class="fitur-card" data-goto="ringkasan">
-                <div class="fc-vis" aria-hidden="true">
-                  <svg viewBox="0 0 220 96" fill="none">
-                    <line x1="110" y1="12" x2="110" y2="82" stroke="var(--garis-terang)" stroke-width="1" stroke-dasharray="3 3"/>
-                    <rect x="110" y="16" width="66" height="10" rx="5" fill="var(--peach)" opacity="0.16"/>
-                    <line x1="110" y1="21" x2="162" y2="21" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
-                    <circle cx="162" cy="21" r="4.5" fill="var(--peach)"/>
-                    <rect x="44" y="33" width="66" height="10" rx="5" fill="var(--peach)" opacity="0.14"/>
-                    <line x1="110" y1="38" x2="66" y2="38" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
-                    <circle cx="66" cy="38" r="4.5" fill="var(--peach)"/>
-                    <rect x="34" y="50" width="76" height="10" rx="5" fill="var(--rose)" opacity="0.16"/>
-                    <line x1="110" y1="55" x2="50" y2="55" stroke="var(--rose)" stroke-width="2.4" stroke-linecap="round"/>
-                    <circle cx="50" cy="55" r="4.5" fill="var(--rose)"/>
-                    <line x1="110" y1="72" x2="116" y2="72" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round"/>
-                    <circle cx="116" cy="72" r="4.5" fill="var(--peach)"/>
-                    <rect x="150" y="64" width="52" height="18" rx="9" fill="var(--peach)" opacity="0.92"/>
-                    <text x="176" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--fc-inv)">LOLOS</text>
+          <!-- 2. MODEL INTI: Banner Rumus Well-Stirred -->
+          <div class="ov-banner">
+            <div class="ov-ban-left">
+              <div class="ov-ban-eyebrow">&#10022; MODEL INTI</div>
+              <div class="ov-ban-formula">CL<sub>h</sub> = (Q &middot; f<sub>u</sub> &middot; CL<sub>int,skala</sub>) / (Q + f<sub>u</sub> &middot; CL<sub>int,skala</sub>)</div>
+              <p class="ov-ban-sub">NeoHepatica menguji arah 5 enzim serentak, jendela rasio G:S (0,28&ndash;0,45), dan klirens hepatik; keputusan akhir tetap pada peneliti.</p>
+            </div>
+            <button type="button" class="ov-ban-btn" data-goto="rujukan">Pelajari metodologi &rarr;</button>
+          </div>
+
+          <!-- 3. JELAJAHI: 3 Kartu Visual Besar (Uji, bandingkan, pelajari) -->
+          <section class="ov-sec" aria-labelledby="ov-jelajah-judul">
+            <span class="ov-pill">JELAJAHI</span>
+            <h3 class="ov-h" id="ov-jelajah-judul">Uji, bandingkan, pelajari</h3>
+
+            <div class="ov-grid3">
+              <!-- Kartu 1: Simulator 3 Skenario Bets -->
+              <button type="button" class="ov-card3" data-goto="input">
+                <div class="ov-c3-vis" aria-hidden="true">
+                  <svg viewBox="0 0 320 175" fill="none">
+                    <!-- Slider dekoratif kiri atas -->
+                    <line x1="26" y1="28" x2="108" y2="28" stroke="var(--garis-terang)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="82" cy="28" r="5" fill="var(--krem)"/>
+                    <line x1="26" y1="45" x2="108" y2="45" stroke="var(--garis-terang)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="52" cy="45" r="5" fill="var(--peach)"/>
+                    <line x1="26" y1="62" x2="108" y2="62" stroke="var(--garis-terang)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="92" cy="62" r="5" fill="var(--rose)"/>
+                    <!-- Garis ambang jendela -->
+                    <line x1="18" y1="98" x2="302" y2="98" stroke="var(--rose)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <!-- Kurva neonatus vs dewasa -->
+                    <path d="M18 148 C 72 146, 114 34, 166 34 C 218 34, 250 132, 302 148" stroke="var(--rose)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                    <path d="M18 148 C 82 146, 140 76, 196 76 C 248 76, 272 130, 302 144" stroke="var(--peach)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                    <path d="M18 148 C 82 146, 140 76, 196 76 C 248 76, 272 130, 302 144 L 302 154 L 18 154 Z" fill="var(--peach)" fill-opacity="0.10"/>
+                    <!-- Label ringkas -->
+                    <rect x="218" y="20" width="84" height="22" rx="7" fill="var(--fc-surf)" stroke="var(--peach)" stroke-opacity="0.45" stroke-width="1"/>
+                    <text x="260" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--peach)">3 Skenario</text>
                   </svg>
                 </div>
-                <div class="fc-body">
-                  <div class="fc-top"><span class="fc-num">02</span><span class="fc-nm">Verifikasi Bets</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
-                  <p class="fc-ket">Uji 5 arah enzim serentak, penggaris usia G:S, dan gerbang rilis otomatis.</p>
+                <div class="ov-c3-body">
+                  <div class="ov-c3-top"><span>Simulator Bets</span><span class="ov-c3-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="ov-c3-ket">Uji bets terkalibrasi, gagal matang, dan konfigurasi dewasa secara langsung.</p>
                 </div>
               </button>
 
-              <!-- Kartu 2: Input & CoA -->
-              <button type="button" class="fitur-card" data-goto="input">
-                <div class="fc-vis" aria-hidden="true">
-                  <svg viewBox="0 0 220 96" fill="none">
-                    <rect x="20" y="14" width="78" height="68" rx="9" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="1.2"/>
-                    <rect x="30" y="25" width="32" height="6" rx="3" fill="var(--peach)" opacity="0.65"/>
-                    <rect x="68" y="25" width="20" height="6" rx="3" fill="var(--krem)" opacity="0.28"/>
-                    <rect x="30" y="39" width="26" height="6" rx="3" fill="var(--krem)" opacity="0.45"/>
-                    <rect x="68" y="39" width="20" height="6" rx="3" fill="var(--peach)" opacity="0.45"/>
-                    <rect x="30" y="53" width="30" height="6" rx="3" fill="var(--krem)" opacity="0.45"/>
-                    <rect x="68" y="53" width="20" height="6" rx="3" fill="var(--rose)" opacity="0.55"/>
-                    <rect x="30" y="67" width="58" height="6" rx="3" fill="var(--peach)" opacity="0.25"/>
-                    <path d="M103 48h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="122" y="10" width="78" height="76" rx="9" fill="#F7EADA" stroke="rgba(60,30,66,0.22)" stroke-width="1.2"/>
-                    <rect x="132" y="20" width="38" height="5" rx="2.5" fill="#3C1E42" opacity="0.82"/>
-                    <rect x="132" y="29" width="24" height="3.5" rx="1.75" fill="#8C2F46" opacity="0.55"/>
-                    <rect x="132" y="38" width="58" height="14" rx="4" fill="#F6C89F" opacity="0.72" stroke="#C98A55" stroke-width="0.9"/>
-                    <text x="161" y="48" text-anchor="middle" font-size="7.5" font-weight="700" fill="#3C1E42">CoA · SIMULASI</text>
-                    <rect x="132" y="59" width="58" height="4" rx="2" fill="#3C1E42" opacity="0.22"/>
-                    <rect x="132" y="68" width="44" height="4" rx="2" fill="#3C1E42" opacity="0.22"/>
-                    <circle cx="182" cy="70" r="6" fill="#B35C6E" opacity="0.24" stroke="#B35C6E" stroke-width="1.2"/>
+              <!-- Kartu 2: Jembatan Klirens & Ontogeni -->
+              <button type="button" class="ov-card3" data-goto="pk">
+                <div class="ov-c3-vis" aria-hidden="true">
+                  <svg viewBox="0 0 320 175" fill="none">
+                    <!-- Batang gradien perkembangan ontogeni / PK -->
+                    <rect x="30" y="132" width="14" height="22" rx="4" fill="var(--peach)" opacity="0.28"/>
+                    <rect x="52" y="122" width="14" height="32" rx="4" fill="var(--peach)" opacity="0.34"/>
+                    <rect x="74" y="110" width="14" height="44" rx="4" fill="var(--peach)" opacity="0.42"/>
+                    <rect x="96" y="96" width="14" height="58" rx="4" fill="var(--peach)" opacity="0.52"/>
+                    <rect x="118" y="82" width="14" height="72" rx="4" fill="var(--peach)" opacity="0.64"/>
+                    <rect x="140" y="64" width="14" height="90" rx="4" fill="var(--peach)" opacity="0.80"/>
+                    <rect x="162" y="42" width="14" height="112" rx="4" fill="var(--rose)" opacity="0.92"/>
+                    <rect x="184" y="48" width="14" height="106" rx="4" fill="var(--rose)" opacity="0.84"/>
+                    <rect x="206" y="70" width="14" height="84" rx="4" fill="var(--peach)" opacity="0.60"/>
+                    <rect x="228" y="92" width="14" height="62" rx="4" fill="var(--peach)" opacity="0.44"/>
+                    <rect x="250" y="112" width="14" height="42" rx="4" fill="var(--peach)" opacity="0.32"/>
+                    <rect x="272" y="128" width="14" height="26" rx="4" fill="var(--peach)" opacity="0.22"/>
+                    <!-- Garis batas puncak -->
+                    <line x1="169" y1="22" x2="169" y2="156" stroke="var(--peach)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <rect x="176" y="18" width="96" height="22" rx="7" fill="var(--fc-surf)" stroke="var(--peach)" stroke-opacity="0.55" stroke-width="1"/>
+                    <text x="224" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--peach)">Neonatus 0,34</text>
                   </svg>
                 </div>
-                <div class="fc-body">
-                  <div class="fc-top"><span class="fc-num">03</span><span class="fc-nm">Input &amp; CoA</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
-                  <p class="fc-ket">Ubah data ukur Set A/B, uji 3 skenario bets, dan cetak CoA ke PDF.</p>
+                <div class="ov-c3-body">
+                  <div class="ov-c3-top"><span>Jembatan PK &amp; Kepekaan</span><span class="ov-c3-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="ov-c3-ket">Skalakan klirens chip ke hati utuh, cek cakupan prediksi dan uji kepekaan.</p>
                 </div>
               </button>
 
-              <!-- Kartu 3: Jembatan PK -->
-              <button type="button" class="fitur-card" data-goto="pk">
-                <div class="fc-vis" aria-hidden="true">
-                  <svg viewBox="0 0 220 96" fill="none">
-                    <rect x="16" y="16" width="50" height="30" rx="8" fill="var(--fc-surf)" stroke="var(--peach)" stroke-opacity="0.55" stroke-width="1.2"/>
-                    <text x="41" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">Chip</text>
-                    <path d="M71 31h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="90" y="16" width="46" height="30" rx="8" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="1.2"/>
-                    <text x="113" y="34" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--krem)">Skala</text>
-                    <path d="M141 31h14m-4-4l4 4-4 4" stroke="var(--peach)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="160" y="16" width="44" height="30" rx="8" fill="var(--peach)" opacity="0.22" stroke="var(--peach)" stroke-width="1.2"/>
-                    <text x="182" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">CLh</text>
-                    <rect x="20" y="58" width="180" height="8" rx="4" fill="var(--garis)"/>
-                    <rect x="20" y="58" width="112" height="8" rx="4" fill="var(--peach)" opacity="0.85"/>
-                    <rect x="20" y="72" width="180" height="8" rx="4" fill="var(--garis)"/>
-                    <rect x="20" y="72" width="158" height="8" rx="4" fill="var(--rose)" opacity="0.72"/>
+              <!-- Kartu 3: Metodologi & Rujukan -->
+              <button type="button" class="ov-card3" data-goto="rujukan">
+                <div class="ov-c3-vis" aria-hidden="true">
+                  <svg viewBox="0 0 320 175" fill="none">
+                    <text x="160" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="700" fill="var(--krem)">G : S = 0,28 &ndash; 0,45</text>
+                    <text x="160" y="92" text-anchor="middle" font-size="10.5" fill="var(--teks-2)">jendela rilis glukuronida : sulfat</text>
+                    <!-- 3 Pil sumber (Terpublikasi / Usulan Tim / Asumsi) -->
+                    <rect x="22" y="114" width="94" height="24" rx="12" fill="var(--fc-surf)" stroke="var(--peach)" stroke-opacity="0.45" stroke-width="1"/>
+                    <circle cx="34" cy="126" r="3.5" fill="var(--peach)"/>
+                    <text x="74" y="129.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--krem)">TERPUBLIKASI</text>
+                    <rect x="122" y="114" width="90" height="24" rx="12" fill="var(--fc-surf)" stroke="var(--rose)" stroke-opacity="0.5" stroke-width="1"/>
+                    <circle cx="134" cy="126" r="3.5" fill="var(--rose)"/>
+                    <text x="172" y="129.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--krem)">USULAN TIM</text>
+                    <rect x="218" y="114" width="80" height="24" rx="12" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="1"/>
+                    <circle cx="230" cy="126" r="3.5" stroke="var(--teks-2)" stroke-width="1.4"/>
+                    <text x="262" y="129.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--teks-2)">ASUMSI</text>
                   </svg>
                 </div>
-                <div class="fc-body">
-                  <div class="fc-top"><span class="fc-num">04</span><span class="fc-nm">Jembatan PK</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
-                  <p class="fc-ket">Penskalaan klirens chip ke hati utuh, cakupan prediksi, dan uji kepekaan.</p>
+                <div class="ov-c3-body">
+                  <div class="ov-c3-top"><span>Metodologi &amp; Rujukan</span><span class="ov-c3-arr" aria-hidden="true">&rarr;</span></div>
+                  <p class="ov-c3-ket">Ambang kerja dapat diubah langsung, lengkap dengan label sumber setiap angka.</p>
                 </div>
               </button>
+            </div>
+          </section>
 
-              <!-- Kartu 4: Rujukan & Ambang -->
-              <button type="button" class="fitur-card" data-goto="rujukan">
-                <div class="fc-vis" aria-hidden="true">
-                  <svg viewBox="0 0 220 96" fill="none">
-                    <rect x="20" y="44" width="180" height="5" rx="2.5" fill="var(--garis-terang)"/>
-                    <rect x="52" y="34" width="38" height="25" rx="7" fill="var(--peach)" opacity="0.28"/>
-                    <circle cx="34" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="1.6"/>
-                    <circle cx="68" cy="46.5" r="4.5" fill="var(--peach)" stroke="var(--fc-surf)" stroke-width="1.5"/>
-                    <circle cx="108" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="1.6"/>
-                    <circle cx="182" cy="46.5" r="4" fill="var(--fc-surf)" stroke="var(--rose)" stroke-width="1.8"/>
-                    <path d="M68 31l-5-8h10z" fill="var(--peach)"/>
-                    <text x="68" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--peach)">0,34</text>
-                    <text x="108" y="72" text-anchor="middle" font-size="8" fill="var(--teks-2)">0,75</text>
-                    <text x="182" y="72" text-anchor="middle" font-size="8" fill="var(--teks-2)">1,80</text>
-                    <circle cx="30" cy="20" r="3.5" fill="var(--peach)"/>
-                    <rect x="38" y="17.5" width="42" height="5" rx="2.5" fill="var(--krem)" opacity="0.30"/>
-                    <circle cx="96" cy="20" r="3.5" fill="var(--rose)"/>
-                    <rect x="104" y="17.5" width="42" height="5" rx="2.5" fill="var(--krem)" opacity="0.30"/>
-                    <circle cx="162" cy="20" r="3.5" stroke="var(--teks-2)" stroke-width="1.4"/>
-                    <rect x="170" y="17.5" width="28" height="5" rx="2.5" fill="var(--krem)" opacity="0.22"/>
-                  </svg>
-                </div>
-                <div class="fc-body">
-                  <div class="fc-top"><span class="fc-num">05</span><span class="fc-nm">Rujukan &amp; Ambang</span><span class="fc-arr" aria-hidden="true">&rarr;</span></div>
-                  <p class="fc-ket">Ubah ambang kerja secara langsung dan telusuri sumber pustaka primer.</p>
-                </div>
-              </button>
+          <!-- 4. PRINSIP PLATFORM: 4 Kartu Penjaga Ringkas -->
+          <div class="ov-guardrails" aria-label="Prinsip perangkat lunak NeoHepatica">
+            <div class="ov-guard">
+              <span class="ov-g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 3h6M10 3v6l-5 8.5A2 2 0 006.7 20.5h10.6a2 2 0 001.7-3L14 9V3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Riset in vitro, bukan klinis</span>
+            </div>
+            <div class="ov-guard">
+              <span class="ov-g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Berjalan 100% offline</span>
+            </div>
+            <div class="ov-guard">
+              <span class="ov-g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0" stroke-linecap="round"/></svg></span>
+              <span>Putusan oleh peneliti</span>
+            </div>
+            <div class="ov-guard">
+              <span class="ov-g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4h9l4 4v12a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1z" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke-linecap="round"/></svg></span>
+              <span>Setiap angka bersumber</span>
             </div>
           </div>
 
@@ -6108,10 +6397,141 @@
         }
       ];
 
-      /* ---------- Beranda ringkas & Koverflow Ontogeni ---------- */
+      /* ---------- Beranda ringkas: Cara Kerja interaktif & Koverflow Ontogeni ---------- */
+      var CARA_KERJA = [
+        {
+          tag: "ANATOMI & MIKROSKOP",
+          tanya: "\u201cDi mana posisi kematangan hati neonatus?\u201d",
+          poin: [
+            "Bandingkan 5 fase perkembangan: Fetal, Neonatus, Bayi, Anak, dan Dewasa",
+            "Perbesar 5 tingkat dari struktur organ hingga membran enzim"
+          ],
+          cta: "Buka ONTOGENI",
+          ke: "ontogeni",
+          svg: '<svg viewBox="0 0 380 210" fill="none">' +
+            '<rect x="44" y="34" width="292" height="142" rx="18" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="5"/>' +
+            '<path d="M84 134 C 118 128, 138 88, 178 88 C 218 88, 244 74, 294 62" stroke="var(--peach)" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="96" cy="130" r="6" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="2.2"/>' +
+            '<circle cx="154" cy="96" r="14" fill="var(--rose)" fill-opacity="0.22" stroke="var(--peach)" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+            '<circle cx="154" cy="96" r="7" fill="var(--peach)"/>' +
+            '<circle cx="218" cy="84" r="6" fill="var(--fc-surf)" stroke="var(--krem)" stroke-width="2.2"/>' +
+            '<circle cx="282" cy="65" r="6" fill="var(--fc-surf)" stroke="var(--rose)" stroke-width="2.2"/>' +
+            '<rect x="114" y="54" width="84" height="22" rx="8" fill="var(--peach)"/>' +
+            '<text x="156" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--fc-inv)">Neonatus 0,34</text>' +
+            '<text x="96" y="152" text-anchor="middle" font-size="9" fill="var(--teks-2)">Fetal</text>' +
+            '<text x="154" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="var(--peach)">Neonatus</text>' +
+            '<text x="218" y="152" text-anchor="middle" font-size="9" fill="var(--teks-2)">Anak</text>' +
+            '<text x="282" y="152" text-anchor="middle" font-size="9" fill="var(--teks-2)">Dewasa</text>' +
+            '</svg>'
+        },
+        {
+          tag: "GERBANG RILIS",
+          tanya: "\u201cApakah kelima penanda cocok serentak?\u201d",
+          poin: [
+            "Uji 5 arah enzim berlawanan pada skala logaritmik dibanding dewasa",
+            "Validasi Rasio 1 (midazolam) dan Rasio 2 (parasetamol G:S) otomatis"
+          ],
+          cta: "Buka VERIFIKASI",
+          ke: "ringkasan",
+          svg: '<svg viewBox="0 0 380 210" fill="none">' +
+            '<rect x="44" y="34" width="292" height="142" rx="18" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="5"/>' +
+            '<line x1="190" y1="52" x2="190" y2="154" stroke="var(--garis-terang)" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+            '<rect x="190" y="60" width="94" height="13" rx="6.5" fill="var(--peach)" opacity="0.16"/>' +
+            '<line x1="190" y1="66.5" x2="270" y2="66.5" stroke="var(--peach)" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="270" cy="66.5" r="5.5" fill="var(--peach)"/>' +
+            '<rect x="102" y="82" width="88" height="13" rx="6.5" fill="var(--peach)" opacity="0.14"/>' +
+            '<line x1="190" y1="88.5" x2="132" y2="88.5" stroke="var(--peach)" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="132" cy="88.5" r="5.5" fill="var(--peach)"/>' +
+            '<rect x="86" y="104" width="104" height="13" rx="6.5" fill="var(--rose)" opacity="0.18"/>' +
+            '<line x1="190" y1="110.5" x2="108" y2="110.5" stroke="var(--rose)" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="108" cy="110.5" r="5.5" fill="var(--rose)"/>' +
+            '<line x1="190" y1="132.5" x2="200" y2="132.5" stroke="var(--peach)" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="200" cy="132.5" r="5.5" fill="var(--peach)"/>' +
+            '<rect x="242" y="130" width="74" height="24" rx="12" fill="var(--peach)"/>' +
+            '<text x="279" y="145.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--fc-inv)">LOLOS</text>' +
+            '</svg>'
+        },
+        {
+          tag: "DOKUMEN BETS",
+          tanya: "\u201cSiap dicetak sebagai Sertifikat Analisis?\u201d",
+          poin: [
+            "Ubah angka pengukuran Set A/B atau pilih 3 skenario bets bawaan",
+            "Salin teks laporan atau cetak kertas CoA ke PDF berstempel simulasi"
+          ],
+          cta: "Buka INPUT & COA",
+          ke: "input",
+          svg: '<svg viewBox="0 0 380 210" fill="none">' +
+            '<rect x="44" y="34" width="292" height="142" rx="18" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="5"/>' +
+            '<rect x="66" y="54" width="96" height="102" rx="10" fill="var(--kaca-dalam)" stroke="var(--garis-terang)" stroke-width="1.2"/>' +
+            '<rect x="78" y="68" width="44" height="7" rx="3.5" fill="var(--peach)" opacity="0.72"/>' +
+            '<rect x="128" y="68" width="22" height="7" rx="3.5" fill="var(--krem)" opacity="0.30"/>' +
+            '<rect x="78" y="86" width="38" height="7" rx="3.5" fill="var(--krem)" opacity="0.45"/>' +
+            '<rect x="128" y="86" width="22" height="7" rx="3.5" fill="var(--peach)" opacity="0.50"/>' +
+            '<rect x="78" y="104" width="42" height="7" rx="3.5" fill="var(--krem)" opacity="0.45"/>' +
+            '<rect x="128" y="104" width="22" height="7" rx="3.5" fill="var(--rose)" opacity="0.65"/>' +
+            '<rect x="78" y="122" width="72" height="7" rx="3.5" fill="var(--peach)" opacity="0.24"/>' +
+            '<path d="M172 105h24m-6-6l6 6-6 6" stroke="var(--peach)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<rect x="206" y="48" width="108" height="114" rx="10" fill="#F7EADA" stroke="rgba(60,30,66,0.25)" stroke-width="1.4"/>' +
+            '<rect x="218" y="62" width="54" height="6" rx="3" fill="#3C1E42" opacity="0.86"/>' +
+            '<rect x="218" y="73" width="34" height="4" rx="2" fill="#8C2F46" opacity="0.62"/>' +
+            '<rect x="218" y="86" width="84" height="20" rx="5" fill="#F6C89F" opacity="0.80" stroke="#C98A55" stroke-width="1"/>' +
+            '<text x="260" y="99" text-anchor="middle" font-size="9" font-weight="800" fill="#3C1E42">CoA · SIMULASI</text>' +
+            '<rect x="218" y="116" width="84" height="5" rx="2.5" fill="#3C1E42" opacity="0.22"/>' +
+            '<rect x="218" y="128" width="60" height="5" rx="2.5" fill="#3C1E42" opacity="0.22"/>' +
+            '<circle cx="290" cy="140" r="8" fill="#B35C6E" opacity="0.25" stroke="#B35C6E" stroke-width="1.4"/>' +
+            '</svg>'
+        },
+        {
+          tag: "SKALA FARMAKOKINETIK",
+          tanya: "\u201cBerapa klirens obat per kilogram bayi?\u201d",
+          poin: [
+            "Skalakan CLint chip ke hati utuh menggunakan model well-stirred",
+            "Uji cakupan prediksi (parasetamol vs kafein) dan kepekaan hepatoselularitas"
+          ],
+          cta: "Buka JEMBATAN PK",
+          ke: "pk",
+          svg: '<svg viewBox="0 0 380 210" fill="none">' +
+            '<rect x="44" y="34" width="292" height="142" rx="18" fill="var(--fc-surf)" stroke="var(--garis-terang)" stroke-width="5"/>' +
+            '<polyline points="82,142 134,116 176,126 226,84 252,96 296,64" stroke="var(--peach)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+            '<circle cx="82" cy="142" r="5" fill="var(--rose)"/>' +
+            '<circle cx="226" cy="84" r="5" fill="var(--peach)"/>' +
+            '<circle cx="296" cy="64" r="6" fill="var(--peach)"/>' +
+            '<rect x="74" y="54" width="66" height="22" rx="8" fill="var(--kaca-dalam)" stroke="var(--peach)" stroke-opacity="0.45" stroke-width="1"/>' +
+            '<text x="107" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--peach)">CLh 7,53</text>' +
+            '</svg>'
+        }
+      ];
+
+      function renderCaraKerja(idx) {
+        var i = Math.max(0, Math.min(CARA_KERJA.length - 1, idx || 0));
+        var d = CARA_KERJA[i];
+        document.querySelectorAll(".ck-tab").forEach(function (b) {
+          b.setAttribute("aria-selected", String(+b.dataset.ck === i));
+        });
+        var vis = $("ck-vis"), info = $("ck-info");
+        if (vis) vis.innerHTML = d.svg;
+        if (info) {
+          info.innerHTML =
+            '<div class="ck-tag">' + esc(d.tag) + "</div>" +
+            '<h4 class="ck-tanya">' + esc(d.tanya) + "</h4>" +
+            '<ul class="ck-list">' +
+            d.poin.map(function (p) {
+              return '<li><span class="ck-chk" aria-hidden="true">' + IK.ok + "</span><span>" + esc(p) + "</span></li>";
+            }).join("") +
+            "</ul>" +
+            '<button type="button" class="aksi ck-btn" data-goto="' + d.ke + '">' + esc(d.cta) + " &rarr;</button>";
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var ct = e.target && e.target.closest ? e.target.closest(".ck-tab") : null;
+        if (ct && ct.dataset.ck !== undefined) renderCaraKerja(+ct.dataset.ck);
+      });
+
       function renderBeranda() {
         var hubSlot = $("hub-organ-slot");
         if (hubSlot) hubSlot.innerHTML = svgHati(HATI_FASE[1], 1, "hub");
+        renderCaraKerja(0);
         $("cf-pit").innerHTML = HATI_FASE.map(function (f, i) {
           return '<button type="button" class="cf-kartu" data-fase="' + i + '" aria-label="' + esc(f.nama) + ", " + esc(f.usia) + '">' +
             '<span class="cf-sinar" aria-hidden="true"></span>' +
