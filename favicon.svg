@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="nh-bg" x1="8%" y1="6%" x2="92%" y2="94%">
+      <stop offset="0%" stop-color="#240C2B"/>
+      <stop offset="50%" stop-color="#4A2050"/>
+      <stop offset="100%" stop-color="#B35C6E"/>
+    </linearGradient>
+    <radialGradient id="nh-glow" cx="30%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#F6C89F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3C1E42" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nh-liver" x1="12%" y1="10%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFF4E8"/>
+      <stop offset="52%" stop-color="#F6C89F"/>
+      <stop offset="100%" stop-color="#E59886"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle badge -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#nh-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#nh-glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#F6C89F" stroke-opacity="0.34" stroke-width="1.5"/>
+  <!-- Microfluidic inlet & outlet channels -->
+  <line x1="7" y1="32" x2="14" y2="32" stroke="#F6C89F" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="50" y1="32" x2="57" y2="32" stroke="#F6C89F" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Organ-on-chip chamber -->
+  <rect x="13.5" y="15.5" width="37" height="33" rx="9.5" fill="#19091E" fill-opacity="0.36" stroke="#FBEFE4" stroke-width="2.7"/>
+  <!-- Iconic neonatal liver silhouette -->
+  <path d="M19.5 35.5 C18.5 26.2 25.2 20.6 33.4 21.8 C38.8 22.6 44.2 22.8 46.2 26.4 C47.6 29.0 44.0 33.2 38.2 34.8 C34.4 35.8 31.6 38.8 27.6 41.6 C23.4 44.4 20.2 40.6 19.5 35.5 Z" fill="url(#nh-liver)"/>
+  <!-- Falciform ligament accent -->
+  <path d="M33.6 22.0 Q34.2 29.2 31.4 36.2" fill="none" stroke="#3C1E42" stroke-opacity="0.58" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Subtle vascular sheen -->
+  <path d="M23.5 28.5 Q27.5 25.5 31.5 26.5" fill="none" stroke="#FFF9F2" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
